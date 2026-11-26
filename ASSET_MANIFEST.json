@@ -1,7 +1,7 @@
 {
   "project": "Conscient × Hines Elevate, Sector 59, Gurugram (Independent Visualization Study)",
-  "schemaVersion": "1.5.0",
-  "generatedAt": "2026-11-26T13:58:47.943Z",
+  "schemaVersion": "1.6.0",
+  "generatedAt": "2026-11-26T14:40:15.727Z",
   "provenanceNotice": "All spatial geometry generated in this session is procedural demonstration massing calibrated to HRERA A-01, A-32..A-45, OCs, historical brochure plates, OpenStreetMap Overpass, and Open-Meteo Copernicus DEM 90m. No official developer CAD/BIM, live inventory, or unverified flat numbers are included.",
   "generatedAssets": [
     {
@@ -483,6 +483,36 @@
       "bytes": 1560987,
       "sha256": "e5c57e43f747994fe589d9c07bfb609966c516341f0568612261f4c47c53e12f",
       "notes": "Cycles CPU Tower A Level 18 Balcony vista over Central Water Spine & Sector 59 OSM context at Sunset"
+    },
+    {
+      "id": "CINE-MANIFEST",
+      "path": "CINEMATIC_MANIFEST.json",
+      "category": "data",
+      "status": "verified_source_ledger",
+      "exists": true,
+      "bytes": 33866,
+      "sha256": "ac0c2c31a51eb6305dbb3cef68f84b87884863124cde73364e0be03e6fb88e49",
+      "notes": "Complete 13-scene cinematic sequence manifest tracking keyframes, Flow prompts, inspection & FFmpeg outputs"
+    },
+    {
+      "id": "CINE-PROMPTS",
+      "path": "CINEMATIC_GENERATION/cinematic_prompts.json",
+      "category": "data",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 22556,
+      "sha256": "1b3844dacc43c73e3fbf3e82c725ed8908175acc48bfea84743c18f17c4a4c48",
+      "notes": "Structured Google Flow Frames-to-Video prompts & camera vectors for Scenes 01-13"
+    },
+    {
+      "id": "CINE-RUNBOOK",
+      "path": "CINEMATIC_GENERATION/GOOGLE_FLOW_RUNBOOK.md",
+      "category": "docs",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 11161,
+      "sha256": "9673de8b9e47e36da47c93b33f993c819b44e724f48dccb8c4a09506462490d4",
+      "notes": "Minimal 3-step Google AI Pro / Flow generation guide preserving subscription allowance"
     },
     {
       "id": "SEQ-01-MP4",

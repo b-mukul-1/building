@@ -1,0 +1,13 @@
+SCENE 03 — Elevate Exterior Approach
+RECOMMENDED GOOGLE FLOW SETTINGS: Veo Frames-to-Video | 16:9 | 8s | 1 output per prompt (preserve AI Pro allowance)
+START FRAME: CINEMATIC_GENERATION/keyframes/03_elevate_exterior_approach_start.png
+END FRAME: CINEMATIC_GENERATION/keyframes/03_elevate_exterior_approach_end.png
+EXPECTED RAW OUTPUT FILENAME: CINEMATIC_GENERATION/raw_clips/03_elevate_exterior_approach.mp4
+
+CAMERA MOTION: Measured cinematic crane approach swinging across the 60-meter northern sector road frontage toward Elevate's circular arrival rotonda.
+
+PROMPT:
+Architectural visualization film moving smoothly between the start and end keyframes toward Conscient Hines Elevate's northern approach road. Strictly preserve the Ricardo Bofill Taller de Arquitectura ivory plaster colonnaded grid facade, stepped H-wing setbacks, bronze UPVC glazing proportions, palm avenue, and elliptical stone rotonda. Clear North Indian afternoon daylight, crisp shadow geometry across 60m frontage and podium terrace.
+
+NEGATIVE CONSTRAINTS:
+No added skyscraper towers, no altered window proportions, no floating text or realtor signage, no warped railings, no morphing room walls or extra furniture.

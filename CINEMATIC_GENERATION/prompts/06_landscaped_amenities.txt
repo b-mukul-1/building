@@ -1,0 +1,13 @@
+SCENE 06 — Landscaped Amenities
+RECOMMENDED GOOGLE FLOW SETTINGS: Veo Frames-to-Video | 16:9 | 8s | 1 output per prompt (preserve AI Pro allowance)
+START FRAME: CINEMATIC_GENERATION/keyframes/06_landscaped_amenities_start.png
+END FRAME: CINEMATIC_GENERATION/keyframes/06_landscaped_amenities_end.png
+EXPECTED RAW OUTPUT FILENAME: CINEMATIC_GENERATION/raw_clips/06_landscaped_amenities.mp4
+
+CAMERA MOTION: Smooth curved track moving from the colonnaded stone promenade past Active Club lap pool toward cascading stepped landscape terraces.
+
+PROMPT:
+Quiet luxury resort-style architectural cinematography tracking smoothly from the start colonnade angle to the end Active Club pool courtyard view. Maintain faithful travertine double-height columns, glazed fitness pavilion roof deck, stepped emerald lawn berms, mature palms, and surrounding ivory H-wing facades. Subtle water shimmer, warm stone bounce lighting, natural foliage sway without hallucinated umbrellas or signage.
+
+NEGATIVE CONSTRAINTS:
+No added skyscraper towers, no altered window proportions, no floating text or realtor signage, no warped railings, no morphing room walls or extra furniture.

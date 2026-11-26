@@ -9,6 +9,7 @@ import {
 } from '../data/walkthroughNavigation';
 import { WalkthroughCanvas } from '../scene/WalkthroughCanvas';
 import { useElevateStore } from '../store/useElevateStore';
+import { useCinemaStore } from '../store/useCinemaStore';
 import { useWalkthroughStore } from '../store/useWalkthroughStore';
 import { BlueprintSvg3C } from './BlueprintSvg3C';
 
@@ -45,13 +46,14 @@ const TIME_OPTIONS: Array<{ id: TimeOfDayPreset; label: string }> = [
 ];
 
 export function scrollToWalkthroughStop(progress: number) {
-  const sec = document.getElementById('walkthrough');
   const reduced = useElevateStore.getState().reducedMotion;
   const clamped = Math.max(0, Math.min(1, progress));
 
   useWalkthroughStore.getState().setMode('guided');
   useWalkthroughStore.getState().setWalkProgress(clamped, true);
 
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+  const sec = document.getElementById('walkthrough');
   if (!sec) return;
   if (reduced || sec.offsetHeight <= window.innerHeight + 120) {
     sec.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
@@ -268,6 +270,13 @@ export function WalkthroughStage() {
                   </button>
                 ))}
               </div>
+              <button
+                type="button"
+                className="apt3c-reset-btn"
+                onClick={() => useCinemaStore.getState().setDrawerOpen(true)}
+              >
+                Open Matched Cinema Sequence Reel (13 Scenes) ▸
+              </button>
             </div>
           ) : (
             <div className="wt-free-box">

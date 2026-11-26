@@ -1,0 +1,13 @@
+SCENE 13 — Evening Exterior Twilight
+RECOMMENDED GOOGLE FLOW SETTINGS: Veo Frames-to-Video | 16:9 | 8s | 1 output per prompt (preserve AI Pro allowance)
+START FRAME: CINEMATIC_GENERATION/keyframes/13_evening_exterior_start.png
+END FRAME: CINEMATIC_GENERATION/keyframes/13_evening_exterior_end.png
+EXPECTED RAW OUTPUT FILENAME: CINEMATIC_GENERATION/raw_clips/13_evening_exterior.mp4
+
+CAMERA MOTION: Slow majestic evening pull-back rising from the warmly illuminated central water spine courtyard to reveal all five towers at blue hour.
+
+PROMPT:
+Architectural blue-hour exterior twilight ascent pulling gracefully back from Elevate Sector 59's warmly lit courtyard promenade toward an elevated wide shot of all five towers. Maintain faithful ivory facade pilasters, travertine colonnade uplighting, soft glowing recessed residential glass bays in 2700K amber warmth, reflecting pool shimmer, and surrounding low Sector 59 massing against deep indigo twilight sky. Calm luxury film finish, zero lens-flare clutter, no fabricated signage.
+
+NEGATIVE CONSTRAINTS:
+No added skyscraper towers, no altered window proportions, no floating text or realtor signage, no warped railings, no morphing room walls or extra furniture.

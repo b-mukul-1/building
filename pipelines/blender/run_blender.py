@@ -31,6 +31,7 @@ def main() -> None:
     parser.add_argument("--build-geo", action="store_true", help="Generate Gurugram city and Sector 59 geo GLBs")
     parser.add_argument("--build-apartment", action="store_true", help="Generate Type 3C apartment GLB and Cycles interior renders")
     parser.add_argument("--build-walkthrough", action="store_true", help="Render interior & exterior Cycles walkthrough reference frames")
+    parser.add_argument("--build-cinematic-frames", action="store_true", help="Render 13-scene Blender start/end keyframe pairs and generate Flow prompts")
     parser.add_argument("--render-descent", action="store_true", help="Export camera curve and render 7 Cycles descent stages")
     parser.add_argument("--lods", default="detailed,medium,lightweight", help="LODs for --build")
     parser.add_argument("--render", action="store_true", help="Render quick EEVEE hero still")
@@ -43,7 +44,7 @@ def main() -> None:
     blender_bin = find_blender_executable()
     blender_dir = Path(__file__).resolve().parent
 
-    if not (args.verify or args.build or args.build_geo or args.build_apartment or args.build_walkthrough or args.render_descent or args.render or args.render_views):
+    if not (args.verify or args.build or args.build_geo or args.build_apartment or args.build_walkthrough or args.build_cinematic_frames or args.render_descent or args.render or args.render_views):
         args.build = True
         args.render_views = True
 
@@ -57,6 +58,8 @@ def main() -> None:
         run_blender_script(blender_bin, blender_dir / "apartment_builder.py", ["--samples", str(args.samples)])
     if args.build_walkthrough:
         run_blender_script(blender_bin, blender_dir / "walkthrough_renderer.py", ["--samples", str(args.samples)])
+    if args.build_cinematic_frames:
+        run_blender_script(blender_bin, blender_dir / "cinematic_keyframes.py", ["--samples", str(args.samples)])
     if args.render_descent:
         run_blender_script(
             blender_bin,

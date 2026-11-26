@@ -1,0 +1,13 @@
+SCENE 07 — Apartment Entrance (Type 3C)
+RECOMMENDED GOOGLE FLOW SETTINGS: Veo Frames-to-Video | 16:9 | 8s | 1 output per prompt (preserve AI Pro allowance)
+START FRAME: CINEMATIC_GENERATION/keyframes/07_apartment_entrance_start.png
+END FRAME: CINEMATIC_GENERATION/keyframes/07_apartment_entrance_end.png
+EXPECTED RAW OUTPUT FILENAME: CINEMATIC_GENERATION/raw_clips/07_apartment_entrance.mp4
+
+CAMERA MOTION: Smooth eye-level dolly walk starting at the marble Foyer beside walnut doors and entering into the sunlit Living & Dining gallery.
+
+PROMPT:
+Human eye-level (1.58m) interior architectural walkthrough gliding cleanly forward from the Type 3C marble foyer to the central dining and living axis. Strictly maintain the Botticino marble flooring, matte ivory plaster walls, linear ceiling gypsum cove tray with soft warm indirect LED strip, open kitchen portal on left, walnut doorway frames, and balanced dining table geometry. Crisp morning natural light diffusing through sheer balcony drapes ahead.
+
+NEGATIVE CONSTRAINTS:
+No added skyscraper towers, no altered window proportions, no floating text or realtor signage, no warped railings, no morphing room walls or extra furniture.

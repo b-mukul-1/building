@@ -1,0 +1,611 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-11-26T14:32:02.522012+00:00",
+  "pipelineNotes": "Each scene maintains matched camera start/end anchors into real-time WebGL (#explore / #walkthrough). Google Flow raw clips in CINEMATIC_GENERATION/raw_clips/ undergo automated ffprobe + 16x9 RGB drift validation; rejected or pending scenes serve verified Cycles + FFmpeg architectural motion baselines without fabricated skylines.",
+  "counts": {
+    "totalScenes": 13,
+    "googleFlowVerified": 0,
+    "rejectedClips": 0,
+    "cyclesBaselineFallback": 13
+  },
+  "scenes": [
+    {
+      "id": "01",
+      "slug": "gurugram_aerial_intro",
+      "title": "Gurugram Aerial Introduction",
+      "mood": "morning",
+      "targetAnchor": {
+        "section": "explore",
+        "stage": 1,
+        "startProgress": 0.0,
+        "endProgress": 0.16
+      },
+      "startFrameRel": "CINEMATIC_GENERATION/keyframes/01_gurugram_aerial_intro_start.png",
+      "endFrameRel": "CINEMATIC_GENERATION/keyframes/01_gurugram_aerial_intro_end.png",
+      "promptFileRel": "CINEMATIC_GENERATION/prompts/01_gurugram_aerial_intro.txt",
+      "expectedRawClipRel": "CINEMATIC_GENERATION/raw_clips/01_gurugram_aerial_intro.mp4",
+      "recommendedSettings": {
+        "workflow": "Google Flow \u2014 Frames to Video",
+        "model": "Veo 3.1 / Veo 2 Frames-to-Video",
+        "aspectRatio": "16:9",
+        "durationSec": 8,
+        "outputsPerPrompt": 1
+      },
+      "promptText": "Architectural aerial documentary footage gliding smoothly from the start keyframe to the end keyframe over Gurugram Sector 59, India. Preserve exact Copernicus DEM terrain relief, Aravalli green ridges, muted champagne Rapid Metro corridor alignment, and low-rise urban massing without inventing signage, skyscrapers, or text overlays. Crisp morning haze, natural golden sun shafts from ESE, photorealistic atmospheric perspective, 24fps cinema lens stability.",
+      "inspection": {
+        "accepted": false,
+        "reason": "awaiting_user_google_flow_generation"
+      },
+      "sourceStatus": "blender_cycles_baseline",
+      "mp4Url": "/assets/cinematic/sequences/01_gurugram_aerial_intro.mp4",
+      "posterUrl": "/assets/cinematic/sequences/01_gurugram_aerial_intro_poster.webp",
+      "mp4Bytes": 416074,
+      "durationSec": 4.21,
+      "frameSequenceUrls": [
+        "/assets/cinematic/sequences/01_gurugram_aerial_intro/frame_01.webp",
+        "/assets/cinematic/sequences/01_gurugram_aerial_intro/frame_02.webp",
+        "/assets/cinematic/sequences/01_gurugram_aerial_intro/frame_03.webp",
+        "/assets/cinematic/sequences/01_gurugram_aerial_intro/frame_04.webp",
+        "/assets/cinematic/sequences/01_gurugram_aerial_intro/frame_05.webp",
+        "/assets/cinematic/sequences/01_gurugram_aerial_intro/frame_06.webp",
+        "/assets/cinematic/sequences/01_gurugram_aerial_intro/frame_07.webp",
+        "/assets/cinematic/sequences/01_gurugram_aerial_intro/frame_08.webp",
+        "/assets/cinematic/sequences/01_gurugram_aerial_intro/frame_09.webp",
+        "/assets/cinematic/sequences/01_gurugram_aerial_intro/frame_10.webp",
+        "/assets/cinematic/sequences/01_gurugram_aerial_intro/frame_11.webp"
+      ]
+    },
+    {
+      "id": "02",
+      "slug": "sector59_descent",
+      "title": "Sector 59 Descent",
+      "mood": "morning",
+      "targetAnchor": {
+        "section": "explore",
+        "stage": 2,
+        "startProgress": 0.16,
+        "endProgress": 0.36
+      },
+      "startFrameRel": "CINEMATIC_GENERATION/keyframes/02_sector59_descent_start.png",
+      "endFrameRel": "CINEMATIC_GENERATION/keyframes/02_sector59_descent_end.png",
+      "promptFileRel": "CINEMATIC_GENERATION/prompts/02_sector59_descent.txt",
+      "expectedRawClipRel": "CINEMATIC_GENERATION/raw_clips/02_sector59_descent.mp4",
+      "recommendedSettings": {
+        "workflow": "Google Flow \u2014 Frames to Video",
+        "model": "Veo 3.1 / Veo 2 Frames-to-Video",
+        "aspectRatio": "16:9",
+        "durationSec": 8,
+        "outputsPerPrompt": 1
+      },
+      "promptText": "Photorealistic architectural drone descent matching the exact start and end camera frames over Sector 59, Gurugram. Maintain faithful urban block geometry, road grid proportions, and the five-tower Conscient Hines Elevate envelope emerging ahead at the end of the corridor. No invented logos or synthetic street signs; authentic warm limestone, tarmac, soft dusty-gold northern Indian morning sunlight and natural shadows.",
+      "inspection": {
+        "accepted": false,
+        "reason": "awaiting_user_google_flow_generation"
+      },
+      "sourceStatus": "blender_cycles_baseline",
+      "mp4Url": "/assets/cinematic/sequences/02_sector59_descent.mp4",
+      "posterUrl": "/assets/cinematic/sequences/02_sector59_descent_poster.webp",
+      "mp4Bytes": 523814,
+      "durationSec": 4.21,
+      "frameSequenceUrls": [
+        "/assets/cinematic/sequences/02_sector59_descent/frame_01.webp",
+        "/assets/cinematic/sequences/02_sector59_descent/frame_02.webp",
+        "/assets/cinematic/sequences/02_sector59_descent/frame_03.webp",
+        "/assets/cinematic/sequences/02_sector59_descent/frame_04.webp",
+        "/assets/cinematic/sequences/02_sector59_descent/frame_05.webp",
+        "/assets/cinematic/sequences/02_sector59_descent/frame_06.webp",
+        "/assets/cinematic/sequences/02_sector59_descent/frame_07.webp",
+        "/assets/cinematic/sequences/02_sector59_descent/frame_08.webp",
+        "/assets/cinematic/sequences/02_sector59_descent/frame_09.webp",
+        "/assets/cinematic/sequences/02_sector59_descent/frame_10.webp",
+        "/assets/cinematic/sequences/02_sector59_descent/frame_11.webp"
+      ]
+    },
+    {
+      "id": "03",
+      "slug": "elevate_exterior_approach",
+      "title": "Elevate Exterior Approach",
+      "mood": "afternoon",
+      "targetAnchor": {
+        "section": "explore",
+        "stage": 4,
+        "startProgress": 0.36,
+        "endProgress": 0.62
+      },
+      "startFrameRel": "CINEMATIC_GENERATION/keyframes/03_elevate_exterior_approach_start.png",
+      "endFrameRel": "CINEMATIC_GENERATION/keyframes/03_elevate_exterior_approach_end.png",
+      "promptFileRel": "CINEMATIC_GENERATION/prompts/03_elevate_exterior_approach.txt",
+      "expectedRawClipRel": "CINEMATIC_GENERATION/raw_clips/03_elevate_exterior_approach.mp4",
+      "recommendedSettings": {
+        "workflow": "Google Flow \u2014 Frames to Video",
+        "model": "Veo 3.1 / Veo 2 Frames-to-Video",
+        "aspectRatio": "16:9",
+        "durationSec": 8,
+        "outputsPerPrompt": 1
+      },
+      "promptText": "Architectural visualization film moving smoothly between the start and end keyframes toward Conscient Hines Elevate's northern approach road. Strictly preserve the Ricardo Bofill Taller de Arquitectura ivory plaster colonnaded grid facade, stepped H-wing setbacks, bronze UPVC glazing proportions, palm avenue, and elliptical stone rotonda. Clear North Indian afternoon daylight, crisp shadow geometry across 60m frontage and podium terrace.",
+      "inspection": {
+        "accepted": false,
+        "reason": "awaiting_user_google_flow_generation"
+      },
+      "sourceStatus": "blender_cycles_baseline",
+      "mp4Url": "/assets/cinematic/sequences/03_elevate_exterior_approach.mp4",
+      "posterUrl": "/assets/cinematic/sequences/03_elevate_exterior_approach_poster.webp",
+      "mp4Bytes": 625631,
+      "durationSec": 4.21,
+      "frameSequenceUrls": [
+        "/assets/cinematic/sequences/03_elevate_exterior_approach/frame_01.webp",
+        "/assets/cinematic/sequences/03_elevate_exterior_approach/frame_02.webp",
+        "/assets/cinematic/sequences/03_elevate_exterior_approach/frame_03.webp",
+        "/assets/cinematic/sequences/03_elevate_exterior_approach/frame_04.webp",
+        "/assets/cinematic/sequences/03_elevate_exterior_approach/frame_05.webp",
+        "/assets/cinematic/sequences/03_elevate_exterior_approach/frame_06.webp",
+        "/assets/cinematic/sequences/03_elevate_exterior_approach/frame_07.webp",
+        "/assets/cinematic/sequences/03_elevate_exterior_approach/frame_08.webp",
+        "/assets/cinematic/sequences/03_elevate_exterior_approach/frame_09.webp",
+        "/assets/cinematic/sequences/03_elevate_exterior_approach/frame_10.webp",
+        "/assets/cinematic/sequences/03_elevate_exterior_approach/frame_11.webp"
+      ]
+    },
+    {
+      "id": "04",
+      "slug": "five_tower_reveal",
+      "title": "Five-Tower Reveal",
+      "mood": "afternoon",
+      "targetAnchor": {
+        "section": "explore",
+        "stage": 5,
+        "startProgress": 0.62,
+        "endProgress": 0.8
+      },
+      "startFrameRel": "CINEMATIC_GENERATION/keyframes/04_five_tower_reveal_start.png",
+      "endFrameRel": "CINEMATIC_GENERATION/keyframes/04_five_tower_reveal_end.png",
+      "promptFileRel": "CINEMATIC_GENERATION/prompts/04_five_tower_reveal.txt",
+      "expectedRawClipRel": "CINEMATIC_GENERATION/raw_clips/04_five_tower_reveal.mp4",
+      "recommendedSettings": {
+        "workflow": "Google Flow \u2014 Frames to Video",
+        "model": "Veo 3.1 / Veo 2 Frames-to-Video",
+        "aspectRatio": "16:9",
+        "durationSec": 8,
+        "outputsPerPrompt": 1
+      },
+      "promptText": "Monumental architectural showcase pull-up smoothly bridging start and end frames around Conscient Hines Elevate's five residential towers. Keep exact tower spacing, recessed glass loggias, vertical GRC perforated Jaali screens, L-shaped 1.8m cantilevered glass balconies, and stepped dual-height crowns unchanged. Refined editorial tone, warm travertine stone podium, azure sky reflection in glass railings, no invented towers or altered skylines.",
+      "inspection": {
+        "accepted": false,
+        "reason": "awaiting_user_google_flow_generation"
+      },
+      "sourceStatus": "blender_cycles_baseline",
+      "mp4Url": "/assets/cinematic/sequences/04_five_tower_reveal.mp4",
+      "posterUrl": "/assets/cinematic/sequences/04_five_tower_reveal_poster.webp",
+      "mp4Bytes": 779180,
+      "durationSec": 4.21,
+      "frameSequenceUrls": [
+        "/assets/cinematic/sequences/04_five_tower_reveal/frame_01.webp",
+        "/assets/cinematic/sequences/04_five_tower_reveal/frame_02.webp",
+        "/assets/cinematic/sequences/04_five_tower_reveal/frame_03.webp",
+        "/assets/cinematic/sequences/04_five_tower_reveal/frame_04.webp",
+        "/assets/cinematic/sequences/04_five_tower_reveal/frame_05.webp",
+        "/assets/cinematic/sequences/04_five_tower_reveal/frame_06.webp",
+        "/assets/cinematic/sequences/04_five_tower_reveal/frame_07.webp",
+        "/assets/cinematic/sequences/04_five_tower_reveal/frame_08.webp",
+        "/assets/cinematic/sequences/04_five_tower_reveal/frame_09.webp",
+        "/assets/cinematic/sequences/04_five_tower_reveal/frame_10.webp",
+        "/assets/cinematic/sequences/04_five_tower_reveal/frame_11.webp"
+      ]
+    },
+    {
+      "id": "05",
+      "slug": "central_water_spine",
+      "title": "Central Water Spine",
+      "mood": "afternoon",
+      "targetAnchor": {
+        "section": "explore",
+        "stage": 6,
+        "startProgress": 0.8,
+        "endProgress": 0.9
+      },
+      "startFrameRel": "CINEMATIC_GENERATION/keyframes/05_central_water_spine_start.png",
+      "endFrameRel": "CINEMATIC_GENERATION/keyframes/05_central_water_spine_end.png",
+      "promptFileRel": "CINEMATIC_GENERATION/prompts/05_central_water_spine.txt",
+      "expectedRawClipRel": "CINEMATIC_GENERATION/raw_clips/05_central_water_spine.mp4",
+      "recommendedSettings": {
+        "workflow": "Google Flow \u2014 Frames to Video",
+        "model": "Veo 3.1 / Veo 2 Frames-to-Video",
+        "aspectRatio": "16:9",
+        "durationSec": 8,
+        "outputsPerPrompt": 1
+      },
+      "promptText": "Architectural steady-cam walkthrough between the start and end keyframes along the vehicle-free Central Water Spine of Elevate Sector 59. Preserve the limestone arcade piers flanking left and right, tranquil turquoise reflecting channel ripples catching soft sunlight, flanking date palms, and twin-wing Tower C rising symmetrically ahead at the end of the axial axis. Photorealistic architectural stone textures, calm breeze over palms and pool water, zero distortion of building mullions.",
+      "inspection": {
+        "accepted": false,
+        "reason": "awaiting_user_google_flow_generation"
+      },
+      "sourceStatus": "blender_cycles_baseline",
+      "mp4Url": "/assets/cinematic/sequences/05_central_water_spine.mp4",
+      "posterUrl": "/assets/cinematic/sequences/05_central_water_spine_poster.webp",
+      "mp4Bytes": 458978,
+      "durationSec": 4.21,
+      "frameSequenceUrls": [
+        "/assets/cinematic/sequences/05_central_water_spine/frame_01.webp",
+        "/assets/cinematic/sequences/05_central_water_spine/frame_02.webp",
+        "/assets/cinematic/sequences/05_central_water_spine/frame_03.webp",
+        "/assets/cinematic/sequences/05_central_water_spine/frame_04.webp",
+        "/assets/cinematic/sequences/05_central_water_spine/frame_05.webp",
+        "/assets/cinematic/sequences/05_central_water_spine/frame_06.webp",
+        "/assets/cinematic/sequences/05_central_water_spine/frame_07.webp",
+        "/assets/cinematic/sequences/05_central_water_spine/frame_08.webp",
+        "/assets/cinematic/sequences/05_central_water_spine/frame_09.webp",
+        "/assets/cinematic/sequences/05_central_water_spine/frame_10.webp",
+        "/assets/cinematic/sequences/05_central_water_spine/frame_11.webp"
+      ]
+    },
+    {
+      "id": "06",
+      "slug": "landscaped_amenities",
+      "title": "Landscaped Amenities",
+      "mood": "afternoon",
+      "targetAnchor": {
+        "section": "explore",
+        "stage": 6,
+        "startProgress": 0.86,
+        "endProgress": 0.96
+      },
+      "startFrameRel": "CINEMATIC_GENERATION/keyframes/06_landscaped_amenities_start.png",
+      "endFrameRel": "CINEMATIC_GENERATION/keyframes/06_landscaped_amenities_end.png",
+      "promptFileRel": "CINEMATIC_GENERATION/prompts/06_landscaped_amenities.txt",
+      "expectedRawClipRel": "CINEMATIC_GENERATION/raw_clips/06_landscaped_amenities.mp4",
+      "recommendedSettings": {
+        "workflow": "Google Flow \u2014 Frames to Video",
+        "model": "Veo 3.1 / Veo 2 Frames-to-Video",
+        "aspectRatio": "16:9",
+        "durationSec": 8,
+        "outputsPerPrompt": 1
+      },
+      "promptText": "Quiet luxury resort-style architectural cinematography tracking smoothly from the start colonnade angle to the end Active Club pool courtyard view. Maintain faithful travertine double-height columns, glazed fitness pavilion roof deck, stepped emerald lawn berms, mature palms, and surrounding ivory H-wing facades. Subtle water shimmer, warm stone bounce lighting, natural foliage sway without hallucinated umbrellas or signage.",
+      "inspection": {
+        "accepted": false,
+        "reason": "awaiting_user_google_flow_generation"
+      },
+      "sourceStatus": "blender_cycles_baseline",
+      "mp4Url": "/assets/cinematic/sequences/06_landscaped_amenities.mp4",
+      "posterUrl": "/assets/cinematic/sequences/06_landscaped_amenities_poster.webp",
+      "mp4Bytes": 366969,
+      "durationSec": 4.21,
+      "frameSequenceUrls": [
+        "/assets/cinematic/sequences/06_landscaped_amenities/frame_01.webp",
+        "/assets/cinematic/sequences/06_landscaped_amenities/frame_02.webp",
+        "/assets/cinematic/sequences/06_landscaped_amenities/frame_03.webp",
+        "/assets/cinematic/sequences/06_landscaped_amenities/frame_04.webp",
+        "/assets/cinematic/sequences/06_landscaped_amenities/frame_05.webp",
+        "/assets/cinematic/sequences/06_landscaped_amenities/frame_06.webp",
+        "/assets/cinematic/sequences/06_landscaped_amenities/frame_07.webp",
+        "/assets/cinematic/sequences/06_landscaped_amenities/frame_08.webp",
+        "/assets/cinematic/sequences/06_landscaped_amenities/frame_09.webp",
+        "/assets/cinematic/sequences/06_landscaped_amenities/frame_10.webp",
+        "/assets/cinematic/sequences/06_landscaped_amenities/frame_11.webp"
+      ]
+    },
+    {
+      "id": "07",
+      "slug": "apartment_entrance",
+      "title": "Apartment Entrance (Type 3C)",
+      "mood": "morning",
+      "targetAnchor": {
+        "section": "walkthrough",
+        "stage": 3,
+        "startProgress": 0.25,
+        "endProgress": 0.29
+      },
+      "startFrameRel": "CINEMATIC_GENERATION/keyframes/07_apartment_entrance_start.png",
+      "endFrameRel": "CINEMATIC_GENERATION/keyframes/07_apartment_entrance_end.png",
+      "promptFileRel": "CINEMATIC_GENERATION/prompts/07_apartment_entrance.txt",
+      "expectedRawClipRel": "CINEMATIC_GENERATION/raw_clips/07_apartment_entrance.mp4",
+      "recommendedSettings": {
+        "workflow": "Google Flow \u2014 Frames to Video",
+        "model": "Veo 3.1 / Veo 2 Frames-to-Video",
+        "aspectRatio": "16:9",
+        "durationSec": 8,
+        "outputsPerPrompt": 1
+      },
+      "promptText": "Human eye-level (1.58m) interior architectural walkthrough gliding cleanly forward from the Type 3C marble foyer to the central dining and living axis. Strictly maintain the Botticino marble flooring, matte ivory plaster walls, linear ceiling gypsum cove tray with soft warm indirect LED strip, open kitchen portal on left, walnut doorway frames, and balanced dining table geometry. Crisp morning natural light diffusing through sheer balcony drapes ahead.",
+      "inspection": {
+        "accepted": false,
+        "reason": "awaiting_user_google_flow_generation"
+      },
+      "sourceStatus": "blender_cycles_baseline",
+      "mp4Url": "/assets/cinematic/sequences/07_apartment_entrance.mp4",
+      "posterUrl": "/assets/cinematic/sequences/07_apartment_entrance_poster.webp",
+      "mp4Bytes": 241063,
+      "durationSec": 4.21,
+      "frameSequenceUrls": [
+        "/assets/cinematic/sequences/07_apartment_entrance/frame_01.webp",
+        "/assets/cinematic/sequences/07_apartment_entrance/frame_02.webp",
+        "/assets/cinematic/sequences/07_apartment_entrance/frame_03.webp",
+        "/assets/cinematic/sequences/07_apartment_entrance/frame_04.webp",
+        "/assets/cinematic/sequences/07_apartment_entrance/frame_05.webp",
+        "/assets/cinematic/sequences/07_apartment_entrance/frame_06.webp",
+        "/assets/cinematic/sequences/07_apartment_entrance/frame_07.webp",
+        "/assets/cinematic/sequences/07_apartment_entrance/frame_08.webp",
+        "/assets/cinematic/sequences/07_apartment_entrance/frame_09.webp",
+        "/assets/cinematic/sequences/07_apartment_entrance/frame_10.webp",
+        "/assets/cinematic/sequences/07_apartment_entrance/frame_11.webp"
+      ]
+    },
+    {
+      "id": "08",
+      "slug": "living_room_walkthrough",
+      "title": "Living Room Walkthrough",
+      "mood": "afternoon",
+      "targetAnchor": {
+        "section": "walkthrough",
+        "stage": 3,
+        "startProgress": 0.29,
+        "endProgress": 0.38
+      },
+      "startFrameRel": "CINEMATIC_GENERATION/keyframes/08_living_room_walkthrough_start.png",
+      "endFrameRel": "CINEMATIC_GENERATION/keyframes/08_living_room_walkthrough_end.png",
+      "promptFileRel": "CINEMATIC_GENERATION/prompts/08_living_room_walkthrough.txt",
+      "expectedRawClipRel": "CINEMATIC_GENERATION/raw_clips/08_living_room_walkthrough.mp4",
+      "recommendedSettings": {
+        "workflow": "Google Flow \u2014 Frames to Video",
+        "model": "Veo 3.1 / Veo 2 Frames-to-Video",
+        "aspectRatio": "16:9",
+        "durationSec": 8,
+        "outputsPerPrompt": 1
+      },
+      "promptText": "Photorealistic eye-level interior steadicam motion seamlessly interpolating start and end compositions of the Elevate Type 3C living room. Preserve the L-shaped oatmeal boucle sectional sofa with sage throw pillows, low travertine coffee table with art book and ceramic vessel, marble-topped walnut media credenza with thin dark OLED display, linear chandelier, and side-gathered linen sheer drapes framing North sliders. Subtle afternoon sun reflections on brushed bronze mullions and timber legs.",
+      "inspection": {
+        "accepted": false,
+        "reason": "awaiting_user_google_flow_generation"
+      },
+      "sourceStatus": "blender_cycles_baseline",
+      "mp4Url": "/assets/cinematic/sequences/08_living_room_walkthrough.mp4",
+      "posterUrl": "/assets/cinematic/sequences/08_living_room_walkthrough_poster.webp",
+      "mp4Bytes": 255160,
+      "durationSec": 4.21,
+      "frameSequenceUrls": [
+        "/assets/cinematic/sequences/08_living_room_walkthrough/frame_01.webp",
+        "/assets/cinematic/sequences/08_living_room_walkthrough/frame_02.webp",
+        "/assets/cinematic/sequences/08_living_room_walkthrough/frame_03.webp",
+        "/assets/cinematic/sequences/08_living_room_walkthrough/frame_04.webp",
+        "/assets/cinematic/sequences/08_living_room_walkthrough/frame_05.webp",
+        "/assets/cinematic/sequences/08_living_room_walkthrough/frame_06.webp",
+        "/assets/cinematic/sequences/08_living_room_walkthrough/frame_07.webp",
+        "/assets/cinematic/sequences/08_living_room_walkthrough/frame_08.webp",
+        "/assets/cinematic/sequences/08_living_room_walkthrough/frame_09.webp",
+        "/assets/cinematic/sequences/08_living_room_walkthrough/frame_10.webp",
+        "/assets/cinematic/sequences/08_living_room_walkthrough/frame_11.webp"
+      ]
+    },
+    {
+      "id": "09",
+      "slug": "kitchen_reveal",
+      "title": "Kitchen Reveal",
+      "mood": "morning",
+      "targetAnchor": {
+        "section": "walkthrough",
+        "stage": 5,
+        "startProgress": 0.5,
+        "endProgress": 0.54
+      },
+      "startFrameRel": "CINEMATIC_GENERATION/keyframes/09_kitchen_reveal_start.png",
+      "endFrameRel": "CINEMATIC_GENERATION/keyframes/09_kitchen_reveal_end.png",
+      "promptFileRel": "CINEMATIC_GENERATION/prompts/09_kitchen_reveal.txt",
+      "expectedRawClipRel": "CINEMATIC_GENERATION/raw_clips/09_kitchen_reveal.mp4",
+      "recommendedSettings": {
+        "workflow": "Google Flow \u2014 Frames to Video",
+        "model": "Veo 3.1 / Veo 2 Frames-to-Video",
+        "aspectRatio": "16:9",
+        "durationSec": 8,
+        "outputsPerPrompt": 1
+      },
+      "promptText": "Clean eye-level architectural kitchen reveal gliding straight through the kitchen portal along exact start and end compositions. Strictly preserve parallel taupe-lacquered base and overhead cabinetry, pale Calacatta quartz countertops, dark brushed induction hob and chimney hood on the left return, double refrigerator recess, honed slate flooring, and glazed door opening onto the utility balcony ahead. Bright natural daylight pouring from the utility terrace.",
+      "inspection": {
+        "accepted": false,
+        "reason": "awaiting_user_google_flow_generation"
+      },
+      "sourceStatus": "blender_cycles_baseline",
+      "mp4Url": "/assets/cinematic/sequences/09_kitchen_reveal.mp4",
+      "posterUrl": "/assets/cinematic/sequences/09_kitchen_reveal_poster.webp",
+      "mp4Bytes": 216034,
+      "durationSec": 4.21,
+      "frameSequenceUrls": [
+        "/assets/cinematic/sequences/09_kitchen_reveal/frame_01.webp",
+        "/assets/cinematic/sequences/09_kitchen_reveal/frame_02.webp",
+        "/assets/cinematic/sequences/09_kitchen_reveal/frame_03.webp",
+        "/assets/cinematic/sequences/09_kitchen_reveal/frame_04.webp",
+        "/assets/cinematic/sequences/09_kitchen_reveal/frame_05.webp",
+        "/assets/cinematic/sequences/09_kitchen_reveal/frame_06.webp",
+        "/assets/cinematic/sequences/09_kitchen_reveal/frame_07.webp",
+        "/assets/cinematic/sequences/09_kitchen_reveal/frame_08.webp",
+        "/assets/cinematic/sequences/09_kitchen_reveal/frame_09.webp",
+        "/assets/cinematic/sequences/09_kitchen_reveal/frame_10.webp",
+        "/assets/cinematic/sequences/09_kitchen_reveal/frame_11.webp"
+      ]
+    },
+    {
+      "id": "10",
+      "slug": "master_bedroom",
+      "title": "Master Bedroom",
+      "mood": "sunset",
+      "targetAnchor": {
+        "section": "walkthrough",
+        "stage": 6,
+        "startProgress": 0.7,
+        "endProgress": 0.78
+      },
+      "startFrameRel": "CINEMATIC_GENERATION/keyframes/10_master_bedroom_start.png",
+      "endFrameRel": "CINEMATIC_GENERATION/keyframes/10_master_bedroom_end.png",
+      "promptFileRel": "CINEMATIC_GENERATION/prompts/10_master_bedroom.txt",
+      "expectedRawClipRel": "CINEMATIC_GENERATION/raw_clips/10_master_bedroom.mp4",
+      "recommendedSettings": {
+        "workflow": "Google Flow \u2014 Frames to Video",
+        "model": "Veo 3.1 / Veo 2 Frames-to-Video",
+        "aspectRatio": "16:9",
+        "durationSec": 8,
+        "outputsPerPrompt": 1
+      },
+      "promptText": "Serene sunset interior walkthrough between start and end master bedroom frames inside Type 3C. Keep exact European oak flooring, upholstered king bed backed flush against East wall with sage knit throw, twin walnut nightstands with warm glowing brass ceramic lamps, low walnut dresser beneath West window, side-draped sheer curtains, and dual North-West glazing geometry unchanged. Golden 17:40 sunset light grazing pillow pleats and warm cove recess.",
+      "inspection": {
+        "accepted": false,
+        "reason": "awaiting_user_google_flow_generation"
+      },
+      "sourceStatus": "blender_cycles_baseline",
+      "mp4Url": "/assets/cinematic/sequences/10_master_bedroom.mp4",
+      "posterUrl": "/assets/cinematic/sequences/10_master_bedroom_poster.webp",
+      "mp4Bytes": 180883,
+      "durationSec": 4.21,
+      "frameSequenceUrls": [
+        "/assets/cinematic/sequences/10_master_bedroom/frame_01.webp",
+        "/assets/cinematic/sequences/10_master_bedroom/frame_02.webp",
+        "/assets/cinematic/sequences/10_master_bedroom/frame_03.webp",
+        "/assets/cinematic/sequences/10_master_bedroom/frame_04.webp",
+        "/assets/cinematic/sequences/10_master_bedroom/frame_05.webp",
+        "/assets/cinematic/sequences/10_master_bedroom/frame_06.webp",
+        "/assets/cinematic/sequences/10_master_bedroom/frame_07.webp",
+        "/assets/cinematic/sequences/10_master_bedroom/frame_08.webp",
+        "/assets/cinematic/sequences/10_master_bedroom/frame_09.webp",
+        "/assets/cinematic/sequences/10_master_bedroom/frame_10.webp",
+        "/assets/cinematic/sequences/10_master_bedroom/frame_11.webp"
+      ]
+    },
+    {
+      "id": "11",
+      "slug": "lounge",
+      "title": "Family Lounge / Study",
+      "mood": "afternoon",
+      "targetAnchor": {
+        "section": "walkthrough",
+        "stage": 4,
+        "startProgress": 0.38,
+        "endProgress": 0.45
+      },
+      "startFrameRel": "CINEMATIC_GENERATION/keyframes/11_lounge_start.png",
+      "endFrameRel": "CINEMATIC_GENERATION/keyframes/11_lounge_end.png",
+      "promptFileRel": "CINEMATIC_GENERATION/prompts/11_lounge.txt",
+      "expectedRawClipRel": "CINEMATIC_GENERATION/raw_clips/11_lounge.mp4",
+      "recommendedSettings": {
+        "workflow": "Google Flow \u2014 Frames to Video",
+        "model": "Veo 3.1 / Veo 2 Frames-to-Video",
+        "aspectRatio": "16:9",
+        "durationSec": 8,
+        "outputsPerPrompt": 1
+      },
+      "promptText": "Calm architectural interior push-in connecting the central living portal to the compact 9'5\" x 8'0\" Type 3C Family Lounge. Preserve exact proportions of the compact oatmeal two-seater loveseat, slender walnut and bronze study credenza, dropped ceiling cove perimeter, and corner double glazing looking out to North-East balcony greenery. Natural soft indoor-outdoor brightness balance without adding extra chairs or bookshelves.",
+      "inspection": {
+        "accepted": false,
+        "reason": "awaiting_user_google_flow_generation"
+      },
+      "sourceStatus": "blender_cycles_baseline",
+      "mp4Url": "/assets/cinematic/sequences/11_lounge.mp4",
+      "posterUrl": "/assets/cinematic/sequences/11_lounge_poster.webp",
+      "mp4Bytes": 187823,
+      "durationSec": 4.21,
+      "frameSequenceUrls": [
+        "/assets/cinematic/sequences/11_lounge/frame_01.webp",
+        "/assets/cinematic/sequences/11_lounge/frame_02.webp",
+        "/assets/cinematic/sequences/11_lounge/frame_03.webp",
+        "/assets/cinematic/sequences/11_lounge/frame_04.webp",
+        "/assets/cinematic/sequences/11_lounge/frame_05.webp",
+        "/assets/cinematic/sequences/11_lounge/frame_06.webp",
+        "/assets/cinematic/sequences/11_lounge/frame_07.webp",
+        "/assets/cinematic/sequences/11_lounge/frame_08.webp",
+        "/assets/cinematic/sequences/11_lounge/frame_09.webp",
+        "/assets/cinematic/sequences/11_lounge/frame_10.webp",
+        "/assets/cinematic/sequences/11_lounge/frame_11.webp"
+      ]
+    },
+    {
+      "id": "12",
+      "slug": "balcony_reveal",
+      "title": "Floor-Specific Balcony Reveal",
+      "mood": "sunset",
+      "targetAnchor": {
+        "section": "walkthrough",
+        "stage": 8,
+        "startProgress": 0.94,
+        "endProgress": 1.0
+      },
+      "startFrameRel": "CINEMATIC_GENERATION/keyframes/12_balcony_reveal_start.png",
+      "endFrameRel": "CINEMATIC_GENERATION/keyframes/12_balcony_reveal_end.png",
+      "promptFileRel": "CINEMATIC_GENERATION/prompts/12_balcony_reveal.txt",
+      "expectedRawClipRel": "CINEMATIC_GENERATION/raw_clips/12_balcony_reveal.mp4",
+      "recommendedSettings": {
+        "workflow": "Google Flow \u2014 Frames to Video",
+        "model": "Veo 3.1 / Veo 2 Frames-to-Video",
+        "aspectRatio": "16:9",
+        "durationSec": 8,
+        "outputsPerPrompt": 1
+      },
+      "promptText": "Seamless architectural step-out transition beginning inside the glazed North sliders of Type 3C and arriving atop the 18th-floor elevated terrace facing Elevate's inner courtyard and Sector 59 horizon. Strictly maintain bronze glazing transoms, 1800mm wide timber balcony decking, terrazzo palm planters, glass balustrade handrail height (1200mm), flanking ivory RBTA facade piers, and courtyard turquoise pools below. Golden sunset reflections on balustrade glass; do not invent iconic city skylines.",
+      "inspection": {
+        "accepted": false,
+        "reason": "awaiting_user_google_flow_generation"
+      },
+      "sourceStatus": "blender_cycles_baseline",
+      "mp4Url": "/assets/cinematic/sequences/12_balcony_reveal.mp4",
+      "posterUrl": "/assets/cinematic/sequences/12_balcony_reveal_poster.webp",
+      "mp4Bytes": 485912,
+      "durationSec": 4.21,
+      "frameSequenceUrls": [
+        "/assets/cinematic/sequences/12_balcony_reveal/frame_01.webp",
+        "/assets/cinematic/sequences/12_balcony_reveal/frame_02.webp",
+        "/assets/cinematic/sequences/12_balcony_reveal/frame_03.webp",
+        "/assets/cinematic/sequences/12_balcony_reveal/frame_04.webp",
+        "/assets/cinematic/sequences/12_balcony_reveal/frame_05.webp",
+        "/assets/cinematic/sequences/12_balcony_reveal/frame_06.webp",
+        "/assets/cinematic/sequences/12_balcony_reveal/frame_07.webp",
+        "/assets/cinematic/sequences/12_balcony_reveal/frame_08.webp",
+        "/assets/cinematic/sequences/12_balcony_reveal/frame_09.webp",
+        "/assets/cinematic/sequences/12_balcony_reveal/frame_10.webp",
+        "/assets/cinematic/sequences/12_balcony_reveal/frame_11.webp"
+      ]
+    },
+    {
+      "id": "13",
+      "slug": "evening_exterior",
+      "title": "Evening Exterior Twilight",
+      "mood": "twilight",
+      "targetAnchor": {
+        "section": "explore",
+        "stage": 7,
+        "startProgress": 0.92,
+        "endProgress": 1.0
+      },
+      "startFrameRel": "CINEMATIC_GENERATION/keyframes/13_evening_exterior_start.png",
+      "endFrameRel": "CINEMATIC_GENERATION/keyframes/13_evening_exterior_end.png",
+      "promptFileRel": "CINEMATIC_GENERATION/prompts/13_evening_exterior.txt",
+      "expectedRawClipRel": "CINEMATIC_GENERATION/raw_clips/13_evening_exterior.mp4",
+      "recommendedSettings": {
+        "workflow": "Google Flow \u2014 Frames to Video",
+        "model": "Veo 3.1 / Veo 2 Frames-to-Video",
+        "aspectRatio": "16:9",
+        "durationSec": 8,
+        "outputsPerPrompt": 1
+      },
+      "promptText": "Architectural blue-hour exterior twilight ascent pulling gracefully back from Elevate Sector 59's warmly lit courtyard promenade toward an elevated wide shot of all five towers. Maintain faithful ivory facade pilasters, travertine colonnade uplighting, soft glowing recessed residential glass bays in 2700K amber warmth, reflecting pool shimmer, and surrounding low Sector 59 massing against deep indigo twilight sky. Calm luxury film finish, zero lens-flare clutter, no fabricated signage.",
+      "inspection": {
+        "accepted": false,
+        "reason": "awaiting_user_google_flow_generation"
+      },
+      "sourceStatus": "blender_cycles_baseline",
+      "mp4Url": "/assets/cinematic/sequences/13_evening_exterior.mp4",
+      "posterUrl": "/assets/cinematic/sequences/13_evening_exterior_poster.webp",
+      "mp4Bytes": 529876,
+      "durationSec": 4.21,
+      "frameSequenceUrls": [
+        "/assets/cinematic/sequences/13_evening_exterior/frame_01.webp",
+        "/assets/cinematic/sequences/13_evening_exterior/frame_02.webp",
+        "/assets/cinematic/sequences/13_evening_exterior/frame_03.webp",
+        "/assets/cinematic/sequences/13_evening_exterior/frame_04.webp",
+        "/assets/cinematic/sequences/13_evening_exterior/frame_05.webp",
+        "/assets/cinematic/sequences/13_evening_exterior/frame_06.webp",
+        "/assets/cinematic/sequences/13_evening_exterior/frame_07.webp",
+        "/assets/cinematic/sequences/13_evening_exterior/frame_08.webp",
+        "/assets/cinematic/sequences/13_evening_exterior/frame_09.webp",
+        "/assets/cinematic/sequences/13_evening_exterior/frame_10.webp",
+        "/assets/cinematic/sequences/13_evening_exterior/frame_11.webp"
+      ]
+    }
+  ]
+}

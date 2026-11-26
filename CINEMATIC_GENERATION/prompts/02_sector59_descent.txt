@@ -1,0 +1,13 @@
+SCENE 02 — Sector 59 Descent
+RECOMMENDED GOOGLE FLOW SETTINGS: Veo Frames-to-Video | 16:9 | 8s | 1 output per prompt (preserve AI Pro allowance)
+START FRAME: CINEMATIC_GENERATION/keyframes/02_sector59_descent_start.png
+END FRAME: CINEMATIC_GENERATION/keyframes/02_sector59_descent_end.png
+EXPECTED RAW OUTPUT FILENAME: CINEMATIC_GENERATION/raw_clips/02_sector59_descent.mp4
+
+CAMERA MOTION: Continuous angled orbital descent crossing Golf Course Extension Road toward the Conscient Hines Elevate site.
+
+PROMPT:
+Photorealistic architectural drone descent matching the exact start and end camera frames over Sector 59, Gurugram. Maintain faithful urban block geometry, road grid proportions, and the five-tower Conscient Hines Elevate envelope emerging ahead at the end of the corridor. No invented logos or synthetic street signs; authentic warm limestone, tarmac, soft dusty-gold northern Indian morning sunlight and natural shadows.
+
+NEGATIVE CONSTRAINTS:
+No added skyscraper towers, no altered window proportions, no floating text or realtor signage, no warped railings, no morphing room walls or extra furniture.

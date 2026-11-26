@@ -1,0 +1,13 @@
+SCENE 04 — Five-Tower Reveal
+RECOMMENDED GOOGLE FLOW SETTINGS: Veo Frames-to-Video | 16:9 | 8s | 1 output per prompt (preserve AI Pro allowance)
+START FRAME: CINEMATIC_GENERATION/keyframes/04_five_tower_reveal_start.png
+END FRAME: CINEMATIC_GENERATION/keyframes/04_five_tower_reveal_end.png
+EXPECTED RAW OUTPUT FILENAME: CINEMATIC_GENERATION/raw_clips/04_five_tower_reveal.mp4
+
+CAMERA MOTION: Sweeping right-climbing helicopter arc revealing all five residential towers (E, A, D, B, C) and their rooftop sculptural portal crowns.
+
+PROMPT:
+Monumental architectural showcase pull-up smoothly bridging start and end frames around Conscient Hines Elevate's five residential towers. Keep exact tower spacing, recessed glass loggias, vertical GRC perforated Jaali screens, L-shaped 1.8m cantilevered glass balconies, and stepped dual-height crowns unchanged. Refined editorial tone, warm travertine stone podium, azure sky reflection in glass railings, no invented towers or altered skylines.
+
+NEGATIVE CONSTRAINTS:
+No added skyscraper towers, no altered window proportions, no floating text or realtor signage, no warped railings, no morphing room walls or extra furniture.

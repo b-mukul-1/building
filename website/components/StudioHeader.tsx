@@ -1,19 +1,22 @@
 import { descentPathData, useElevateStore } from '../store/useElevateStore';
+import { useCinemaStore } from '../store/useCinemaStore';
 import { cancelDisassemblyAnimation } from '../scene/disassemblyController';
 
 export const DESCENT_END_SCROLL_FRAC = 0.74;
 
 export function scrollWindowToProgress(journeyProgress: number, spreadOverride?: number) {
-  const section = document.getElementById('explore');
   const clampedJourney = Math.max(0, Math.min(1, journeyProgress));
   const reduced = useElevateStore.getState().reducedMotion;
+  const isCompact = typeof window !== 'undefined' ? window.innerWidth < 820 : false;
 
   cancelDisassemblyAnimation();
-  useElevateStore.getState().setJourneyProgress(clampedJourney, window.innerWidth < 820);
+  useElevateStore.getState().setJourneyProgress(clampedJourney, isCompact);
   if (spreadOverride !== undefined) {
     useElevateStore.getState().setSpread(spreadOverride);
   }
 
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+  const section = document.getElementById('explore');
   if (!section || reduced || section.scrollHeight <= window.innerHeight + 80) {
     return;
   }
@@ -34,6 +37,8 @@ export function scrollWindowToProgress(journeyProgress: number, spreadOverride?:
 
 export function StudioHeader() {
   const activeStage = useElevateStore((s) => s.activeStage);
+  const drawerOpen = useCinemaStore((s) => s.drawerOpen);
+  const setDrawerOpen = useCinemaStore((s) => s.setDrawerOpen);
   const stages = descentPathData.stages;
 
   return (
@@ -64,11 +69,20 @@ export function StudioHeader() {
           aria-current={activeStage === 7 ? 'step' : undefined}
           onClick={() => scrollWindowToProgress(stages[stages.length - 1].progress, 0)}
         >
-          07 Interactive Study ↓
+          07 Interactive ↓
         </button>
         <a href="#plans">Layouts</a>
         <a href="#interior-3c">3C Residence</a>
         <a href="#walkthrough">Walkthrough</a>
+        <button
+          type="button"
+          id="cinema-drawer-btn"
+          className="header-jump"
+          aria-expanded={drawerOpen}
+          onClick={() => setDrawerOpen(!drawerOpen)}
+        >
+          Cinematics ▸
+        </button>
       </nav>
     </header>
   );

@@ -290,3 +290,53 @@ export interface ApartmentBlueprintData {
     guidedWaypoints: WalkthroughGuidedWaypoint[];
   };
 }
+
+export interface CinematicSceneRecord {
+  id: string;
+  slug: string;
+  title: string;
+  mood: string;
+  targetAnchor: {
+    section: 'explore' | 'walkthrough';
+    stage: number;
+    startProgress: number;
+    endProgress: number;
+  };
+  startFrameRel: string;
+  endFrameRel: string;
+  promptFileRel: string;
+  expectedRawClipRel: string;
+  recommendedSettings: {
+    workflow: string;
+    model: string;
+    aspectRatio: string;
+    durationSec: number;
+    outputsPerPrompt: number;
+  };
+  promptText: string;
+  inspection: {
+    accepted: boolean;
+    reason: string;
+    startMae?: number;
+    endMae?: number;
+  };
+  sourceStatus: 'google_flow_verified' | 'blender_cycles_baseline';
+  mp4Url: string;
+  posterUrl: string;
+  mp4Bytes: number;
+  durationSec: number;
+  frameSequenceUrls: string[];
+}
+
+export interface CinematicManifestData {
+  schemaVersion: string;
+  generatedAt: string;
+  pipelineNotes: string;
+  counts: {
+    totalScenes: number;
+    googleFlowVerified: number;
+    rejectedClips: number;
+    cyclesBaselineFallback: number;
+  };
+  scenes: CinematicSceneRecord[];
+}

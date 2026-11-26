@@ -1,0 +1,13 @@
+SCENE 09 — Kitchen Reveal
+RECOMMENDED GOOGLE FLOW SETTINGS: Veo Frames-to-Video | 16:9 | 8s | 1 output per prompt (preserve AI Pro allowance)
+START FRAME: CINEMATIC_GENERATION/keyframes/09_kitchen_reveal_start.png
+END FRAME: CINEMATIC_GENERATION/keyframes/09_kitchen_reveal_end.png
+EXPECTED RAW OUTPUT FILENAME: CINEMATIC_GENERATION/raw_clips/09_kitchen_reveal.mp4
+
+CAMERA MOTION: Steady axial push-in from the Dining gallery through the full-height walnut transom archway into the double-galley modular kitchen.
+
+PROMPT:
+Clean eye-level architectural kitchen reveal gliding straight through the kitchen portal along exact start and end compositions. Strictly preserve parallel taupe-lacquered base and overhead cabinetry, pale Calacatta quartz countertops, dark brushed induction hob and chimney hood on the left return, double refrigerator recess, honed slate flooring, and glazed door opening onto the utility balcony ahead. Bright natural daylight pouring from the utility terrace.
+
+NEGATIVE CONSTRAINTS:
+No added skyscraper towers, no altered window proportions, no floating text or realtor signage, no warped railings, no morphing room walls or extra furniture.

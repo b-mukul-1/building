@@ -1,0 +1,13 @@
+SCENE 10 — Master Bedroom
+RECOMMENDED GOOGLE FLOW SETTINGS: Veo Frames-to-Video | 16:9 | 8s | 1 output per prompt (preserve AI Pro allowance)
+START FRAME: CINEMATIC_GENERATION/keyframes/10_master_bedroom_start.png
+END FRAME: CINEMATIC_GENERATION/keyframes/10_master_bedroom_end.png
+EXPECTED RAW OUTPUT FILENAME: CINEMATIC_GENERATION/raw_clips/10_master_bedroom.mp4
+
+CAMERA MOTION: Gentle late-afternoon pan stepping across European oak planks past the Master King bed toward twin corner terrace windows.
+
+PROMPT:
+Serene sunset interior walkthrough between start and end master bedroom frames inside Type 3C. Keep exact European oak flooring, upholstered king bed backed flush against East wall with sage knit throw, twin walnut nightstands with warm glowing brass ceramic lamps, low walnut dresser beneath West window, side-draped sheer curtains, and dual North-West glazing geometry unchanged. Golden 17:40 sunset light grazing pillow pleats and warm cove recess.
+
+NEGATIVE CONSTRAINTS:
+No added skyscraper towers, no altered window proportions, no floating text or realtor signage, no warped railings, no morphing room walls or extra furniture.

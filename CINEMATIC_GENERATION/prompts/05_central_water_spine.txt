@@ -1,0 +1,13 @@
+SCENE 05 — Central Water Spine
+RECOMMENDED GOOGLE FLOW SETTINGS: Veo Frames-to-Video | 16:9 | 8s | 1 output per prompt (preserve AI Pro allowance)
+START FRAME: CINEMATIC_GENERATION/keyframes/05_central_water_spine_start.png
+END FRAME: CINEMATIC_GENERATION/keyframes/05_central_water_spine_end.png
+EXPECTED RAW OUTPUT FILENAME: CINEMATIC_GENERATION/raw_clips/05_central_water_spine.mp4
+
+CAMERA MOTION: Gentle stabilized gimbal glide passing beneath the northern Social Club portal straight along the serene central reflecting water spine.
+
+PROMPT:
+Architectural steady-cam walkthrough between the start and end keyframes along the vehicle-free Central Water Spine of Elevate Sector 59. Preserve the limestone arcade piers flanking left and right, tranquil turquoise reflecting channel ripples catching soft sunlight, flanking date palms, and twin-wing Tower C rising symmetrically ahead at the end of the axial axis. Photorealistic architectural stone textures, calm breeze over palms and pool water, zero distortion of building mullions.
+
+NEGATIVE CONSTRAINTS:
+No added skyscraper towers, no altered window proportions, no floating text or realtor signage, no warped railings, no morphing room walls or extra furniture.

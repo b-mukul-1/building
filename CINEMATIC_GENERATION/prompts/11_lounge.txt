@@ -1,0 +1,13 @@
+SCENE 11 — Family Lounge / Study
+RECOMMENDED GOOGLE FLOW SETTINGS: Veo Frames-to-Video | 16:9 | 8s | 1 output per prompt (preserve AI Pro allowance)
+START FRAME: CINEMATIC_GENERATION/keyframes/11_lounge_start.png
+END FRAME: CINEMATIC_GENERATION/keyframes/11_lounge_end.png
+EXPECTED RAW OUTPUT FILENAME: CINEMATIC_GENERATION/raw_clips/11_lounge.mp4
+
+CAMERA MOTION: Smooth intimate arc turning from the central Living Room archway into the sunlit eastern Family Lounge overlooking the terrace.
+
+PROMPT:
+Calm architectural interior push-in connecting the central living portal to the compact 9'5" x 8'0" Type 3C Family Lounge. Preserve exact proportions of the compact oatmeal two-seater loveseat, slender walnut and bronze study credenza, dropped ceiling cove perimeter, and corner double glazing looking out to North-East balcony greenery. Natural soft indoor-outdoor brightness balance without adding extra chairs or bookshelves.
+
+NEGATIVE CONSTRAINTS:
+No added skyscraper towers, no altered window proportions, no floating text or realtor signage, no warped railings, no morphing room walls or extra furniture.

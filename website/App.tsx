@@ -4,6 +4,7 @@ import { ExploreStage } from './components/ExploreStage';
 import { BlueprintSection } from './components/BlueprintSection';
 import { Interior3CStage } from './components/Interior3CStage';
 import { WalkthroughStage } from './components/WalkthroughStage';
+import { CinemaTransitionOverlay } from './components/CinemaTransitionOverlay';
 import { SiteFooter } from './components/SiteFooter';
 import { useElevateStore } from './store/useElevateStore';
 import { useWalkthroughStore } from './store/useWalkthroughStore';
@@ -40,6 +41,7 @@ export function App() {
         <Interior3CStage />
         <WalkthroughStage />
       </main>
+      <CinemaTransitionOverlay />
       <SiteFooter />
     </>
   );

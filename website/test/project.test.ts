@@ -20,6 +20,7 @@ import {
   sampleWalkthroughPath,
 } from '../data/walkthroughNavigation';
 import { useWalkthroughStore } from '../store/useWalkthroughStore';
+import { cinematicManifest, useCinemaStore } from '../store/useCinemaStore';
 import type { ApartmentBlueprintData } from '../data/types';
 import {
   computeFloorLateralExtraction,
@@ -309,5 +310,24 @@ describe('Elevate Zustand state store', () => {
     expect(useWalkthroughStore.getState().balconyFloor).toBe(33);
     useWalkthroughStore.getState().setBalconyTower('E');
     expect(useWalkthroughStore.getState().balconyFloor).toBe(31);
+  });
+
+  it('validates 13-scene cinematic manifest & matched cinema-to-3D store lifecycle', () => {
+    expect(cinematicManifest.scenes).toHaveLength(13);
+    for (const sc of cinematicManifest.scenes) {
+      expect(sc.promptText.length).toBeGreaterThan(40);
+      expect(sc.mp4Url).toMatch(/^\/assets\/cinematic\/sequences\//);
+      expect(sc.posterUrl).toMatch(/^\/assets\/cinematic\/sequences\/.*_poster\.webp$/);
+      expect(['explore', 'walkthrough']).toContain(sc.targetAnchor.section);
+      expect(sc.frameSequenceUrls.length).toBeGreaterThanOrEqual(4);
+    }
+
+    const cStore = useCinemaStore.getState();
+    cStore.startMatchedScene('08');
+    expect(useCinemaStore.getState().activeSceneId).toBe('08');
+    expect(useCinemaStore.getState().phase).toBe('aligning');
+    cStore.cancelToLive3D();
+    expect(useCinemaStore.getState().phase).toBe('idle');
+    expect(useCinemaStore.getState().activeSceneId).toBeNull();
   });
 });

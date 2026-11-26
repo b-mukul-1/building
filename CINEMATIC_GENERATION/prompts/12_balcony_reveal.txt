@@ -1,0 +1,13 @@
+SCENE 12 — Floor-Specific Balcony Reveal
+RECOMMENDED GOOGLE FLOW SETTINGS: Veo Frames-to-Video | 16:9 | 8s | 1 output per prompt (preserve AI Pro allowance)
+START FRAME: CINEMATIC_GENERATION/keyframes/12_balcony_reveal_start.png
+END FRAME: CINEMATIC_GENERATION/keyframes/12_balcony_reveal_end.png
+EXPECTED RAW OUTPUT FILENAME: CINEMATIC_GENERATION/raw_clips/12_balcony_reveal.mp4
+
+CAMERA MOTION: Thrilling step-out glide moving through the open North glass sliders past teak decking onto the 18th-floor overlooking Sector 59 courtyard horizon.
+
+PROMPT:
+Seamless architectural step-out transition beginning inside the glazed North sliders of Type 3C and arriving atop the 18th-floor elevated terrace facing Elevate's inner courtyard and Sector 59 horizon. Strictly maintain bronze glazing transoms, 1800mm wide timber balcony decking, terrazzo palm planters, glass balustrade handrail height (1200mm), flanking ivory RBTA facade piers, and courtyard turquoise pools below. Golden sunset reflections on balustrade glass; do not invent iconic city skylines.
+
+NEGATIVE CONSTRAINTS:
+No added skyscraper towers, no altered window proportions, no floating text or realtor signage, no warped railings, no morphing room walls or extra furniture.

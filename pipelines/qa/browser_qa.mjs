@@ -456,6 +456,38 @@ async function runQA() {
       status: 'passed',
     });
 
+    // 1c. Matched 13-Scene Cinema Sequence Director & Live 3D Hand-off QA
+    console.log('[browser_qa] Testing Cinema Director & Matched Video↔3D Transitions...');
+    await page.click('#cinema-drawer-btn');
+    await page.waitForSelector('#cinema-director-drawer');
+    await page.waitForTimeout(350);
+    const sceneCardsCount = await page.locator('#cinema-director-drawer .cinema-card').count();
+    assert.equal(sceneCardsCount, 13, `Expected all 13 cinematic scenes in drawer, got ${sceneCardsCount}`);
+    const drawerShot = path.join(QA_OUT_DIR, 'qa_desktop_cinema_drawer.png');
+    await page.screenshot({ path: drawerShot });
+    report.screenshots.push(path.relative(REPO_ROOT, drawerShot));
+
+    // Play Matched Scene 08 (Living Room Walkthrough) & verify crossfade handoff back into live 3D
+    await page.locator('button[data-cinema-scene="08"]').click();
+    await page.waitForSelector('#cinema-transition-stage.phase-playing', { timeout: 5000 });
+    await page.waitForFunction(() => {
+      const el = document.getElementById('cinema-transition-stage');
+      return el && getComputedStyle(el).opacity === '1';
+    });
+    await page.waitForTimeout(350);
+    const playingShot = path.join(QA_OUT_DIR, 'qa_desktop_cinema_playing.png');
+    await page.screenshot({ path: playingShot });
+    report.screenshots.push(path.relative(REPO_ROOT, playingShot));
+
+    await page.click('#cinema-return-live-btn');
+    await page.waitForTimeout(550);
+    const overlayCount = await page.locator('#cinema-transition-stage').count();
+    assert.equal(overlayCount, 0, 'Cinema transition overlay should cleanly unmount back to interactive 3D');
+    report.checks.push({
+      name: 'cinematic_13_scene_pipeline_and_matched_3d_handoff',
+      status: 'passed',
+    });
+
     await desktopCtx.close();
 
     // 2. Mobile responsive check

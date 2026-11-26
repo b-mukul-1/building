@@ -112,9 +112,15 @@ const walkthroughAssets = [
   ['CYCLES-WT-06', 'cinematic/renders/walkthrough/wt_06_balcony_floor18_sunset.png', 'render_cycles', 'generated_demonstration', 'Cycles CPU Tower A Level 18 Balcony vista over Central Water Spine & Sector 59 OSM context at Sunset'],
 ].map(([id, relPath, cat, status, note]) => fileRecord(id, relPath, cat, status, note));
 
+const cinematicPipelineAssets = [
+  ['CINE-MANIFEST', 'CINEMATIC_MANIFEST.json', 'data', 'verified_source_ledger', 'Complete 13-scene cinematic sequence manifest tracking keyframes, Flow prompts, inspection & FFmpeg outputs'],
+  ['CINE-PROMPTS', 'CINEMATIC_GENERATION/cinematic_prompts.json', 'data', 'generated_demonstration', 'Structured Google Flow Frames-to-Video prompts & camera vectors for Scenes 01-13'],
+  ['CINE-RUNBOOK', 'CINEMATIC_GENERATION/GOOGLE_FLOW_RUNBOOK.md', 'docs', 'generated_demonstration', 'Minimal 3-step Google AI Pro / Flow generation guide preserving subscription allowance'],
+].map(([id, relPath, cat, status, note]) => fileRecord(id, relPath, cat, status, note));
+
 const manifest = {
   project: 'Conscient × Hines Elevate, Sector 59, Gurugram (Independent Visualization Study)',
-  schemaVersion: '1.5.0',
+  schemaVersion: '1.6.0',
   generatedAt: new Date().toISOString(),
   provenanceNotice:
     'All spatial geometry generated in this session is procedural demonstration massing calibrated to HRERA A-01, A-32..A-45, OCs, historical brochure plates, OpenStreetMap Overpass, and Open-Meteo Copernicus DEM 90m. No official developer CAD/BIM, live inventory, or unverified flat numbers are included.',
@@ -139,6 +145,7 @@ const manifest = {
     ...descentRenderRecords,
     ...apartment3cAssets,
     ...walkthroughAssets,
+    ...cinematicPipelineAssets,
     fileRecord(
       'SEQ-01-MP4',
       'cinematic/sequences/elevate_master_preview.mp4',

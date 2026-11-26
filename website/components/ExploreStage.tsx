@@ -9,6 +9,7 @@ import {
   serializeSceneToQuery,
   useElevateStore,
 } from '../store/useElevateStore';
+import { cinematicManifest, useCinemaStore } from '../store/useCinemaStore';
 import { ElevateCanvas } from '../scene/ElevateCanvas';
 import { getActivePinsForStage } from '../scene/GeoEnvironmentScene';
 import {
@@ -366,6 +367,20 @@ export function ExploreStage() {
                 >
                   Skip to 07 Explore →
                 </button>
+                {(() => {
+                  const matched = cinematicManifest.scenes.find(
+                    (s) => s.targetAnchor.section === 'explore' && s.targetAnchor.stage === activeStage,
+                  );
+                  return matched ? (
+                    <button
+                      type="button"
+                      className="ghost"
+                      onClick={() => useCinemaStore.getState().startMatchedScene(matched.id)}
+                    >
+                      Play Scene {matched.id} Film ▸
+                    </button>
+                  ) : null;
+                })()}
               </div>
             </div>
 

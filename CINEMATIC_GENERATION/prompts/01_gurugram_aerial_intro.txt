@@ -1,0 +1,13 @@
+SCENE 01 — Gurugram Aerial Introduction
+RECOMMENDED GOOGLE FLOW SETTINGS: Veo Frames-to-Video | 16:9 | 8s | 1 output per prompt (preserve AI Pro allowance)
+START FRAME: CINEMATIC_GENERATION/keyframes/01_gurugram_aerial_intro_start.png
+END FRAME: CINEMATIC_GENERATION/keyframes/01_gurugram_aerial_intro_end.png
+EXPECTED RAW OUTPUT FILENAME: CINEMATIC_GENERATION/raw_clips/01_gurugram_aerial_intro.mp4
+
+CAMERA MOTION: Smooth high-altitude aerial push-in descending gently from Aravalli ridge foothills toward Sector 59 along the Golf Course Extension corridor.
+
+PROMPT:
+Architectural aerial documentary footage gliding smoothly from the start keyframe to the end keyframe over Gurugram Sector 59, India. Preserve exact Copernicus DEM terrain relief, Aravalli green ridges, muted champagne Rapid Metro corridor alignment, and low-rise urban massing without inventing signage, skyscrapers, or text overlays. Crisp morning haze, natural golden sun shafts from ESE, photorealistic atmospheric perspective, 24fps cinema lens stability.
+
+NEGATIVE CONSTRAINTS:
+No added skyscraper towers, no altered window proportions, no floating text or realtor signage, no warped railings, no morphing room walls or extra furniture.

@@ -1,0 +1,13 @@
+SCENE 08 — Living Room Walkthrough
+RECOMMENDED GOOGLE FLOW SETTINGS: Veo Frames-to-Video | 16:9 | 8s | 1 output per prompt (preserve AI Pro allowance)
+START FRAME: CINEMATIC_GENERATION/keyframes/08_living_room_walkthrough_start.png
+END FRAME: CINEMATIC_GENERATION/keyframes/08_living_room_walkthrough_end.png
+EXPECTED RAW OUTPUT FILENAME: CINEMATIC_GENERATION/raw_clips/08_living_room_walkthrough.mp4
+
+CAMERA MOTION: Balanced eye-level steadicam glide sweeping past the 6-seater dining table and sculpted brass luminaire into the main living lounge.
+
+PROMPT:
+Photorealistic eye-level interior steadicam motion seamlessly interpolating start and end compositions of the Elevate Type 3C living room. Preserve the L-shaped oatmeal boucle sectional sofa with sage throw pillows, low travertine coffee table with art book and ceramic vessel, marble-topped walnut media credenza with thin dark OLED display, linear chandelier, and side-gathered linen sheer drapes framing North sliders. Subtle afternoon sun reflections on brushed bronze mullions and timber legs.
+
+NEGATIVE CONSTRAINTS:
+No added skyscraper towers, no altered window proportions, no floating text or realtor signage, no warped railings, no morphing room walls or extra furniture.

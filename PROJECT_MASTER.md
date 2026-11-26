@@ -93,6 +93,8 @@ elevate-starter/
 - `npm run pipeline:blender:geo` — Generate multiscale Gurugram city & Sector 59 `.blend`/`.glb` and render 7 Cycles descent reference views
 - `npm run pipeline:blender:apartment` — Generate Type 3C `.blend`/`.glb` and render 4 Cycles interior views (`apt3c_01..04.png`)
 - `npm run pipeline:blender:walkthrough` — Render 6 Cycles interior walkthrough, solar time-of-day, and balcony overlook frames (`wt_01..06.png`)
+- `npm run pipeline:blender:cinematic` — Render 26 Cycles start/end keyframes across 13 scenes and generate Google Flow prompts & runbook (`CINEMATIC_GENERATION/`)
+- `npm run pipeline:cinematic:ingest` — Inspect raw Google Flow MP4s against Blender keyframes, optimize H.264/WebP sequences, and build `CINEMATIC_MANIFEST.json`
 - `npm run pipeline:optimize` — Compress raw GLBs with `gltf-transform` + Draco and sync to `public/assets/models/`
 - `npm run pipeline:video` — Transcode renders into H.264 MP4, VP9 WebM, and WebP poster via FFmpeg
 - `npm run pipeline:manifest` — Regenerate `ASSET_MANIFEST.json` with current SHA-256 digests
