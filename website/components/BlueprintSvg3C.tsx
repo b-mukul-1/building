@@ -17,6 +17,7 @@ interface BlueprintSvg3CProps {
   showFurnitureGhost?: boolean;
   emptyMode?: boolean;
   compact?: boolean;
+  minimapFovRef?: React.RefObject<SVGGElement | null>;
 }
 
 const ROOM_CATEGORY_FILL: Record<BlueprintRoom['category'], string> = {
@@ -181,6 +182,7 @@ export const BlueprintSvg3C: React.FC<BlueprintSvg3CProps> = ({
   showFurnitureGhost = true,
   emptyMode = false,
   compact = false,
+  minimapFovRef,
 }) => {
   const pad = 1.45;
   const { minX, maxX, minZ, maxZ } = data.meta.boundsM;
@@ -219,6 +221,10 @@ export const BlueprintSvg3C: React.FC<BlueprintSvg3CProps> = ({
             strokeWidth="0.025"
           />
         </pattern>
+        <radialGradient id="wt-fov-grad" cx="50%" cy="100%" r="100%">
+          <stop offset="0%" stopColor="rgba(216, 189, 138, 0.58)" />
+          <stop offset="100%" stopColor="rgba(216, 189, 138, 0.0)" />
+        </radialGradient>
       </defs>
 
       <rect x={vbX} y={vbY} width={vbW} height={vbH} fill="url(#cad-grid-1m)" />
@@ -381,6 +387,18 @@ export const BlueprintSvg3C: React.FC<BlueprintSvg3CProps> = ({
           </g>
         )}
       </g>
+
+      {/* Live Walkthrough Camera Position & Viewing Direction Cone (Updated 60fps via ref) */}
+      {minimapFovRef && (
+        <g ref={minimapFovRef} id="wt-minimap-fov" pointerEvents="none" transform="translate(0 0)">
+          <path
+            d="M 0 0 L -1.55 -2.65 A 3.05 3.05 0 0 1 1.55 -2.65 Z"
+            fill="url(#wt-fov-grad)"
+          />
+          <circle cx="0" cy="0" r="0.48" fill="rgba(216, 189, 138, 0.25)" />
+          <circle cx="0" cy="0" r="0.24" fill="#ffffff" stroke="#d8bd8a" strokeWidth="0.09" />
+        </g>
+      )}
     </svg>
   );
 };

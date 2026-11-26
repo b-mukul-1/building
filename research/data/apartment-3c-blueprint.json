@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "meta": {
     "id": "3C",
     "name": "3 BHK + Lounge",
@@ -1090,7 +1090,8 @@
           "u0": 0.4,
           "u1": 1.35,
           "sillM": 0.0,
-          "headM": 2.3
+          "headM": 2.3,
+          "swingDeg": -72
         },
         {
           "id": "OP_UT_DOOR_UB",
@@ -1098,7 +1099,8 @@
           "u0": 3.1,
           "u1": 4.0,
           "sillM": 0.0,
-          "headM": 2.3
+          "headM": 2.3,
+          "swingDeg": -72
         }
       ]
     },
@@ -1433,10 +1435,11 @@
         {
           "id": "OP_M_ENTRY_IN",
           "type": "door",
-          "u0": 2.85,
-          "u1": 3.85,
+          "u0": 2.3,
+          "u1": 3.28,
           "sillM": 0.0,
-          "headM": 2.3
+          "headM": 2.3,
+          "swingDeg": -76
         },
         {
           "id": "OP_KITCH_ARCH",
@@ -1452,7 +1455,8 @@
           "u0": 9.45,
           "u1": 10.25,
           "sillM": 0.0,
-          "headM": 2.25
+          "headM": 2.25,
+          "swingDeg": -70
         }
       ]
     },
@@ -1477,7 +1481,8 @@
           "u0": 2.35,
           "u1": 3.25,
           "sillM": 0.0,
-          "headM": 2.3
+          "headM": 2.3,
+          "swingDeg": 76
         }
       ]
     },
@@ -1502,7 +1507,8 @@
           "u0": 1.65,
           "u1": 2.5,
           "sillM": 0.0,
-          "headM": 2.25
+          "headM": 2.25,
+          "swingDeg": -70
         }
       ]
     },
@@ -1543,7 +1549,8 @@
           "u0": 0.65,
           "u1": 1.5,
           "sillM": 0.0,
-          "headM": 2.25
+          "headM": 2.25,
+          "swingDeg": -72
         }
       ]
     },
@@ -1584,7 +1591,8 @@
           "u0": 0.9,
           "u1": 1.65,
           "sillM": 0.0,
-          "headM": 2.2
+          "headM": 2.2,
+          "swingDeg": 68
         }
       ]
     },
@@ -1633,7 +1641,8 @@
           "u0": 3.0,
           "u1": 3.95,
           "sillM": 0.0,
-          "headM": 2.3
+          "headM": 2.3,
+          "swingDeg": 76
         }
       ]
     },
@@ -1674,7 +1683,8 @@
           "u0": 0.3,
           "u1": 1.25,
           "sillM": 0.0,
-          "headM": 2.3
+          "headM": 2.3,
+          "swingDeg": 76
         }
       ]
     },
@@ -1715,7 +1725,8 @@
           "u0": 3.45,
           "u1": 4.25,
           "sillM": 0.0,
-          "headM": 2.25
+          "headM": 2.25,
+          "swingDeg": -72
         }
       ]
     },
@@ -1740,7 +1751,8 @@
           "u0": 1.5,
           "u1": 2.3,
           "sillM": 0.0,
-          "headM": 2.25
+          "headM": 2.25,
+          "swingDeg": 72
         }
       ]
     },
@@ -2395,7 +2407,7 @@
       "kind": "rug",
       "label": "Bedroom 3 Rug",
       "centerXZ": [
-        1.95,
+        2.25,
         4.2
       ],
       "sizeM": [
@@ -2412,7 +2424,7 @@
       "kind": "bed_queen",
       "label": "Queen Bed & Side Tables",
       "centerXZ": [
-        1.95,
+        2.25,
         3.83
       ],
       "sizeM": [
@@ -2610,5 +2622,606 @@
       "rotDeg": 0,
       "stageGroup": "decor"
     }
-  ]
+  ],
+  "walkthrough": {
+    "eyeHeightM": 1.58,
+    "roomViewpoints": {
+      "living_dining": {
+        "eye": [
+          1.35,
+          1.58,
+          -1.3
+        ],
+        "look": [
+          -0.05,
+          1.35,
+          -4.8
+        ]
+      },
+      "lounge": {
+        "eye": [
+          3.35,
+          1.58,
+          -3.7
+        ],
+        "look": [
+          4.65,
+          1.35,
+          -3.15
+        ]
+      },
+      "kitchen": {
+        "eye": [
+          -2.7,
+          1.58,
+          3.07
+        ],
+        "look": [
+          -5.45,
+          1.3,
+          3.07
+        ]
+      },
+      "utility": {
+        "eye": [
+          -4.85,
+          1.58,
+          5.0
+        ],
+        "look": [
+          -6.45,
+          1.3,
+          5.3
+        ]
+      },
+      "utility_wc": {
+        "eye": [
+          -4.2,
+          1.58,
+          5.65
+        ],
+        "look": [
+          -3.15,
+          1.2,
+          5.7
+        ]
+      },
+      "utility_balcony": {
+        "eye": [
+          -6.58,
+          1.58,
+          4.7
+        ],
+        "look": [
+          -7.5,
+          1.35,
+          3.35
+        ]
+      },
+      "powder_room": {
+        "eye": [
+          -1.25,
+          1.58,
+          5.2
+        ],
+        "look": [
+          -2.45,
+          1.25,
+          5.4
+        ]
+      },
+      "foyer": {
+        "eye": [
+          -0.9,
+          1.58,
+          4.2
+        ],
+        "look": [
+          0.05,
+          1.35,
+          -0.25
+        ]
+      },
+      "master_bedroom": {
+        "eye": [
+          -4.55,
+          1.58,
+          -2.0
+        ],
+        "look": [
+          -3.15,
+          1.25,
+          -4.4
+        ]
+      },
+      "master_closet": {
+        "eye": [
+          -2.88,
+          1.58,
+          0.0
+        ],
+        "look": [
+          -2.05,
+          1.35,
+          0.35
+        ]
+      },
+      "master_toilet": {
+        "eye": [
+          -4.35,
+          1.58,
+          0.4
+        ],
+        "look": [
+          -5.05,
+          1.25,
+          1.2
+        ]
+      },
+      "bedroom_2": {
+        "eye": [
+          3.75,
+          1.58,
+          -0.6
+        ],
+        "look": [
+          6.05,
+          1.25,
+          -0.8
+        ]
+      },
+      "bedroom_2_toilet": {
+        "eye": [
+          6.32,
+          1.58,
+          2.2
+        ],
+        "look": [
+          6.35,
+          1.2,
+          3.3
+        ]
+      },
+      "bedroom_3": {
+        "eye": [
+          0.95,
+          1.58,
+          5.1
+        ],
+        "look": [
+          2.25,
+          1.25,
+          3.9
+        ]
+      },
+      "bedroom_3_toilet": {
+        "eye": [
+          4.65,
+          1.58,
+          2.95
+        ],
+        "look": [
+          4.75,
+          1.2,
+          1.9
+        ]
+      },
+      "balcony_main": {
+        "eye": [
+          0.65,
+          1.58,
+          -5.55
+        ],
+        "look": [
+          0.65,
+          1.4,
+          -12.95
+        ]
+      }
+    },
+    "portals": [
+      {
+        "id": "P_LIV_BAL",
+        "rooms": [
+          "living_dining",
+          "balcony_main"
+        ],
+        "pos": [
+          0.6,
+          1.58,
+          -4.65
+        ]
+      },
+      {
+        "id": "P_LIV_LNG",
+        "rooms": [
+          "living_dining",
+          "lounge"
+        ],
+        "pos": [
+          2.48,
+          1.58,
+          -3.43
+        ]
+      },
+      {
+        "id": "P_LIV_MB",
+        "rooms": [
+          "living_dining",
+          "master_bedroom"
+        ],
+        "pos": [
+          -1.65,
+          1.58,
+          -1.86
+        ]
+      },
+      {
+        "id": "P_MB_CL",
+        "rooms": [
+          "master_bedroom",
+          "master_closet"
+        ],
+        "pos": [
+          -2.86,
+          1.58,
+          -1.2
+        ]
+      },
+      {
+        "id": "P_CL_MT",
+        "rooms": [
+          "master_closet",
+          "master_toilet"
+        ],
+        "pos": [
+          -3.52,
+          1.58,
+          0.87
+        ]
+      },
+      {
+        "id": "P_LIV_B2",
+        "rooms": [
+          "living_dining",
+          "bedroom_2"
+        ],
+        "pos": [
+          2.48,
+          1.58,
+          -1.17
+        ]
+      },
+      {
+        "id": "P_B2_T2",
+        "rooms": [
+          "bedroom_2",
+          "bedroom_2_toilet"
+        ],
+        "pos": [
+          6.33,
+          1.58,
+          1.35
+        ]
+      },
+      {
+        "id": "P_LIV_FOY",
+        "rooms": [
+          "living_dining",
+          "foyer"
+        ],
+        "pos": [
+          -0.92,
+          1.58,
+          2.6
+        ]
+      },
+      {
+        "id": "P_FOY_KIT",
+        "rooms": [
+          "foyer",
+          "kitchen"
+        ],
+        "pos": [
+          -1.65,
+          1.58,
+          3.22
+        ]
+      },
+      {
+        "id": "P_KIT_LIV",
+        "rooms": [
+          "kitchen",
+          "living_dining"
+        ],
+        "pos": [
+          -1.65,
+          1.58,
+          3.07
+        ]
+      },
+      {
+        "id": "P_KIT_UT",
+        "rooms": [
+          "kitchen",
+          "utility"
+        ],
+        "pos": [
+          -5.02,
+          1.58,
+          4.375
+        ]
+      },
+      {
+        "id": "P_UT_UB",
+        "rooms": [
+          "utility",
+          "utility_balcony"
+        ],
+        "pos": [
+          -6.1,
+          1.58,
+          5.25
+        ]
+      },
+      {
+        "id": "P_UT_UWC",
+        "rooms": [
+          "utility",
+          "utility_wc"
+        ],
+        "pos": [
+          -3.95,
+          1.58,
+          5.65
+        ]
+      },
+      {
+        "id": "P_FOY_PWD",
+        "rooms": [
+          "foyer",
+          "powder_room"
+        ],
+        "pos": [
+          -1.65,
+          1.58,
+          5.2
+        ]
+      },
+      {
+        "id": "P_FOY_B3",
+        "rooms": [
+          "foyer",
+          "bedroom_3"
+        ],
+        "pos": [
+          -0.15,
+          1.58,
+          3.45
+        ]
+      },
+      {
+        "id": "P_B3_T3",
+        "rooms": [
+          "bedroom_3",
+          "bedroom_3_toilet"
+        ],
+        "pos": [
+          3.95,
+          1.58,
+          3.25
+        ]
+      }
+    ],
+    "guidedWaypoints": [
+      {
+        "t": 0.0,
+        "stage": "Dollhouse Exterior",
+        "roomId": null,
+        "cutaway": 1.0,
+        "eye": [
+          -9.4,
+          12.5,
+          10.05
+        ],
+        "look": [
+          -0.4,
+          1.0,
+          -1.25
+        ]
+      },
+      {
+        "t": 0.12,
+        "stage": "Dollhouse Approach",
+        "roomId": null,
+        "cutaway": 0.85,
+        "eye": [
+          -1.2,
+          8.8,
+          5.35
+        ],
+        "look": [
+          0.2,
+          1.2,
+          -2.05
+        ]
+      },
+      {
+        "t": 0.22,
+        "stage": "Cutaway Descent Into Living Room",
+        "roomId": "living_dining",
+        "cutaway": 0.35,
+        "eye": [
+          -0.98,
+          4.1,
+          2.15
+        ],
+        "look": [
+          0.3,
+          1.35,
+          -3.25
+        ]
+      },
+      {
+        "t": 0.29,
+        "stage": "Eye-Level Arrival (Ceiling Restored)",
+        "roomId": "living_dining",
+        "cutaway": 0.0,
+        "eye": [
+          -0.98,
+          1.58,
+          1.15
+        ],
+        "look": [
+          0.6,
+          1.35,
+          -3.65
+        ]
+      },
+      {
+        "t": 0.38,
+        "stage": "Living Area & Media Lounge",
+        "roomId": "living_dining",
+        "cutaway": 0.0,
+        "eye": [
+          1.42,
+          1.58,
+          -1.9
+        ],
+        "look": [
+          0.0,
+          1.3,
+          -4.25
+        ]
+      },
+      {
+        "t": 0.45,
+        "stage": "Family Lounge / Study",
+        "roomId": "lounge",
+        "cutaway": 0.0,
+        "eye": [
+          3.35,
+          1.58,
+          -3.7
+        ],
+        "look": [
+          4.6,
+          1.3,
+          -3.25
+        ]
+      },
+      {
+        "t": 0.54,
+        "stage": "Dining & Kitchen Gallery",
+        "roomId": "kitchen",
+        "cutaway": 0.0,
+        "eye": [
+          -1.65,
+          1.58,
+          3.07
+        ],
+        "look": [
+          -5.2,
+          1.25,
+          3.07
+        ]
+      },
+      {
+        "t": 0.61,
+        "stage": "Kitchen & Utility Balcony",
+        "roomId": "utility",
+        "cutaway": 0.0,
+        "eye": [
+          -4.8,
+          1.58,
+          3.4
+        ],
+        "look": [
+          -5.0,
+          1.25,
+          5.65
+        ]
+      },
+      {
+        "t": 0.7,
+        "stage": "Master Suite Approach",
+        "roomId": "master_bedroom",
+        "cutaway": 0.0,
+        "eye": [
+          -1.65,
+          1.58,
+          -1.86
+        ],
+        "look": [
+          -4.2,
+          1.25,
+          -3.55
+        ]
+      },
+      {
+        "t": 0.78,
+        "stage": "Master Bedroom & Walk-In Closet",
+        "roomId": "master_bedroom",
+        "cutaway": 0.0,
+        "eye": [
+          -4.5,
+          1.58,
+          -2.05
+        ],
+        "look": [
+          -3.05,
+          1.25,
+          -4.25
+        ]
+      },
+      {
+        "t": 0.87,
+        "stage": "Bedroom 2 & Bedroom 3 Suites",
+        "roomId": "bedroom_2",
+        "cutaway": 0.0,
+        "eye": [
+          3.25,
+          1.58,
+          -0.9
+        ],
+        "look": [
+          6.0,
+          1.25,
+          -0.95
+        ]
+      },
+      {
+        "t": 0.94,
+        "stage": "North Balcony Threshold",
+        "roomId": "balcony_main",
+        "cutaway": 0.0,
+        "eye": [
+          0.65,
+          1.58,
+          -4.3
+        ],
+        "look": [
+          0.65,
+          1.38,
+          -11.45
+        ]
+      },
+      {
+        "t": 1.0,
+        "stage": "Floor-Specific Balcony Panorama",
+        "roomId": "balcony_main",
+        "cutaway": 0.0,
+        "eye": [
+          0.65,
+          1.58,
+          -5.63
+        ],
+        "look": [
+          0.65,
+          1.42,
+          -22.45
+        ]
+      }
+    ]
+  }
 }

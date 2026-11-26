@@ -103,9 +103,18 @@ const apartment3cAssets = [
   ['CYCLES-APT3C-04', 'cinematic/renders/apartment_3c/apt3c_04_kitchen_dining.png', 'render_cycles', 'generated_demonstration', 'Cycles CPU Type 3C Dining and Kitchen portal perspective'],
 ].map(([id, relPath, cat, status, note]) => fileRecord(id, relPath, cat, status, note));
 
+const walkthroughAssets = [
+  ['CYCLES-WT-01', 'cinematic/renders/walkthrough/wt_01_dollhouse_cutaway.png', 'render_cycles', 'generated_demonstration', 'Cycles CPU exterior dollhouse cutaway overview (morning sun, ceiling open)'],
+  ['CYCLES-WT-02', 'cinematic/renders/walkthrough/wt_02_cutaway_descent_living.png', 'render_cycles', 'generated_demonstration', 'Cycles CPU cutaway descent entering Living Room as ceiling coves & downlights restore'],
+  ['CYCLES-WT-03', 'cinematic/renders/walkthrough/wt_03_living_sunset.png', 'render_cycles', 'generated_demonstration', 'Cycles CPU eye-level (1.58 m) Living & Dining at 17:40 IST Sunset'],
+  ['CYCLES-WT-04', 'cinematic/renders/walkthrough/wt_04_kitchen_morning.png', 'render_cycles', 'generated_demonstration', 'Cycles CPU eye-level Kitchen prep & hob galley at 07:30 IST Morning'],
+  ['CYCLES-WT-05', 'cinematic/renders/walkthrough/wt_05_master_suite_night.png', 'render_cycles', 'generated_demonstration', 'Cycles CPU eye-level Master Suite enclosed night lighting (21:00 IST)'],
+  ['CYCLES-WT-06', 'cinematic/renders/walkthrough/wt_06_balcony_floor18_sunset.png', 'render_cycles', 'generated_demonstration', 'Cycles CPU Tower A Level 18 Balcony vista over Central Water Spine & Sector 59 OSM context at Sunset'],
+].map(([id, relPath, cat, status, note]) => fileRecord(id, relPath, cat, status, note));
+
 const manifest = {
   project: 'Conscient × Hines Elevate, Sector 59, Gurugram (Independent Visualization Study)',
-  schemaVersion: '1.4.0',
+  schemaVersion: '1.5.0',
   generatedAt: new Date().toISOString(),
   provenanceNotice:
     'All spatial geometry generated in this session is procedural demonstration massing calibrated to HRERA A-01, A-32..A-45, OCs, historical brochure plates, OpenStreetMap Overpass, and Open-Meteo Copernicus DEM 90m. No official developer CAD/BIM, live inventory, or unverified flat numbers are included.',
@@ -129,6 +138,7 @@ const manifest = {
     ...viewRecords,
     ...descentRenderRecords,
     ...apartment3cAssets,
+    ...walkthroughAssets,
     fileRecord(
       'SEQ-01-MP4',
       'cinematic/sequences/elevate_master_preview.mp4',

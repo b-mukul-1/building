@@ -13,6 +13,15 @@ import {
   useApartmentStore,
 } from '../store/useApartmentStore';
 import {
+  buildRoomNavigationPath,
+  computeGurugramSolarProfile,
+  getBalconyContextForUnit,
+  resolveWalkthroughCollision,
+  sampleWalkthroughPath,
+} from '../data/walkthroughNavigation';
+import { useWalkthroughStore } from '../store/useWalkthroughStore';
+import type { ApartmentBlueprintData } from '../data/types';
+import {
   computeFloorLateralExtraction,
   computeFloorVerticalPosition,
   getFloorUnitSlots,
@@ -247,5 +256,58 @@ describe('Elevate Zustand state store', () => {
     expect(afterReset.emptyMode).toBe(false);
     expect(afterReset.sectionEnabled).toBe(false);
     expect(afterReset.selectedRoomId).toBeNull();
+  });
+
+  it('validates walkthrough path, wall collision, portal routing, solar physics & balcony elevation', () => {
+    const typedBp = apartment3cData as unknown as ApartmentBlueprintData;
+    expect(typedBp.walkthrough?.guidedWaypoints.length).toBeGreaterThanOrEqual(10);
+    expect(typedBp.walkthrough?.portals.length).toBeGreaterThanOrEqual(14);
+
+    // Cutaway descends smoothly from Dollhouse (>10m) to realistic eye level (1.58m)
+    const dollhouse = sampleWalkthroughPath(0, typedBp);
+    const arrival = sampleWalkthroughPath(0.29, typedBp);
+    const balcony = sampleWalkthroughPath(1.0, typedBp);
+    expect(dollhouse.eye[1]).toBeGreaterThan(8);
+    expect(dollhouse.cutaway).toBe(1);
+    expect(arrival.eye[1]).toBeCloseTo(1.58, 2);
+    expect(arrival.cutaway).toBe(0);
+    expect(balcony.roomId).toBe('balcony_main');
+
+    // BFS doorway navigation routes from bedroom_3 through foyer into kitchen (never cutting diagonally across walls)
+    const bed3Eye = typedBp.walkthrough!.roomViewpoints.bedroom_3.eye;
+    const plan = buildRoomNavigationPath(bed3Eye[0], bed3Eye[2], 'kitchen', typedBp);
+    expect(plan.roomIds).toEqual(['bedroom_3', 'foyer', 'kitchen']);
+    expect(plan.waypoints.length).toBeGreaterThanOrEqual(4);
+
+    // Wall collision blocks moving straight across solid wall W_INT_B3_N while allowing doorway P_FOY_B3
+    const b3Pos = typedBp.walkthrough!.roomViewpoints.bedroom_3.eye;
+    const blocked = resolveWalkthroughCollision(b3Pos[0], b3Pos[2] - 3.5, b3Pos[0], b3Pos[2], typedBp);
+    expect(blocked[1]).toBeGreaterThan(2.5); // Stopped safely inside Bed 3 North wall z_three=2.67
+
+    const portal = typedBp.walkthrough!.portals.find((p) => p.id === 'P_FOY_B3')!;
+    const passedDoor = resolveWalkthroughCollision(portal.pos[0] - 0.55, portal.pos[2], portal.pos[0] + 0.45, portal.pos[2], typedBp);
+    expect(passedDoor[0]).toBeLessThan(portal.pos[0] - 0.25);
+
+    // Solar positions at 28.41° N across morning, afternoon, sunset & night
+    expect(computeGurugramSolarProfile('morning').azimuthDeg).toBe(108);
+    expect(computeGurugramSolarProfile('afternoon').elevationDeg).toBe(54);
+    expect(computeGurugramSolarProfile('sunset').azimuthDeg).toBe(256);
+    expect(computeGurugramSolarProfile('nighttime').elevationDeg).toBeLessThan(0);
+
+    // Verified tower/floor balcony heights & transparent Tower C fallback notice
+    const bA18 = getBalconyContextForUnit('A', 18, 'SW');
+    expect(bA18.heightAboveRoadM).toBeCloseTo(65.95, 2);
+    expect(bA18.bearingDeg).toBe(225);
+    expect(bA18.usesFallbackBay).toBe(false);
+
+    const bC10 = getBalconyContextForUnit('C', 10, 'NE');
+    expect(bC10.usesFallbackBay).toBe(true);
+    expect(bC10.provenanceNote).toContain('does not carry Type 3C');
+
+    useWalkthroughStore.getState().setBalconyTower('B');
+    useWalkthroughStore.getState().setBalconyFloor(33);
+    expect(useWalkthroughStore.getState().balconyFloor).toBe(33);
+    useWalkthroughStore.getState().setBalconyTower('E');
+    expect(useWalkthroughStore.getState().balconyFloor).toBe(31);
   });
 });

@@ -71,7 +71,7 @@ def build_interior_materials() -> dict[str, bpy.types.Material]:
         ("porcelain", "Mat_SanitaryPorcelain", (0.95, 0.95, 0.94, 1.0), 0.08, 0.0, 1.0),
         ("lacquer", "Mat_TaupeLacquer", (0.31, 0.28, 0.25, 1.0), 0.32, 0.04, 1.0),
         ("oled", "Mat_OledDisplay", (0.025, 0.028, 0.035, 1.0), 0.12, 0.22, 1.0),
-        ("glass_clear", "Mat_ClearArchGlass", (0.38, 0.56, 0.58, 1.0), 0.05, 0.16, 0.32),
+        ("glass_clear", "Mat_ClearArchGlass", (0.55, 0.72, 0.76, 1.0), 0.04, 0.08, 0.22),
         ("curtain", "Mat_SheerCurtain", (0.91, 0.89, 0.84, 1.0), 0.84, 0.0, 0.82),
     ]
     for key, name, col, rough, metal, alpha in flat_specs:
@@ -253,7 +253,7 @@ def _build_columns_and_walls(data: dict, root: bpy.types.Object, col: bpy.types.
                 leaf_l = op_l - 0.11
                 hinge_x = ox + ux * (-op_l * 0.5 + 0.055)
                 hinge_z = oz + uz * (-op_l * 0.5 + 0.055)
-                swing_rad = angle_blender + math.radians(26.0)
+                swing_rad = angle_blender + math.radians(float(op.get("swingDeg", 76.0)))
                 ux_b, uy_b = math.cos(swing_rad), math.sin(swing_rad)
                 hbx, hby = _three_to_blender_xz(hinge_x, hinge_z)
                 add_box_to_bmesh(
@@ -366,10 +366,14 @@ def _add_bespoke_item(
         place_cyl(-w * 0.28, 0, 0.18, 0.14, 0.16, 0.36, "quartz", 14)
         place_cyl(w * 0.28, 0, 0.18, 0.14, 0.16, 0.36, "quartz", 14)
         place_part(0, 0, h - 0.03, w, d, 0.06, "marble")
+        # Architectural coffee-table books & ceramic bowl decor
+        place_part(-w * 0.16, 0.04, h + 0.02, 0.28, 0.22, 0.04, "lacquer", 8)
+        place_cyl(w * 0.18, -0.04, h + 0.045, 0.06, 0.11, 0.08, "porcelain", 14)
     elif kind == "tv_console":
         place_part(0, 0, 0.26, w, d, 0.40, "walnut")
         place_part(0, 0, h * 0.90, w * 0.98, d * 0.98, 0.04, "marble")
         place_part(0, -d * 0.28, 1.24, w * 0.72, 0.045, 0.84, "oled")
+        place_part(0, -d * 0.31, 1.24, w * 0.735, 0.02, 0.86, "bronze")
     elif kind == "side_table":
         place_part(0, 0, h - 0.03, w, d, 0.05, "marble")
         place_part(-w * 0.38, 0, h * 0.48, 0.05, d * 0.88, h - 0.05, "bronze")
@@ -378,6 +382,10 @@ def _add_bespoke_item(
         place_cyl(-w * 0.28, 0, h * 0.46, 0.16, 0.20, h - 0.08, "walnut", 16)
         place_cyl(w * 0.28, 0, h * 0.46, 0.16, 0.20, h - 0.08, "walnut", 16)
         place_part(0, 0, h - 0.025, w, d, 0.048, "quartz")
+        # Sculpted centerpiece tray & sculptural ceramic vessel
+        place_part(0, 0, h + 0.015, 0.46, 0.28, 0.025, "walnut")
+        place_cyl(-0.08, 0, h + 0.11, 0.055, 0.085, 0.17, "lacquer", 14)
+        place_cyl(0.10, 0.02, h + 0.06, 0.065, 0.085, 0.075, "porcelain", 14)
         # 6 airy dining chairs with 4 slender walnut legs, boucle pad, curved walnut back
         for sx in (-w * 0.31, 0.0, w * 0.31):
             for sz_sign in (-1, 1):
@@ -470,6 +478,45 @@ def _build_fittings_furniture_decor(data: dict, root: bpy.types.Object, col: bpy
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
         mesh = finalize_bmesh_to_mesh(bm, mesh_name, mat_list)
         link_object(obj_name, mesh, (0.0, 0.0, 0.0), root, col)
+
+
+def _build_ceiling(data: dict, root: bpy.types.Object, col: bpy.types.Collection, mats: dict) -> bpy.types.Object:
+    """Create interior ceiling soffits, perimeter dropped cove trays, LED cove trim & downlights."""
+    bm_ceil = bmesh.new()
+    ceil_mats = [mats["wall_int"], mats["brass_glow"], mats["bronze"], mats["slab"]]
+    cove_rooms = {"living_dining", "lounge", "master_bedroom", "bedroom_2", "bedroom_3"}
+
+    for room in data["rooms"]:
+        if room["category"] == "balcony":
+            continue
+        x0, z0, x1, z1 = room["boundsXZ"]
+        w = max(0.3, x1 - x0) + 0.12
+        d = max(0.3, z1 - z0) + 0.12
+        cx, cz = (x0 + x1) * 0.5, (z0 + z1) * 0.5
+        # Main upper ceiling soffit / roof slab covering habitable zones
+        _add_oriented_box(bm_ceil, (cx, cz), 3.19, (w, 0.12, d), 0.0, 0)
+
+        if room["id"] in cove_rooms and w > 2.2 and d > 2.2:
+            # Perimeter dropped gypsum cove bulkhead (3.01..3.13m) + glowing LED cove strip + center recessed disk
+            cove_t = 0.28
+            cove_h = 0.11
+            zc = 3.075
+            _add_oriented_box(bm_ceil, (cx, z0 + cove_t * 0.5), zc, (w - 0.12, cove_h, cove_t), 0.0, 0)
+            _add_oriented_box(bm_ceil, (cx, z1 - cove_t * 0.5), zc, (w - 0.12, cove_h, cove_t), 0.0, 0)
+            _add_oriented_box(bm_ceil, (x0 + cove_t * 0.5, cz), zc, (cove_t, cove_h, d - cove_t * 2.0 - 0.12), 0.0, 0)
+            _add_oriented_box(bm_ceil, (x1 - cove_t * 0.5, cz), zc, (cove_t, cove_h, d - cove_t * 2.0 - 0.12), 0.0, 0)
+            # Warm LED inner cove strips
+            _add_oriented_box(bm_ceil, (cx, z0 + cove_t + 0.02), 3.115, (max(0.4, w - 0.72), 0.02, 0.03), 0.0, 1)
+            _add_oriented_box(bm_ceil, (cx, z1 - cove_t - 0.02), 3.115, (max(0.4, w - 0.72), 0.02, 0.03), 0.0, 1)
+
+        # Flush architectural recessed LED downlights
+        bx, by = _three_to_blender_xz(cx, cz)
+        add_cylinder_to_bmesh(bm_ceil, 0.09, 0.09, 0.018, (bx, by, 3.122), segments=12, mat_index=1)
+        add_cylinder_to_bmesh(bm_ceil, 0.11, 0.11, 0.012, (bx, by, 3.125), segments=12, mat_index=2)
+
+    bmesh.ops.recalc_face_normals(bm_ceil, faces=bm_ceil.faces)
+    ceil_mesh = finalize_bmesh_to_mesh(bm_ceil, "Mesh_Apt3C_Ceiling", ceil_mats)
+    return link_object("Apt3C_Ceiling", ceil_mesh, (0.0, 0.0, 0.0), root, col)
 
 
 def render_cycles_views(samples: int = 24) -> list[dict]:
@@ -610,11 +657,14 @@ def build_apartment_3c(samples: int = 24, render_preview: bool = True) -> dict:
     _build_slab_and_flooring(data, root, col, mats)
     _build_columns_and_walls(data, root, col, mats)
     _build_fittings_furniture_decor(data, root, col, mats)
+    ceiling_obj = _build_ceiling(data, root, col, mats)
 
     blend_path = MODELS_SOURCE_DIR / "elevate_apartment_3c.blend"
     raw_glb_path = MODELS_RAW_DIR / "elevate_apartment_3c.glb"
     save_blend_and_export_glb(blend_path, raw_glb_path)
 
+    # Keep top-down dollhouse overview renders unobstructed while retaining ceiling inside blend/glb
+    ceiling_obj.hide_render = True
     renders = render_cycles_views(samples=samples) if render_preview else []
     return {
         "blend": str(blend_path.relative_to(REPO_ROOT)),

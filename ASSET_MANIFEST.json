@@ -1,7 +1,7 @@
 {
   "project": "Conscient × Hines Elevate, Sector 59, Gurugram (Independent Visualization Study)",
-  "schemaVersion": "1.4.0",
-  "generatedAt": "2026-11-26T13:35:57.436Z",
+  "schemaVersion": "1.5.0",
+  "generatedAt": "2026-11-26T13:58:47.943Z",
   "provenanceNotice": "All spatial geometry generated in this session is procedural demonstration massing calibrated to HRERA A-01, A-32..A-45, OCs, historical brochure plates, OpenStreetMap Overpass, and Open-Meteo Copernicus DEM 90m. No official developer CAD/BIM, live inventory, or unverified flat numbers are included.",
   "generatedAssets": [
     {
@@ -340,8 +340,8 @@
       "category": "data",
       "status": "verified_source_ledger",
       "exists": true,
-      "bytes": 45772,
-      "sha256": "e30260376f04af6dd321720a4b0a33db7e449f4981f355f14862b3fd7679eb0b",
+      "bytes": 56012,
+      "sha256": "9021da12dca243c3dc4daa162960e1c1d9c5c829c515ccaa53fc639c0b5998ff",
       "notes": "Shared Type 3C metric coordinate dataset driving SVG blueprint & 3D interior pipeline"
     },
     {
@@ -350,8 +350,8 @@
       "category": "model_source",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 185573,
-      "sha256": "608f5f7603435d201bb3e4baea233b58f4f37ef951fa82c305a61b6d4470e39f",
+      "bytes": 207767,
+      "sha256": "5814eb400b4bc32dd06c7a905fb16cdfad8bc250eee20259689be13d52947905",
       "notes": "Procedural Blender Type 3C residence source file (9 animatable node groups)"
     },
     {
@@ -360,8 +360,8 @@
       "category": "model_raw",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 424692,
-      "sha256": "4ae07912d12f7fb36e9b545a074400213acbdbfaf70dbfad4acbaf2ba2b2d77e",
+      "bytes": 525208,
+      "sha256": "39a548fc3b0dd0e10dc3378aa7e1bd9c69e1af230c40483b23946c03078c73c4",
       "notes": "Raw Y-up GLB exported from apartment_builder.py"
     },
     {
@@ -370,8 +370,8 @@
       "category": "model_optimized",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 54248,
-      "sha256": "a02213b2d5230f42f4ff39a92f89b5ea16d5ec3aac42583237ebb0eb6d896bf5",
+      "bytes": 63904,
+      "sha256": "e829b343c9ff4bde2fad896d03b439d53a52cafdc746b0b33d77ee0df009f7c0",
       "notes": "Draco-compressed Type 3C interior GLB"
     },
     {
@@ -380,8 +380,8 @@
       "category": "web_model",
       "status": "active_web_asset",
       "exists": true,
-      "bytes": 54248,
-      "sha256": "a02213b2d5230f42f4ff39a92f89b5ea16d5ec3aac42583237ebb0eb6d896bf5",
+      "bytes": 63904,
+      "sha256": "e829b343c9ff4bde2fad896d03b439d53a52cafdc746b0b33d77ee0df009f7c0",
       "notes": "Runtime Type 3C apartment GLB served to R3F interior transformation engine"
     },
     {
@@ -390,8 +390,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1083818,
-      "sha256": "8170dfac7906b0e47f802a0ca353357b1e55352faeb6e75421ecb66815ccb93b",
+      "bytes": 1083593,
+      "sha256": "eade2939134c4c395da00c38ce3b019e5f313a81a07ff7b194630b13b7028b0b",
       "notes": "Cycles CPU Type 3C full top-down architectural plan verification"
     },
     {
@@ -400,8 +400,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1000347,
-      "sha256": "20f5d56c0cd9eb5b7dc4ff762058c9d5d7a44549633b684c7dcf8f28460e0e56",
+      "bytes": 1004977,
+      "sha256": "eb5479d7e9c781a058d6f0aa6982d330558a2bf32c3bdeb3d902fd14107f26e3",
       "notes": "Cycles CPU Type 3C Living Room looking out to North L-balcony"
     },
     {
@@ -410,8 +410,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1033915,
-      "sha256": "087689fbe7ea054d89301ef1b7569fc71066351ce2531b7d292ffe4c121cf045",
+      "bytes": 1039441,
+      "sha256": "93af7b5926178bd71ae45a2e57c8a56e810132ed677931a24f39180f06a14a94",
       "notes": "Cycles CPU Type 3C Master Bedroom suite with corner windows & bedside brass lamps"
     },
     {
@@ -420,9 +420,69 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 919220,
-      "sha256": "eb0c2b4533c255560771989471f2be52b318d307f3a2e491985ef193a8ed10a8",
+      "bytes": 924462,
+      "sha256": "d8fc2e4f4a086b9aa813dc69f6c6ba46e93c406363a53851023de46751f7b393",
       "notes": "Cycles CPU Type 3C Dining and Kitchen portal perspective"
+    },
+    {
+      "id": "CYCLES-WT-01",
+      "path": "cinematic/renders/walkthrough/wt_01_dollhouse_cutaway.png",
+      "category": "render_cycles",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 1176829,
+      "sha256": "f3fdf3fa972d10ad3dec4d01be653997dc18bc367c7cf0d4615c29ebefdd1500",
+      "notes": "Cycles CPU exterior dollhouse cutaway overview (morning sun, ceiling open)"
+    },
+    {
+      "id": "CYCLES-WT-02",
+      "path": "cinematic/renders/walkthrough/wt_02_cutaway_descent_living.png",
+      "category": "render_cycles",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 1045736,
+      "sha256": "cf07ef71570a3031760d4cdf3a80bf55be368c7980a7f4a0549f5db7161c6bdf",
+      "notes": "Cycles CPU cutaway descent entering Living Room as ceiling coves & downlights restore"
+    },
+    {
+      "id": "CYCLES-WT-03",
+      "path": "cinematic/renders/walkthrough/wt_03_living_sunset.png",
+      "category": "render_cycles",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 1051794,
+      "sha256": "36c70ae0440497e1e93c051978bd2c7844c3da780f4acfe331ce34e2884f680c",
+      "notes": "Cycles CPU eye-level (1.58 m) Living & Dining at 17:40 IST Sunset"
+    },
+    {
+      "id": "CYCLES-WT-04",
+      "path": "cinematic/renders/walkthrough/wt_04_kitchen_morning.png",
+      "category": "render_cycles",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 994581,
+      "sha256": "e7d7cfca0f7482ff7a5b4a37c0fe927ea49db5444c9f7caa385fc41ec9190fef",
+      "notes": "Cycles CPU eye-level Kitchen prep & hob galley at 07:30 IST Morning"
+    },
+    {
+      "id": "CYCLES-WT-05",
+      "path": "cinematic/renders/walkthrough/wt_05_master_suite_night.png",
+      "category": "render_cycles",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 988428,
+      "sha256": "238f3eddefa0059bd5835e5900da5b9dbcbb288a94f68b324281fc1f02a74fcb",
+      "notes": "Cycles CPU eye-level Master Suite enclosed night lighting (21:00 IST)"
+    },
+    {
+      "id": "CYCLES-WT-06",
+      "path": "cinematic/renders/walkthrough/wt_06_balcony_floor18_sunset.png",
+      "category": "render_cycles",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 1560987,
+      "sha256": "e5c57e43f747994fe589d9c07bfb609966c516341f0568612261f4c47c53e12f",
+      "notes": "Cycles CPU Tower A Level 18 Balcony vista over Central Water Spine & Sector 59 OSM context at Sunset"
     },
     {
       "id": "SEQ-01-MP4",

@@ -164,6 +164,28 @@ export interface DescentPathData {
 export type InteriorWallMode = 'all' | 'cutaway' | 'hidden';
 export type InteriorCameraPreset = 'cinematic' | 'top' | 'room';
 export type InteriorLightingPreset = 'daylight' | 'evening';
+export type WalkthroughMode = 'guided' | 'free';
+export type TimeOfDayPreset = 'morning' | 'afternoon' | 'sunset' | 'nighttime';
+
+export interface WalkthroughPortal {
+  id: string;
+  rooms: [string, string];
+  pos: [number, number, number];
+}
+
+export interface WalkthroughGuidedWaypoint {
+  t: number;
+  stage: string;
+  roomId: string | null;
+  cutaway: number;
+  eye: [number, number, number];
+  look: [number, number, number];
+}
+
+export interface WalkthroughRoomViewpoint {
+  eye: [number, number, number];
+  look: [number, number, number];
+}
 
 export interface BlueprintRoom {
   id: string;
@@ -261,4 +283,10 @@ export interface ApartmentBlueprintData {
   walls: BlueprintWall[];
   dimensions: BlueprintDimension[];
   furniture: BlueprintFurnitureItem[];
+  walkthrough?: {
+    eyeHeightM: number;
+    roomViewpoints: Record<string, WalkthroughRoomViewpoint>;
+    portals: WalkthroughPortal[];
+    guidedWaypoints: WalkthroughGuidedWaypoint[];
+  };
 }

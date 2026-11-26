@@ -299,8 +299,8 @@ def build_type_3c_dataset() -> dict:
                   [{"id": "OP_MT_VENT", "type": "window", "u0": 0.85, "u1": 1.95, "sillM": 1.45, "headM": 2.55}]),
         make_wall("W_EXT_KITCH_STEP", -4.50, 8.15, -4.06, 8.15, 0.20, h_wall, "external"),
         make_wall("W_EXT_KITCH_W", -4.50, 8.15, -4.50, 13.075, 0.20, h_wall, "external",
-                  [{"id": "OP_KI_DOOR_UB", "type": "door", "u0": 0.40, "u1": 1.35, "sillM": 0.00, "headM": 2.30},
-                   {"id": "OP_UT_DOOR_UB", "type": "door", "u0": 3.10, "u1": 4.00, "sillM": 0.00, "headM": 2.30}]),
+                  [{"id": "OP_KI_DOOR_UB", "type": "door", "u0": 0.40, "u1": 1.35, "sillM": 0.00, "headM": 2.30, "swingDeg": -72},
+                   {"id": "OP_UT_DOOR_UB", "type": "door", "u0": 3.10, "u1": 4.00, "sillM": 0.00, "headM": 2.30, "swingDeg": -72}]),
 
         # --- Living & Lounge North Balcony Slider Wall ---
         make_wall("W_EXT_LIV_N", -0.30, 1.80, 7.05, 1.80, 0.20, h_wall, "external",
@@ -338,32 +338,32 @@ def build_type_3c_dataset() -> dict:
 
         # --- Internal 100mm AAC Partitions ---
         make_wall("W_INT_LIV_W", -0.05, 1.80, -0.05, 12.70, 0.10, h_wall, "internal",
-                  [{"id": "OP_M_ENTRY_IN", "type": "door", "u0": 2.85, "u1": 3.85, "sillM": 0.00, "headM": 2.30},
+                  [{"id": "OP_M_ENTRY_IN", "type": "door", "u0": 2.30, "u1": 3.28, "sillM": 0.00, "headM": 2.30, "swingDeg": -76},
                    {"id": "OP_KITCH_ARCH", "type": "arched_opening", "u0": 7.05, "u1": 8.70, "sillM": 0.00, "headM": 2.50},
-                   {"id": "OP_PWD_DOOR", "type": "door", "u0": 9.45, "u1": 10.25, "sillM": 0.00, "headM": 2.25}]),
+                   {"id": "OP_PWD_DOOR", "type": "door", "u0": 9.45, "u1": 10.25, "sillM": 0.00, "headM": 2.25, "swingDeg": -70}]),
         make_wall("W_INT_MB_CL", -4.06, 5.25, -0.05, 5.25, 0.10, h_wall, "internal",
-                  [{"id": "OP_MB_TO_CL", "type": "door", "u0": 2.35, "u1": 3.25, "sillM": 0.00, "headM": 2.30}]),
+                  [{"id": "OP_MB_TO_CL", "type": "door", "u0": 2.35, "u1": 3.25, "sillM": 0.00, "headM": 2.30, "swingDeg": 76}]),
         make_wall("W_INT_MT_CL", -1.92, 5.25, -1.92, 8.15, 0.10, h_wall, "internal",
-                  [{"id": "OP_CL_TO_MT", "type": "door", "u0": 1.65, "u1": 2.50, "sillM": 0.00, "headM": 2.25}]),
+                  [{"id": "OP_CL_TO_MT", "type": "door", "u0": 1.65, "u1": 2.50, "sillM": 0.00, "headM": 2.25, "swingDeg": -70}]),
         make_wall("W_INT_KITCH_N", -4.06, 8.15, -0.05, 8.15, 0.10, h_wall, "internal"),
         make_wall("W_INT_KITCH_S", -4.50, 10.825, -0.05, 10.825, 0.10, h_wall, "internal",
-                  [{"id": "OP_KI_TO_UT", "type": "door", "u0": 0.65, "u1": 1.50, "sillM": 0.00, "headM": 2.25}]),
+                  [{"id": "OP_KI_TO_UT", "type": "door", "u0": 0.65, "u1": 1.50, "sillM": 0.00, "headM": 2.25, "swingDeg": -72}]),
         make_wall("W_INT_PWD_W", -1.25, 10.825, -1.25, 13.075, 0.10, h_wall, "internal"),
         make_wall("W_INT_UT_WC", -2.35, 10.825, -2.35, 13.075, 0.10, h_wall, "internal",
-                  [{"id": "OP_UT_TO_WC", "type": "door", "u0": 0.90, "u1": 1.65, "sillM": 0.00, "headM": 2.20}]),
+                  [{"id": "OP_UT_TO_WC", "type": "door", "u0": 0.90, "u1": 1.65, "sillM": 0.00, "headM": 2.20, "swingDeg": 68}]),
         make_wall("W_INT_WC_N", -2.35, 11.325, -1.25, 11.325, 0.10, h_wall, "internal"),
 
         make_wall("W_INT_LIV_E", 4.08, 1.80, 4.08, 9.12, 0.10, h_wall, "internal",
                   [{"id": "OP_LIV_TO_LNG", "type": "arched_opening", "u0": 0.25, "u1": 2.20, "sillM": 0.00, "headM": 2.60},
-                   {"id": "OP_LIV_TO_B2", "type": "door", "u0": 3.00, "u1": 3.95, "sillM": 0.00, "headM": 2.30}]),
+                   {"id": "OP_LIV_TO_B2", "type": "door", "u0": 3.00, "u1": 3.95, "sillM": 0.00, "headM": 2.30, "swingDeg": 76}]),
         make_wall("W_INT_LNG_B2", 4.08, 4.30, 7.05, 4.30, 0.10, h_wall, "internal"),
         make_wall("W_INT_FOY_E", 1.45, 9.12, 1.45, 12.70, 0.10, h_wall, "internal",
-                  [{"id": "OP_FOY_TO_B3", "type": "door", "u0": 0.30, "u1": 1.25, "sillM": 0.00, "headM": 2.30}]),
+                  [{"id": "OP_FOY_TO_B3", "type": "door", "u0": 0.30, "u1": 1.25, "sillM": 0.00, "headM": 2.30, "swingDeg": 76}]),
         make_wall("W_INT_B3_N", 1.45, 9.12, 5.55, 9.12, 0.10, h_wall, "internal"),
         make_wall("W_INT_B2_S", 4.08, 7.80, 8.875, 7.80, 0.10, h_wall, "internal",
-                  [{"id": "OP_B2_TO_T2", "type": "door", "u0": 3.45, "u1": 4.25, "sillM": 0.00, "headM": 2.25}]),
+                  [{"id": "OP_B2_TO_T2", "type": "door", "u0": 3.45, "u1": 4.25, "sillM": 0.00, "headM": 2.25, "swingDeg": -72}]),
         make_wall("W_INT_TOIL_B3", 5.55, 7.80, 5.55, 10.425, 0.10, h_wall, "internal",
-                  [{"id": "OP_B3_TO_T3", "type": "door", "u0": 1.50, "u1": 2.30, "sillM": 0.00, "headM": 2.25}]),
+                  [{"id": "OP_B3_TO_T3", "type": "door", "u0": 1.50, "u1": 2.30, "sillM": 0.00, "headM": 2.25, "swingDeg": 72}]),
         make_wall("W_INT_TOIL_DIV", 7.15, 7.80, 7.15, 10.425, 0.10, h_wall, "internal"),
     ]
 
@@ -450,8 +450,8 @@ def build_type_3c_dataset() -> dict:
         make_furn("FN_B2_WARD", "bedroom_2", "wardrobe", "Recessed Wardrobe", 5.35, 7.36, 1.95, 0.60, 2.65, 180, "furniture"),
 
         # Bedroom 3 (x=1.50..5.50, z=9.175..12.60)
-        make_furn("FN_B3_RUG", "bedroom_3", "rug", "Bedroom 3 Rug", 3.55, 10.65, 2.20, 2.15, 0.03, 0, "furniture"),
-        make_furn("FN_B3_BED", "bedroom_3", "bed_queen", "Queen Bed & Side Tables", 3.55, 10.28, 1.85, 2.02, 1.08, 0, "furniture"),
+        make_furn("FN_B3_RUG", "bedroom_3", "rug", "Bedroom 3 Rug", 3.85, 10.65, 2.20, 2.15, 0.03, 0, "furniture"),
+        make_furn("FN_B3_BED", "bedroom_3", "bed_queen", "Queen Bed & Side Tables", 3.85, 10.28, 1.85, 2.02, 1.08, 0, "furniture"),
         make_furn("FN_B3_WARD", "bedroom_3", "wardrobe", "Built-in Wardrobe", 1.85, 11.45, 1.85, 0.58, 2.65, -90, "furniture"),
 
         # --- Stage 9: Balcony Lounge, Curtains, Planters & Lighting ---
@@ -483,8 +483,80 @@ def build_type_3c_dataset() -> dict:
     min_z = round(-0.05 - CZ, 3)
     max_z = round(13.075 - CZ, 3)
 
+    # Collision-validated eye-level viewpoints (y=1.58m), doorway portals, and guided dollhouse-to-balcony path
+    eye_h = 1.58
+    pt3 = lambda xr, y, zr: [round(xr - CX, 3), round(y, 3), round(zr - CZ, 3)]
+
+    room_viewpoints = {
+        "living_dining": {"eye": pt3(2.95, eye_h, 5.15), "look": pt3(1.55, 1.35, 1.65)},
+        "lounge": {"eye": pt3(4.95, eye_h, 2.75), "look": pt3(6.25, 1.35, 3.30)},
+        "kitchen": {"eye": pt3(-1.10, eye_h, 9.52), "look": pt3(-3.85, 1.30, 9.52)},
+        "utility": {"eye": pt3(-3.25, eye_h, 11.45), "look": pt3(-4.85, 1.30, 11.75)},
+        "utility_wc": {"eye": pt3(-2.60, eye_h, 12.10), "look": pt3(-1.55, 1.20, 12.15)},
+        "utility_balcony": {"eye": pt3(-4.98, eye_h, 11.15), "look": pt3(-5.90, 1.35, 9.80)},
+        "powder_room": {"eye": pt3(0.35, eye_h, 11.65), "look": pt3(-0.85, 1.25, 11.85)},
+        "foyer": {"eye": pt3(0.70, eye_h, 10.65), "look": pt3(1.65, 1.35, 6.20)},
+        "master_bedroom": {"eye": pt3(-2.95, eye_h, 4.45), "look": pt3(-1.55, 1.25, 2.05)},
+        "master_closet": {"eye": pt3(-1.28, eye_h, 6.45), "look": pt3(-0.45, 1.35, 6.80)},
+        "master_toilet": {"eye": pt3(-2.75, eye_h, 6.85), "look": pt3(-3.45, 1.25, 7.65)},
+        "bedroom_2": {"eye": pt3(5.35, eye_h, 5.85), "look": pt3(7.65, 1.25, 5.65)},
+        "bedroom_2_toilet": {"eye": pt3(7.92, eye_h, 8.65), "look": pt3(7.95, 1.20, 9.75)},
+        "bedroom_3": {"eye": pt3(2.55, eye_h, 11.55), "look": pt3(3.85, 1.25, 10.35)},
+        "bedroom_3_toilet": {"eye": pt3(6.25, eye_h, 9.40), "look": pt3(6.35, 1.20, 8.35)},
+        "balcony_main": {"eye": pt3(2.25, eye_h, 0.90), "look": pt3(2.25, 1.40, -6.50)},
+    }
+
+    portals = [
+        {"id": "P_LIV_BAL", "rooms": ["living_dining", "balcony_main"], "pos": pt3(2.20, eye_h, 1.80)},
+        {"id": "P_LIV_LNG", "rooms": ["living_dining", "lounge"], "pos": pt3(4.08, eye_h, 3.02)},
+        {"id": "P_LIV_MB", "rooms": ["living_dining", "master_bedroom"], "pos": pt3(-0.05, eye_h, 4.59)},
+        {"id": "P_MB_CL", "rooms": ["master_bedroom", "master_closet"], "pos": pt3(-1.26, eye_h, 5.25)},
+        {"id": "P_CL_MT", "rooms": ["master_closet", "master_toilet"], "pos": pt3(-1.92, eye_h, 7.32)},
+        {"id": "P_LIV_B2", "rooms": ["living_dining", "bedroom_2"], "pos": pt3(4.08, eye_h, 5.28)},
+        {"id": "P_B2_T2", "rooms": ["bedroom_2", "bedroom_2_toilet"], "pos": pt3(7.93, eye_h, 7.80)},
+        {"id": "P_LIV_FOY", "rooms": ["living_dining", "foyer"], "pos": pt3(0.68, eye_h, 9.05)},
+        {"id": "P_FOY_KIT", "rooms": ["foyer", "kitchen"], "pos": pt3(-0.05, eye_h, 9.67)},
+        {"id": "P_KIT_LIV", "rooms": ["kitchen", "living_dining"], "pos": pt3(-0.05, eye_h, 9.52)},
+        {"id": "P_KIT_UT", "rooms": ["kitchen", "utility"], "pos": pt3(-3.42, eye_h, 10.825)},
+        {"id": "P_UT_UB", "rooms": ["utility", "utility_balcony"], "pos": pt3(-4.50, eye_h, 11.70)},
+        {"id": "P_UT_UWC", "rooms": ["utility", "utility_wc"], "pos": pt3(-2.35, eye_h, 12.10)},
+        {"id": "P_FOY_PWD", "rooms": ["foyer", "powder_room"], "pos": pt3(-0.05, eye_h, 11.65)},
+        {"id": "P_FOY_B3", "rooms": ["foyer", "bedroom_3"], "pos": pt3(1.45, eye_h, 9.90)},
+        {"id": "P_B3_T3", "rooms": ["bedroom_3", "bedroom_3_toilet"], "pos": pt3(5.55, eye_h, 9.70)},
+    ]
+
+    # Continuous camera path: Dollhouse Exterior -> Cutaway Descent into Living Room -> All Rooms -> L-Balcony Horizon
+    guided_waypoints = [
+        {"t": 0.00, "stage": "Dollhouse Exterior", "roomId": None, "cutaway": 1.0,
+         "eye": pt3(-7.8, 12.5, 16.5), "look": pt3(1.2, 1.0, 5.2)},
+        {"t": 0.12, "stage": "Dollhouse Approach", "roomId": None, "cutaway": 0.85,
+         "eye": pt3(0.4, 8.8, 11.8), "look": pt3(1.8, 1.2, 4.4)},
+        {"t": 0.22, "stage": "Cutaway Descent Into Living Room", "roomId": "living_dining", "cutaway": 0.35,
+         "eye": pt3(0.62, 4.1, 8.6), "look": pt3(1.9, 1.35, 3.2)},
+        {"t": 0.29, "stage": "Eye-Level Arrival (Ceiling Restored)", "roomId": "living_dining", "cutaway": 0.0,
+         "eye": pt3(0.62, eye_h, 7.6), "look": pt3(2.2, 1.35, 2.8)},
+        {"t": 0.38, "stage": "Living Area & Media Lounge", "roomId": "living_dining", "cutaway": 0.0,
+         "eye": pt3(3.02, eye_h, 4.55), "look": pt3(1.6, 1.30, 2.2)},
+        {"t": 0.45, "stage": "Family Lounge / Study", "roomId": "lounge", "cutaway": 0.0,
+         "eye": pt3(4.95, eye_h, 2.75), "look": pt3(6.2, 1.30, 3.2)},
+        {"t": 0.54, "stage": "Dining & Kitchen Gallery", "roomId": "kitchen", "cutaway": 0.0,
+         "eye": pt3(-0.05, eye_h, 9.52), "look": pt3(-3.6, 1.25, 9.52)},
+        {"t": 0.61, "stage": "Kitchen & Utility Balcony", "roomId": "utility", "cutaway": 0.0,
+         "eye": pt3(-3.20, eye_h, 9.85), "look": pt3(-3.4, 1.25, 12.1)},
+        {"t": 0.70, "stage": "Master Suite Approach", "roomId": "master_bedroom", "cutaway": 0.0,
+         "eye": pt3(-0.05, eye_h, 4.59), "look": pt3(-2.6, 1.25, 2.9)},
+        {"t": 0.78, "stage": "Master Bedroom & Walk-In Closet", "roomId": "master_bedroom", "cutaway": 0.0,
+         "eye": pt3(-2.90, eye_h, 4.40), "look": pt3(-1.45, 1.25, 2.2)},
+        {"t": 0.87, "stage": "Bedroom 2 & Bedroom 3 Suites", "roomId": "bedroom_2", "cutaway": 0.0,
+         "eye": pt3(4.85, eye_h, 5.55), "look": pt3(7.6, 1.25, 5.5)},
+        {"t": 0.94, "stage": "North Balcony Threshold", "roomId": "balcony_main", "cutaway": 0.0,
+         "eye": pt3(2.25, eye_h, 2.15), "look": pt3(2.25, 1.38, -5.0)},
+        {"t": 1.00, "stage": "Floor-Specific Balcony Panorama", "roomId": "balcony_main", "cutaway": 0.0,
+         "eye": pt3(2.25, eye_h, 0.82), "look": pt3(2.25, 1.42, -16.0)},
+    ]
+
     return {
-        "schemaVersion": "1.0.0",
+        "schemaVersion": "1.1.0",
         "meta": {
             "id": "3C",
             "name": "3 BHK + Lounge",
@@ -519,6 +591,12 @@ def build_type_3c_dataset() -> dict:
         "walls": walls,
         "dimensions": dimensions,
         "furniture": furniture,
+        "walkthrough": {
+            "eyeHeightM": eye_h,
+            "roomViewpoints": room_viewpoints,
+            "portals": portals,
+            "guidedWaypoints": guided_waypoints,
+        },
     }
 
 

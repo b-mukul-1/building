@@ -346,9 +346,9 @@ async function runQA() {
     // Stage 10: Complete Furnished Residence + Room Selection Inspection
     await page.locator('.apt3c-stage-grid button').nth(9).click();
     await page.locator('#interior-3c').getByRole('button', { name: 'Full Walls' }).click();
-    await page.locator('.apt3c-room-pills button', { hasText: 'Living & Dining' }).click();
+    await page.locator('#interior-3c .apt3c-room-pills button', { hasText: 'Living & Dining' }).click();
     await page.waitForTimeout(1050);
-    const roomReadout = await page.locator('.apt3c-room-readout').textContent();
+    const roomReadout = await page.locator('#interior-3c .apt3c-room-readout').textContent();
     assert.ok(
       roomReadout?.includes("13'3\"") && roomReadout?.includes('4030 x 7255'),
       `Living room readout missing verified dimensions: ${roomReadout}`,
@@ -360,7 +360,7 @@ async function runQA() {
     // Empty Apartment Mode + Section Plane Clipping + Top-Down View
     await page.locator('#interior-3c').getByRole('button', { name: 'Top Plan' }).click();
     await page.locator('#interior-3c').getByRole('button', { name: 'Empty Apt' }).click();
-    await page.locator('.toggle-pill').click();
+    await page.locator('#interior-3c .toggle-pill').click();
     await page.waitForTimeout(950);
     const aptSectionEmptyShot = path.join(QA_OUT_DIR, 'qa_desktop_apt3c_section_empty.png');
     await page.screenshot({ path: aptSectionEmptyShot });
@@ -390,6 +390,71 @@ async function runQA() {
       status: 'passed',
     });
     console.log('[browser_qa] Type 3C Desktop QA complete.');
+
+    // 1b. Continuous Photorealistic Architectural Walkthrough QA
+    console.log('[browser_qa] Testing Photorealistic Walkthrough & Solar Horizon...');
+    await page.locator('#walkthrough').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(550);
+
+    // Stop 01: Dollhouse Exterior Cutaway
+    await page.locator('#walkthrough').getByRole('button', { name: 'Dollhouse Top' }).click();
+    await page.waitForTimeout(1050);
+    const wtDollhouseShot = path.join(QA_OUT_DIR, 'qa_desktop_wt_dollhouse.png');
+    await page.screenshot({ path: wtDollhouseShot });
+    report.screenshots.push(path.relative(REPO_ROOT, wtDollhouseShot));
+
+    // Stop 03: Eye-level Living & Sunset Lighting
+    await page.locator('#walkthrough').getByRole('button', { name: '03 Living Eye' }).click();
+    await page.locator('#walkthrough').getByRole('button', { name: 'Sunset 17:40' }).click();
+    await page.waitForTimeout(1150);
+    const wtSunsetShot = path.join(QA_OUT_DIR, 'qa_desktop_wt_sunset.png');
+    await page.screenshot({ path: wtSunsetShot });
+    report.screenshots.push(path.relative(REPO_ROOT, wtSunsetShot));
+
+    // Free Explore Night Mode + Mini-Plan Room Doorway Navigation -> Master
+    await page.locator('#walkthrough').getByRole('button', { name: 'Night 21:00' }).click();
+    await page.locator('#walkthrough .apt3c-room-pills button', { hasText: 'Master' }).click();
+    await page.waitForTimeout(1600);
+    const fovTransformAfter = await page.locator('#wt-minimap-fov').getAttribute('transform');
+    assert.ok(fovTransformAfter?.includes('translate(') && fovTransformAfter?.includes('rotate('), `Expected live mini-map radar transform, got ${fovTransformAfter}`);
+    const wtNightShot = path.join(QA_OUT_DIR, 'qa_desktop_wt_night_room.png');
+    await page.screenshot({ path: wtNightShot });
+    report.screenshots.push(path.relative(REPO_ROOT, wtNightShot));
+
+    // Floor-specific Balcony Horizon (Tower E Floor 24 NW, Morning Sun)
+    await page.locator('.wt-tower-strip button', { hasText: 'T-E' }).click();
+    await page.locator('.wt-wing-strip button', { hasText: 'NW' }).click();
+    await page.locator('#walkthrough').getByRole('button', { name: 'Morning 07:30' }).click();
+    await page.locator('#walkthrough').getByRole('button', { name: /Step to Balcony/i }).click();
+    await page.waitForTimeout(1800);
+    const balconyHeading = await page.locator('#wt-heading').textContent();
+    assert.ok(balconyHeading?.includes('Balcony'), `Expected camera to reach Balcony, got ${balconyHeading}`);
+    const wtBalconyShot = path.join(QA_OUT_DIR, 'qa_desktop_wt_balcony.png');
+    await page.screenshot({ path: wtBalconyShot });
+    report.screenshots.push(path.relative(REPO_ROOT, wtBalconyShot));
+
+    // Walkthrough bidirectional scroll check
+    await page.locator('#walkthrough').getByRole('button', { name: 'Guided Scroll Cruise' }).click();
+    const wtScroll = await page.evaluate(() => {
+      const el = document.getElementById('walkthrough');
+      const top = window.scrollY + (el?.getBoundingClientRect().top ?? 0);
+      const track = Math.max(1, (el?.offsetHeight ?? 3600) - window.innerHeight);
+      return { top, track };
+    });
+    await page.evaluate((y) => window.scrollTo(0, y), Math.round(wtScroll.top + wtScroll.track * 0.96));
+    await page.waitForTimeout(350);
+    const wtEndTitle = await page.locator('#wt-heading').textContent();
+    assert.ok(wtEndTitle?.includes('Balcony'), `Expected Balcony Panorama at end of scroll, got ${wtEndTitle}`);
+
+    await page.evaluate((y) => window.scrollTo(0, y), Math.round(wtScroll.top + wtScroll.track * 0.04));
+    await page.waitForTimeout(350);
+    const wtStartTitle = await page.locator('#wt-heading').textContent();
+    assert.ok(wtStartTitle?.includes('Dollhouse'), `Expected Dollhouse after reverse scroll, got ${wtStartTitle}`);
+
+    report.checks.push({
+      name: 'photorealistic_walkthrough_navigation_solar_and_balcony',
+      status: 'passed',
+    });
 
     await desktopCtx.close();
 
@@ -431,6 +496,16 @@ async function runQA() {
     await mobilePage.screenshot({ path: mobileAptShot });
     report.screenshots.push(path.relative(REPO_ROOT, mobileAptShot));
 
+    await mobilePage.locator('#walkthrough').scrollIntoViewIfNeeded();
+    await mobilePage.waitForTimeout(750);
+    const overflowWtMobile = await mobilePage.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    assert.equal(overflowWtMobile, false, 'Mobile Walkthrough has horizontal overflow');
+    const mobileWtShot = path.join(QA_OUT_DIR, 'qa_mobile_wt.png');
+    await mobilePage.screenshot({ path: mobileWtShot });
+    report.screenshots.push(path.relative(REPO_ROOT, mobileWtShot));
+
     report.checks.push({ name: 'mobile_responsive_layout', status: 'passed' });
     await mobileCtx.close();
 
@@ -455,6 +530,12 @@ async function runQA() {
     const fallbackAptShot = path.join(QA_OUT_DIR, 'qa_nowebgl_apt3c.png');
     await fallbackPage.screenshot({ path: fallbackAptShot });
     report.screenshots.push(path.relative(REPO_ROOT, fallbackAptShot));
+
+    await fallbackPage.locator('[data-testid="wt-fallback"]').scrollIntoViewIfNeeded();
+    await fallbackPage.waitForTimeout(300);
+    const fallbackWtShot = path.join(QA_OUT_DIR, 'qa_nowebgl_wt.png');
+    await fallbackPage.screenshot({ path: fallbackWtShot });
+    report.screenshots.push(path.relative(REPO_ROOT, fallbackWtShot));
     report.checks.push({ name: 'reduced_motion_and_webgl_fallback', status: 'passed' });
     await fallbackCtx.close();
 
