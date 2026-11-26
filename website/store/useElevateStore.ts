@@ -1,7 +1,11 @@
 import { create } from 'zustand';
 import projectJson from '../data/project.json';
+import geoContextJson from '../data/geo-context.json';
+import descentPathJson from '../data/descent-path.json';
 import type {
   CameraMode,
+  DescentPathData,
+  GeoContextData,
   LightingMode,
   ModelLod,
   ProjectData,
@@ -11,6 +15,25 @@ import type {
 } from '../data/types';
 
 export const projectData = projectJson as unknown as ProjectData;
+export const geoContextData = geoContextJson as unknown as GeoContextData;
+export const descentPathData = descentPathJson as unknown as DescentPathData;
+
+export function stageFromProgress(progress: number): number {
+  const p = Math.max(0, Math.min(1, progress));
+  if (p < 0.11) return 1;
+  if (p < 0.27) return 2;
+  if (p < 0.44) return 3;
+  if (p < 0.60) return 4;
+  if (p < 0.77) return 5;
+  if (p < 0.93) return 6;
+  return 7;
+}
+
+export function adaptiveLodForProgress(progress: number, isCompactViewport = false): ModelLod {
+  if (progress < 0.40) return 'lightweight';
+  if (progress < 0.72) return 'medium';
+  return isCompactViewport ? 'medium' : 'detailed';
+}
 
 export function getTowerRecord(id: TowerId): TowerRecord {
   return projectData.towers.find((t) => t.id === id) ?? projectData.towers[0];
@@ -104,6 +127,11 @@ interface ElevateStoreState extends SerializableSceneState {
   webglAvailable: boolean;
   modelSource: 'blender-glb' | 'procedural-fallback';
   modelLod: ModelLod;
+  userLodOverride: boolean;
+  journeyProgress: number;
+  activeStage: number;
+  cityLoaded: boolean;
+  sector59Loaded: boolean;
   resetCounter: number;
 
   selectTower: (id: TowerId) => void;
@@ -117,6 +145,8 @@ interface ElevateStoreState extends SerializableSceneState {
   setReducedMotion: (reduced: boolean) => void;
   setWebglAvailable: (available: boolean) => void;
   setModelSource: (source: 'blender-glb' | 'procedural-fallback') => void;
+  setJourneyProgress: (progress: number, isCompactViewport?: boolean) => void;
+  setGeoLayerLoaded: (layer: 'city' | 'sector59', loaded: boolean) => void;
   resetView: () => void;
   hydrateFromSearch: (search: string) => void;
 }
@@ -131,7 +161,12 @@ export const useElevateStore = create<ElevateStoreState>((set) => ({
   reducedMotion: false,
   webglAvailable: true,
   modelSource: 'procedural-fallback',
-  modelLod: 'medium',
+  modelLod: 'lightweight',
+  userLodOverride: false,
+  journeyProgress: 0,
+  activeStage: 1,
+  cityLoaded: false,
+  sector59Loaded: false,
   resetCounter: 0,
 
   selectTower: (id) =>
@@ -174,20 +209,57 @@ export const useElevateStore = create<ElevateStoreState>((set) => ({
 
   setCameraMode: (cameraMode) => set({ cameraMode }),
   setLightingMode: (lightingMode) => set({ lightingMode }),
-  setModelLod: (modelLod) => set({ modelLod }),
-  setReducedMotion: (reducedMotion) => set({ reducedMotion }),
-  setWebglAvailable: (webglAvailable) => set({ webglAvailable }),
+  setModelLod: (modelLod) => set({ modelLod, userLodOverride: true }),
+  setReducedMotion: (reducedMotion) =>
+    set((state) => ({
+      reducedMotion,
+      journeyProgress: reducedMotion ? 1 : state.journeyProgress,
+      activeStage: reducedMotion ? 7 : state.activeStage,
+      modelLod: reducedMotion && !state.userLodOverride ? 'medium' : state.modelLod,
+    })),
+  setWebglAvailable: (webglAvailable) =>
+    set((state) => ({
+      webglAvailable,
+      journeyProgress: !webglAvailable ? 1 : state.journeyProgress,
+      activeStage: !webglAvailable ? 7 : state.activeStage,
+    })),
   setModelSource: (modelSource) => set({ modelSource }),
+  setJourneyProgress: (progress, isCompactViewport = false) =>
+    set((state) => {
+      const clamped = Math.max(0, Math.min(1, progress));
+      const nextStage = stageFromProgress(clamped);
+      const nextLod = state.userLodOverride
+        ? state.modelLod
+        : adaptiveLodForProgress(clamped, isCompactViewport);
+      return {
+        journeyProgress: clamped,
+        activeStage: nextStage,
+        modelLod: nextLod,
+      };
+    }),
+  setGeoLayerLoaded: (layer, loaded) =>
+    set(() => (layer === 'city' ? { cityLoaded: loaded } : { sector59Loaded: loaded })),
 
   resetView: () =>
     set((state) => ({
       spread: 0,
       cameraMode: 'master',
+      journeyProgress: 1,
+      activeStage: 7,
       resetCounter: state.resetCounter + 1,
     })),
 
   hydrateFromSearch: (search) => {
     const parsed = parseSceneFromSearch(search);
+    const params = new URLSearchParams(search);
+    const jumpExplore =
+      params.get('stage') === 'explore' ||
+      params.has('tower') ||
+      params.has('floor') ||
+      params.has('spread') ||
+      params.has('cam') ||
+      params.get('webgl') === '0';
+
     set((state) => {
       const nextTower = parsed.tower ?? state.tower;
       return {
@@ -201,6 +273,9 @@ export const useElevateStore = create<ElevateStoreState>((set) => ({
         cameraMode: parsed.cameraMode ?? state.cameraMode,
         lightingMode: parsed.lightingMode ?? state.lightingMode,
         webglAvailable: parsed.forceNoWebgl ? false : state.webglAvailable,
+        journeyProgress: jumpExplore ? 1 : state.journeyProgress,
+        activeStage: jumpExplore ? 7 : state.activeStage,
+        modelLod: jumpExplore && !state.userLodOverride ? 'medium' : state.modelLod,
       };
     });
   },

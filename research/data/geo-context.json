@@ -1,0 +1,480 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "centerLat": 28.409367,
+    "centerLon": 77.10596,
+    "pinStatus": "third-party approximate pin; survey required",
+    "siteDatumMetersAmsl": 244.0,
+    "demMinMetersAmsl": 218.0,
+    "demMaxMetersAmsl": 311.0,
+    "attributions": [
+      "© OpenStreetMap contributors (ODbL)",
+      "Copernicus DEM GLO-90 via Open-Meteo"
+    ],
+    "provenanceSummary": "City topography sampled from Copernicus DEM 90m; roads, metro corridors, green reserves and Sector 59 footprints extracted from OpenStreetMap Overpass. Surrounding building heights combine 4 OSM height/level tags with deterministic footprint heuristics."
+  },
+  "counts": {
+    "cityRoadWays": 506,
+    "cityRailWays": 35,
+    "cityGreenPolys": 348,
+    "sector59Buildings": 1568,
+    "sector59OsmHeightTagged": 4,
+    "sector59Roads": 943,
+    "sector59GreenAndWaterPolys": 23,
+    "curatedLandmarks": 25
+  },
+  "elevateParcel": {
+    "sanctionedAcres": 7.782,
+    "approvedSqm": 31494.482,
+    "frontageMeters": 153.76,
+    "sectorRoadMeters": 60.0,
+    "serviceRoadMeters": 12.0,
+    "westRastaMeters": 6.0,
+    "boundaryEnvelopeXZ": [
+      [
+        -89.0,
+        -84.0
+      ],
+      [
+        89.0,
+        -90.0
+      ],
+      [
+        89.0,
+        92.0
+      ],
+      [
+        -89.0,
+        92.0
+      ]
+    ],
+    "provenance": "Schematic rectangular boundary enclosing HRERA A-01 site envelope; cadastral vertex survey pending"
+  },
+  "landmarks": [
+    {
+      "id": "LM_01",
+      "name": "Capital Cyberscape",
+      "category": "commerce",
+      "subtitle": "Commercial Tower · Sector 59",
+      "scale": "neighborhood",
+      "lat": 28.40114,
+      "lon": 77.103775,
+      "positionThree": [
+        -214.12,
+        15.38,
+        914.34
+      ],
+      "distanceKm": 0.94,
+      "osmId": 1420132008,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_02",
+      "name": "Digital Greens",
+      "category": "commerce",
+      "subtitle": "Business Park · Sector 61",
+      "scale": "neighborhood",
+      "lat": 28.415392,
+      "lon": 77.094602,
+      "positionThree": [
+        -1113.07,
+        5.02,
+        -669.63
+      ],
+      "distanceKm": 1.3,
+      "osmId": 273787945,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_03",
+      "name": "DoubleTree by Hilton",
+      "category": "commerce",
+      "subtitle": "Hospitality · Sector 56",
+      "scale": "neighborhood",
+      "lat": 28.422024,
+      "lon": 77.104339,
+      "positionThree": [
+        -158.87,
+        12.36,
+        -1406.65
+      ],
+      "distanceKm": 1.42,
+      "osmId": 231523130,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_04",
+      "name": "Sector 55–56",
+      "category": "transit",
+      "subtitle": "Rapid Metro / Delhi Metro",
+      "scale": "city",
+      "lat": 28.423356,
+      "lon": 77.105133,
+      "positionThree": [
+        -81.07,
+        13.71,
+        -1554.59
+      ],
+      "distanceKm": 1.56,
+      "osmId": 3953773598,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_05",
+      "name": "Golf Course Road",
+      "category": "corridor",
+      "subtitle": "Rapid Metro Commercial Spine",
+      "scale": "city",
+      "lat": 28.425018,
+      "lon": 77.105299,
+      "positionThree": [
+        -64.81,
+        14.71,
+        -1739.37
+      ],
+      "distanceKm": 1.74,
+      "osmId": 27188305,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_06",
+      "name": "Sector 56",
+      "category": "district",
+      "subtitle": "Adjacent Gurugram Sector",
+      "scale": "neighborhood",
+      "lat": 28.425323,
+      "lon": 77.098516,
+      "positionThree": [
+        -729.51,
+        12.02,
+        -1773.26
+      ],
+      "distanceKm": 1.92,
+      "osmId": 312921203,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_07",
+      "name": "Golf Course Extension Road",
+      "category": "corridor",
+      "subtitle": "Primary 60m Corridor North",
+      "scale": "neighborhood",
+      "lat": 28.42594,
+      "lon": 77.113453,
+      "positionThree": [
+        734.27,
+        30.54,
+        -1841.77
+      ],
+      "distanceKm": 1.98,
+      "osmId": 137704392,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_08",
+      "name": "Samrat Nagbhatt Gurjar Road",
+      "category": "corridor",
+      "subtitle": "Southern Sector Link",
+      "scale": "neighborhood",
+      "lat": 28.402684,
+      "lon": 77.086678,
+      "positionThree": [
+        -1889.52,
+        5.61,
+        742.67
+      ],
+      "distanceKm": 2.03,
+      "osmId": 81511971,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_09",
+      "name": "Sector 55",
+      "category": "district",
+      "subtitle": "Adjacent Gurugram Sector",
+      "scale": "neighborhood",
+      "lat": 28.427417,
+      "lon": 77.109754,
+      "positionThree": [
+        371.78,
+        21.43,
+        -2005.9
+      ],
+      "distanceKm": 2.04,
+      "osmId": 312921204,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_10",
+      "name": "Maidawas Road",
+      "category": "corridor",
+      "subtitle": "West Neighbourhood Collector",
+      "scale": "neighborhood",
+      "lat": 28.39938,
+      "lon": 77.082434,
+      "positionThree": [
+        -2305.47,
+        3.43,
+        1109.93
+      ],
+      "distanceKm": 2.56,
+      "osmId": 137702070,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_11",
+      "name": "Sector 54 Chowk",
+      "category": "transit",
+      "subtitle": "Rapid Metro / Delhi Metro",
+      "scale": "city",
+      "lat": 28.432977,
+      "lon": 77.104897,
+      "positionThree": [
+        -104.16,
+        16.87,
+        -2623.83
+      ],
+      "distanceKm": 2.63,
+      "osmId": 3181132316,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_12",
+      "name": "Sector 57",
+      "category": "district",
+      "subtitle": "Adjacent Gurugram Sector",
+      "scale": "neighborhood",
+      "lat": 28.423248,
+      "lon": 77.080449,
+      "positionThree": [
+        -2499.99,
+        5.75,
+        -1542.61
+      ],
+      "distanceKm": 2.94,
+      "osmId": 448276344,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_13",
+      "name": "Artemis Health Institute",
+      "category": "healthcare",
+      "subtitle": "Major Gurugram Healthcare",
+      "scale": "city",
+      "lat": 28.430964,
+      "lon": 77.07174,
+      "positionThree": [
+        -3353.36,
+        1.14,
+        -2400.17
+      ],
+      "distanceKm": 4.12,
+      "osmId": 343528163,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_14",
+      "name": "Sector 53-54",
+      "category": "transit",
+      "subtitle": "Rapid Metro / Delhi Metro",
+      "scale": "city",
+      "lat": 28.446383,
+      "lon": 77.100463,
+      "positionThree": [
+        -538.66,
+        18.78,
+        -4113.69
+      ],
+      "distanceKm": 4.15,
+      "osmId": 3181132336,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_15",
+      "name": "CK Birla Hospital Gurgaon",
+      "category": "healthcare",
+      "subtitle": "Major Gurugram Healthcare",
+      "scale": "city",
+      "lat": 28.423787,
+      "lon": 77.06182,
+      "positionThree": [
+        -4325.5,
+        1.14,
+        -1602.5
+      ],
+      "distanceKm": 4.61,
+      "osmId": 1533933372,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_16",
+      "name": "Paras Hospital, Gurgaon",
+      "category": "healthcare",
+      "subtitle": "Major Gurugram Healthcare",
+      "scale": "city",
+      "lat": 28.450969,
+      "lon": 77.087553,
+      "positionThree": [
+        -1803.77,
+        12.63,
+        -4623.34
+      ],
+      "distanceKm": 4.96,
+      "osmId": 249132373,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_17",
+      "name": "DLF Golf Links Golf Course",
+      "category": "recreation",
+      "subtitle": "City Golf & Green Corridor",
+      "scale": "city",
+      "lat": 28.454733,
+      "lon": 77.10471,
+      "positionThree": [
+        -122.46,
+        23.5,
+        -5041.62
+      ],
+      "distanceKm": 5.04,
+      "osmId": 249132377,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_18",
+      "name": "DLF Golf and Country Club",
+      "category": "recreation",
+      "subtitle": "City Golf & Green Corridor",
+      "scale": "city",
+      "lat": 28.455768,
+      "lon": 77.106422,
+      "positionThree": [
+        45.25,
+        24.06,
+        -5156.73
+      ],
+      "distanceKm": 5.16,
+      "osmId": 546530094,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_19",
+      "name": "Sector 42-43",
+      "category": "transit",
+      "subtitle": "Rapid Metro / Delhi Metro",
+      "scale": "city",
+      "lat": 28.457425,
+      "lon": 77.096953,
+      "positionThree": [
+        -882.66,
+        17.83,
+        -5340.87
+      ],
+      "distanceKm": 5.41,
+      "osmId": 3181132346,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_20",
+      "name": "Fortis Memorial Research Institute",
+      "category": "healthcare",
+      "subtitle": "Major Gurugram Healthcare",
+      "scale": "city",
+      "lat": 28.456786,
+      "lon": 77.072866,
+      "positionThree": [
+        -3243.09,
+        7.52,
+        -5269.78
+      ],
+      "distanceKm": 6.19,
+      "osmId": 6997700212,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_21",
+      "name": "Millennium City Centre Gurugram",
+      "category": "transit",
+      "subtitle": "Rapid Metro / Delhi Metro",
+      "scale": "city",
+      "lat": 28.459343,
+      "lon": 77.072657,
+      "positionThree": [
+        -3263.53,
+        6.16,
+        -5553.97
+      ],
+      "distanceKm": 6.44,
+      "osmId": 7018316590,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_22",
+      "name": "Max Hospital",
+      "category": "healthcare",
+      "subtitle": "Major Gurugram Healthcare",
+      "scale": "city",
+      "lat": 28.462841,
+      "lon": 77.075931,
+      "positionThree": [
+        -2942.69,
+        8.22,
+        -5942.72
+      ],
+      "distanceKm": 6.63,
+      "osmId": 266535263,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_23",
+      "name": "DLF Phase 1",
+      "category": "district",
+      "subtitle": "Adjacent Gurugram Sector",
+      "scale": "neighborhood",
+      "lat": 28.476517,
+      "lon": 77.090194,
+      "positionThree": [
+        -1545.0,
+        17.08,
+        -7462.59
+      ],
+      "distanceKm": 7.62,
+      "osmId": 2719341968,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_24",
+      "name": "Sikanderpur",
+      "category": "transit",
+      "subtitle": "Rapid Metro / Delhi Metro",
+      "scale": "city",
+      "lat": 28.481272,
+      "lon": 77.093002,
+      "positionThree": [
+        -1269.85,
+        16.01,
+        -7990.97
+      ],
+      "distanceKm": 8.09,
+      "osmId": 535297593,
+      "provenance": "verified_osm_node_or_way"
+    },
+    {
+      "id": "LM_25",
+      "name": "Aravali Biodiversity Park",
+      "category": "ecology",
+      "subtitle": "Aravalli Ecology Belt",
+      "scale": "city",
+      "lat": 28.490487,
+      "lon": 77.115542,
+      "positionThree": [
+        939.03,
+        39.91,
+        -9015.12
+      ],
+      "distanceKm": 9.06,
+      "osmId": 461078306,
+      "provenance": "verified_osm_node_or_way"
+    }
+  ]
+}

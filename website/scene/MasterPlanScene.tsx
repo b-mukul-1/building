@@ -1,4 +1,4 @@
-import { Component, Suspense, useEffect, useMemo, useRef } from 'react';
+import { Component, Suspense, useDeferredValue, useEffect, useMemo, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { ThreeEvent } from '@react-three/fiber';
@@ -94,15 +94,21 @@ function usePickHandler() {
 
 function BlenderMasterPlan() {
   const modelLod = useElevateStore((s) => s.modelLod);
-  const gltf = useGLTF(LOD_MODEL_PATHS[modelLod]);
+  const deferredLod = useDeferredValue(modelLod);
+  const sector59Loaded = useElevateStore((s) => s.sector59Loaded);
+  const gltf = useGLTF(LOD_MODEL_PATHS[deferredLod]);
   const setModelSource = useElevateStore((s) => s.setModelSource);
   const { onPointerDown, onPointerUp } = usePickHandler();
 
-  const { clonedScene, floorEntries } = useMemo(() => {
+  const { clonedScene, floorEntries, horizonObj } = useMemo(() => {
     const clone = gltf.scene.clone(true);
     const entries: FloorEntry[] = [];
+    let horizon: THREE.Object3D | null = null;
 
     clone.traverse((obj) => {
+      if (obj.name === 'Site_Terrain_Horizon') {
+        horizon = obj;
+      }
       const match = FLOOR_NAME_PATTERN.exec(obj.name);
       if (match) {
         const towerId = match[1] as TowerId;
@@ -130,8 +136,14 @@ function BlenderMasterPlan() {
       }
     });
 
-    return { clonedScene: clone, floorEntries: entries };
+    return { clonedScene: clone, floorEntries: entries, horizonObj: horizon as THREE.Object3D | null };
   }, [gltf.scene]);
+
+  useEffect(() => {
+    if (horizonObj) {
+      horizonObj.visible = !sector59Loaded;
+    }
+  }, [horizonObj, sector59Loaded]);
 
   useEffect(() => {
     setModelSource(floorEntries.length > 0 ? 'blender-glb' : 'procedural-fallback');
@@ -294,13 +306,26 @@ class ModelErrorBoundary extends Component<
 
 export function LightingRig() {
   const lightingMode = useElevateStore((s) => s.lightingMode);
+  const fogRef = useRef<THREE.Fog | null>(null);
   const profile = LIGHTING_PROFILES[lightingMode];
+
+  useFrame((_, delta) => {
+    const fog = fogRef.current;
+    if (!fog) return;
+    const p = useElevateStore.getState().journeyProgress;
+    // Wide city visibility at high altitude -> intimate atmospheric depth in courtyard/explore
+    const targetNear = THREE.MathUtils.lerp(2400, 280, Math.pow(p, 0.72));
+    const targetFar = THREE.MathUtils.lerp(11500, 1450, Math.pow(p, 0.65));
+    const dt = Math.min(delta, 0.05);
+    fog.near = THREE.MathUtils.damp(fog.near, targetNear, 7, dt);
+    fog.far = THREE.MathUtils.damp(fog.far, targetFar, 7, dt);
+  });
 
   return (
     <>
       <color attach="background" args={[profile.background]} />
-      <fog attach="fog" args={[profile.fogColor, 260, 620]} />
-      <ambientLight intensity={0.42} />
+      <fog ref={fogRef} attach="fog" args={[profile.fogColor, 2400, 11500]} />
+      <ambientLight intensity={0.44} />
       <hemisphereLight
         args={[profile.hemiSky, profile.hemiGround, profile.hemiIntensity]}
       />

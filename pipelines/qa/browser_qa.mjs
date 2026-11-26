@@ -124,11 +124,19 @@ async function runQA() {
     await page.goto(baseUrl, { waitUntil: 'networkidle' });
     await page.waitForSelector('canvas');
     await page.waitForFunction(
-      () => document.getElementById('stage-label')?.textContent?.includes('BLENDER GLB SCHEMATIC'),
+      () => document.getElementById('stage-label')?.textContent?.includes('BLENDER GLB'),
       null,
-      { timeout: 10000 },
+      { timeout: 12000 },
     );
-    await page.waitForTimeout(450);
+    await page.waitForTimeout(850);
+
+    const attributionText = await page.locator('#geo-attribution').textContent();
+    assert.ok(
+      attributionText?.includes('OpenStreetMap') && attributionText?.includes('Copernicus DEM'),
+      'Required geographic attributions missing',
+    );
+    const stage1Title = await page.locator('.descent-title').textContent();
+    assert.ok(stage1Title?.includes('Aravalli'), 'Stage 1 city aerial title missing');
 
     const canvasDims = await page.evaluate(() => {
       const c = document.querySelector('canvas');
@@ -142,11 +150,40 @@ async function runQA() {
       };
     });
     assert.ok(canvasDims && canvasDims.width > 500 && canvasDims.height > 400, 'Desktop canvas size invalid');
-    report.checks.push({ name: 'desktop_canvas_and_blender_glb_loaded', status: 'passed', canvasDims });
+
+    const desktopStage1Shot = path.join(QA_OUT_DIR, 'qa_desktop_stage1_city.png');
+    await page.screenshot({ path: desktopStage1Shot });
+    report.screenshots.push(path.relative(REPO_ROOT, desktopStage1Shot));
+
+    // Jump to Stage 4 (Boundary reveal) and Stage 6 (Sanctuary amenities)
+    await page.click('button[data-stage="4"]');
+    await page.waitForTimeout(1150);
+    const desktopStage4Shot = path.join(QA_OUT_DIR, 'qa_desktop_stage4_boundary.png');
+    await page.screenshot({ path: desktopStage4Shot });
+    report.screenshots.push(path.relative(REPO_ROOT, desktopStage4Shot));
+
+    await page.click('button[data-stage="6"]');
+    await page.waitForTimeout(1250);
+    const desktopStage6Shot = path.join(QA_OUT_DIR, 'qa_desktop_stage6_courtyard.png');
+    await page.screenshot({ path: desktopStage6Shot });
+    report.screenshots.push(path.relative(REPO_ROOT, desktopStage6Shot));
+
+    // Advance into Stage 7 (Interactive Explore)
+    await page.click('#skip-to-explore');
+    await page.waitForFunction(
+      () => document.getElementById('stage-label')?.textContent?.includes('BLENDER GLB SCHEMATIC'),
+      null,
+      { timeout: 10000 },
+    );
+    await page.waitForSelector('.control-aside.control-aside-open');
+    await page.waitForTimeout(1100);
+    report.checks.push({
+      name: 'opening_descent_and_progressive_glb_loaded',
+      status: 'passed',
+      canvasDims,
+    });
 
     const desktopMasterShot = path.join(QA_OUT_DIR, 'qa_desktop_master.png');
-    await page.locator('#explore').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(350);
     await page.screenshot({ path: desktopMasterShot });
     report.screenshots.push(path.relative(REPO_ROOT, desktopMasterShot));
 
@@ -202,13 +239,24 @@ async function runQA() {
     const mobilePage = await mobileCtx.newPage();
     await mobilePage.goto(baseUrl, { waitUntil: 'networkidle' });
     await mobilePage.waitForSelector('canvas');
-    await mobilePage.locator('.stage').scrollIntoViewIfNeeded();
-    await mobilePage.waitForTimeout(550);
+    await mobilePage.waitForTimeout(900);
+
+    const overflowStage1 = await mobilePage.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    assert.equal(overflowStage1, false, 'Mobile Stage 1 has horizontal overflow');
+    const mobileStage1Shot = path.join(QA_OUT_DIR, 'qa_mobile_stage1.png');
+    await mobilePage.screenshot({ path: mobileStage1Shot });
+    report.screenshots.push(path.relative(REPO_ROOT, mobileStage1Shot));
+
+    await mobilePage.click('#skip-to-explore');
+    await mobilePage.waitForSelector('.control-aside.control-aside-open');
+    await mobilePage.waitForTimeout(750);
 
     const overflow = await mobilePage.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
     );
-    assert.equal(overflow, false, 'Mobile viewport has horizontal overflow');
+    assert.equal(overflow, false, 'Mobile Explore viewport has horizontal overflow');
     const mobileShot = path.join(QA_OUT_DIR, 'qa_mobile.png');
     await mobilePage.screenshot({ path: mobileShot });
     report.screenshots.push(path.relative(REPO_ROOT, mobileShot));

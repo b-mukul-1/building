@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { StudioHeader } from './components/StudioHeader';
-import { HeroIntro } from './components/HeroIntro';
 import { ExploreStage } from './components/ExploreStage';
 import { BlueprintSection } from './components/BlueprintSection';
 import { SiteFooter } from './components/SiteFooter';
@@ -13,18 +12,17 @@ export function App() {
   useEffect(() => {
     hydrateFromSearch(window.location.search);
 
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReducedMotion(media.matches);
-    const listener = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    media.addEventListener('change', listener);
-    return () => media.removeEventListener('change', listener);
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mediaQuery.matches);
+    const onChange = (event: MediaQueryListEvent) => setReducedMotion(event.matches);
+    mediaQuery.addEventListener('change', onChange);
+    return () => mediaQuery.removeEventListener('change', onChange);
   }, [hydrateFromSearch, setReducedMotion]);
 
   return (
     <>
       <StudioHeader />
       <main id="start">
-        <HeroIntro />
         <ExploreStage />
         <BlueprintSection />
       </main>
@@ -32,5 +30,3 @@ export function App() {
     </>
   );
 }
-
-export default App;

@@ -1,0 +1,287 @@
+{
+  "schemaVersion": "1.0.0",
+  "coordinateSystem": "Three.js Y-up meters relative to site datum 244.0m AMSL (North = -Z)",
+  "stages": [
+    {
+      "stage": 1,
+      "progress": 0.0,
+      "slug": "city-aerial",
+      "eyebrow": "01 / GURUGRAM CITY MATRIX",
+      "title": "Across the Aravalli foothills.",
+      "caption": "Copernicus DEM 90m topography sweeping from Gurugram's plains toward Sector 59, Rapid Metro, and Golf Course Road.",
+      "camThree": [
+        -1120.0,
+        680.0,
+        1720.0
+      ],
+      "targetThree": [
+        -100.0,
+        35.0,
+        -1450.0
+      ],
+      "fov": 38,
+      "visibleScales": [
+        "city",
+        "sector59",
+        "elevate"
+      ],
+      "renderFile": "descent_01_city_aerial.png"
+    },
+    {
+      "stage": 2,
+      "progress": 0.17,
+      "slug": "neighbourhood-infra",
+      "eyebrow": "02 / INFRASTRUCTURE CORRIDOR",
+      "title": "Linked to Golf Course Extension.",
+      "caption": "Verified OpenStreetMap arterials, Rapid Metro spine (Sector 55-56 terminus 1.56 km north), and Sector 58-62 urban grain.",
+      "camThree": [
+        -340.0,
+        460.0,
+        920.0
+      ],
+      "targetThree": [
+        -20.0,
+        36.0,
+        -320.0
+      ],
+      "fov": 38,
+      "visibleScales": [
+        "city",
+        "sector59",
+        "elevate"
+      ],
+      "renderFile": "descent_02_neighbourhood_infra.png"
+    },
+    {
+      "stage": 3,
+      "progress": 0.34,
+      "slug": "site-approach",
+      "eyebrow": "03 / SECTOR 59 APPROACH",
+      "title": "Rising above the neighbourhood.",
+      "caption": "Approaching 1,568 mapped Sector 59/60 buildings as Elevate's stepped H-wing silhouettes emerge above surrounding rooftops.",
+      "camThree": [
+        195.0,
+        268.0,
+        425.0
+      ],
+      "targetThree": [
+        0.0,
+        42.0,
+        0.0
+      ],
+      "fov": 38,
+      "visibleScales": [
+        "city",
+        "sector59",
+        "elevate"
+      ],
+      "renderFile": "descent_03_approach_elevate.png"
+    },
+    {
+      "stage": 4,
+      "progress": 0.5,
+      "slug": "boundary-reveal",
+      "eyebrow": "04 / ENVELOPE & FRONTAGE",
+      "title": "7.782 acres along the 60m corridor.",
+      "caption": "Schematic site boundary calibrated to HRERA A-01: 153.76 m North sector-road frontage, 12 m service flank, and 6 m West revenue rasta.",
+      "camThree": [
+        196.0,
+        236.0,
+        -276.0
+      ],
+      "targetThree": [
+        0.0,
+        34.0,
+        0.0
+      ],
+      "fov": 38,
+      "visibleScales": [
+        "city",
+        "sector59",
+        "elevate"
+      ],
+      "renderFile": "descent_04_boundary_reveal.png"
+    },
+    {
+      "stage": 5,
+      "progress": 0.67,
+      "slug": "five-tower-reveal",
+      "eyebrow": "05 / RBTA \u00d7 ARCOP COMPOSITION",
+      "title": "Five stepped residential towers.",
+      "caption": "Towers E & A flanking the North entry court, Towers D & B framing the water spine, and Tower C anchoring the tranquil South axis.",
+      "camThree": [
+        -174.0,
+        146.0,
+        -238.0
+      ],
+      "targetThree": [
+        0.0,
+        52.0,
+        8.0
+      ],
+      "fov": 38,
+      "visibleScales": [
+        "city",
+        "sector59",
+        "elevate"
+      ],
+      "renderFile": "descent_05_five_towers.png"
+    },
+    {
+      "stage": 6,
+      "progress": 0.84,
+      "slug": "courtyard-amenities",
+      "eyebrow": "06 / VEHICLE-FREE HEART",
+      "title": "Water spine, arcade & sanctuary.",
+      "caption": "Gliding above the Social Club past the 47.95 m Central Water Spine, Cascading Waterfall, Active Club pool, and stone-clad pedestrian arcade.",
+      "camThree": [
+        8.0,
+        28.0,
+        -54.0
+      ],
+      "targetThree": [
+        0.0,
+        9.0,
+        24.0
+      ],
+      "fov": 42,
+      "visibleScales": [
+        "city",
+        "sector59",
+        "elevate"
+      ],
+      "renderFile": "descent_06_amenities_courtyard.png"
+    },
+    {
+      "stage": 7,
+      "progress": 1.0,
+      "slug": "interactive-explore",
+      "eyebrow": "07 / INTERACTIVE SPATIAL STUDIO",
+      "title": "Select any tower, floor or apartment.",
+      "caption": "Continuous handoff to interactive orbit controls: inspect 163 floor objects, trigger vertical disassembly, test daylight/dusk, and verify area tables.",
+      "camThree": [
+        175.0,
+        155.0,
+        210.0
+      ],
+      "targetThree": [
+        0.0,
+        44.0,
+        0.0
+      ],
+      "fov": 38,
+      "visibleScales": [
+        "city",
+        "sector59",
+        "elevate"
+      ],
+      "renderFile": "descent_07_interactive_explore.png"
+    }
+  ],
+  "curveWaypoints": [
+    {
+      "t": 0.0,
+      "camThree": [
+        -1120.0,
+        680.0,
+        1720.0
+      ],
+      "targetThree": [
+        -100.0,
+        35.0,
+        -1450.0
+      ]
+    },
+    {
+      "t": 0.17,
+      "camThree": [
+        -340.0,
+        460.0,
+        920.0
+      ],
+      "targetThree": [
+        -20.0,
+        36.0,
+        -320.0
+      ]
+    },
+    {
+      "t": 0.34,
+      "camThree": [
+        195.0,
+        268.0,
+        425.0
+      ],
+      "targetThree": [
+        0.0,
+        42.0,
+        0.0
+      ]
+    },
+    {
+      "t": 0.5,
+      "camThree": [
+        196.0,
+        236.0,
+        -276.0
+      ],
+      "targetThree": [
+        0.0,
+        34.0,
+        0.0
+      ]
+    },
+    {
+      "t": 0.67,
+      "camThree": [
+        -174.0,
+        146.0,
+        -238.0
+      ],
+      "targetThree": [
+        0.0,
+        52.0,
+        8.0
+      ]
+    },
+    {
+      "t": 0.84,
+      "camThree": [
+        8.0,
+        28.0,
+        -54.0
+      ],
+      "targetThree": [
+        0.0,
+        9.0,
+        24.0
+      ]
+    },
+    {
+      "t": 0.92,
+      "camThree": [
+        92.0,
+        96.0,
+        86.0
+      ],
+      "targetThree": [
+        0.0,
+        34.0,
+        0.0
+      ]
+    },
+    {
+      "t": 1.0,
+      "camThree": [
+        175.0,
+        155.0,
+        210.0
+      ],
+      "targetThree": [
+        0.0,
+        44.0,
+        0.0
+      ]
+    }
+  ]
+}

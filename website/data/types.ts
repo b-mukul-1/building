@@ -84,3 +84,79 @@ export interface SerializableSceneState {
   cameraMode: CameraMode;
   lightingMode: LightingMode;
 }
+
+export interface GeoLandmark {
+  id: string;
+  name: string;
+  category: string;
+  subtitle: string;
+  scale: 'city' | 'neighborhood';
+  lat: number;
+  lon: number;
+  positionThree: [number, number, number];
+  distanceKm: number;
+  osmId: number;
+  provenance: string;
+}
+
+export interface GeoContextData {
+  schemaVersion: string;
+  meta: {
+    centerLat: number;
+    centerLon: number;
+    pinStatus: string;
+    siteDatumMetersAmsl: number;
+    demMinMetersAmsl: number;
+    demMaxMetersAmsl: number;
+    attributions: string[];
+    provenanceSummary: string;
+  };
+  counts: {
+    cityRoadWays: number;
+    cityRailWays: number;
+    cityGreenPolys: number;
+    sector59Buildings: number;
+    sector59OsmHeightTagged: number;
+    sector59Roads: number;
+    sector59GreenAndWaterPolys: number;
+    curatedLandmarks: number;
+  };
+  elevateParcel: {
+    sanctionedAcres: number;
+    approvedSqm: number;
+    frontageMeters: number;
+    sectorRoadMeters: number;
+    serviceRoadMeters: number;
+    westRastaMeters: number;
+    boundaryEnvelopeXZ: [number, number][];
+    provenance: string;
+  };
+  landmarks: GeoLandmark[];
+}
+
+export interface DescentStage {
+  stage: number;
+  progress: number;
+  slug: string;
+  eyebrow: string;
+  title: string;
+  caption: string;
+  camThree: [number, number, number];
+  targetThree: [number, number, number];
+  fov: number;
+  visibleScales: string[];
+  renderFile: string;
+}
+
+export interface DescentWaypoint {
+  t: number;
+  camThree: [number, number, number];
+  targetThree: [number, number, number];
+}
+
+export interface DescentPathData {
+  schemaVersion: string;
+  coordinateSystem: string;
+  stages: DescentStage[];
+  curveWaypoints: DescentWaypoint[];
+}

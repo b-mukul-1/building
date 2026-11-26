@@ -14,8 +14,36 @@ MODELS_OPT_DIR = REPO_ROOT / "models" / "optimized"
 PUBLIC_MODELS_DIR = REPO_ROOT / "public" / "assets" / "models"
 RENDERS_DIR = REPO_ROOT / "cinematic" / "renders"
 FRAMES_DIR = RENDERS_DIR / "frames"
-SEQUENCES_DIR = REPO_ROOT / "cinematic" / "sequences"
+CINEMATIC_DIR = REPO_ROOT / "cinematic"
+SEQUENCES_DIR = CINEMATIC_DIR / "sequences"
 QA_OUTPUT_DIR = REPO_ROOT / "pipelines" / "qa" / "output"
+
+
+def ensure_clean_scene() -> None:
+    """Reset Blender to an empty metric scene for deterministic generation."""
+    import bpy  # type: ignore
+
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    scene.unit_settings.system = "METRIC"
+    scene.unit_settings.scale_length = 1.0
+
+
+def save_blend_and_export_glb(blend_path: Path, raw_glb_path: Path) -> None:
+    """Save native .blend source file and export Y-up GLB with extras and PBR materials."""
+    import bpy  # type: ignore
+
+    blend_path.parent.mkdir(parents=True, exist_ok=True)
+    raw_glb_path.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
+    bpy.ops.export_scene.gltf(
+        filepath=str(raw_glb_path),
+        export_format="GLB",
+        export_yup=True,
+        export_extras=True,
+        export_materials="EXPORT",
+        export_apply=False,
+    )
 
 
 def find_blender_executable() -> str:

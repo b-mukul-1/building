@@ -4,9 +4,13 @@ import towersData from '../data/towers.json';
 import layoutsData from '../data/apartment-layouts.json';
 import amenitiesData from '../data/amenities.json';
 import sourcesData from '../data/sources.json';
+import geoContextData from '../data/geo-context.json';
+import descentPathData from '../data/descent-path.json';
 import {
+  adaptiveLodForProgress,
   parseSceneFromSearch,
   serializeSceneToQuery,
+  stageFromProgress,
   useElevateStore,
 } from '../store/useElevateStore';
 
@@ -66,6 +70,10 @@ describe('Elevate Zustand state store', () => {
       reducedMotion: false,
       webglAvailable: true,
       modelSource: 'procedural-fallback',
+      modelLod: 'lightweight',
+      userLodOverride: false,
+      journeyProgress: 0,
+      activeStage: 1,
       resetCounter: 0,
     });
   });
@@ -108,5 +116,41 @@ describe('Elevate Zustand state store', () => {
     expect(parsed.tower).toBe('D');
     expect(parsed.floor).toBe(33);
     expect(parsed.slotIndex).toBeUndefined();
+  });
+
+  it('validates multiscale geo-context, attributions, and 7-stage descent curve', () => {
+    expect(geoContextData.elevateParcel.sanctionedAcres).toBeCloseTo(7.782, 3);
+    expect(geoContextData.meta.attributions).toContain('© OpenStreetMap contributors (ODbL)');
+    expect(geoContextData.landmarks.length).toBeGreaterThanOrEqual(15);
+    expect(geoContextData.counts.sector59Buildings).toBeGreaterThan(1000);
+
+    expect(descentPathData.stages).toHaveLength(7);
+    expect(descentPathData.stages[0].progress).toBe(0);
+    expect(descentPathData.stages[6].progress).toBe(1);
+
+    expect(stageFromProgress(0)).toBe(1);
+    expect(stageFromProgress(0.5)).toBe(4);
+    expect(stageFromProgress(0.84)).toBe(6);
+    expect(stageFromProgress(1)).toBe(7);
+
+    expect(adaptiveLodForProgress(0.1)).toBe('lightweight');
+    expect(adaptiveLodForProgress(0.5)).toBe('medium');
+    expect(adaptiveLodForProgress(0.95, false)).toBe('detailed');
+    expect(adaptiveLodForProgress(0.95, true)).toBe('medium');
+  });
+
+  it('switches adaptive LOD until user picks explicit override', () => {
+    const store = useElevateStore.getState();
+    store.setJourneyProgress(0.05);
+    expect(useElevateStore.getState().modelLod).toBe('lightweight');
+    expect(useElevateStore.getState().activeStage).toBe(1);
+
+    store.setJourneyProgress(0.85);
+    expect(useElevateStore.getState().modelLod).toBe('detailed');
+    expect(useElevateStore.getState().activeStage).toBe(6);
+
+    store.setModelLod('lightweight');
+    store.setJourneyProgress(1.0);
+    expect(useElevateStore.getState().modelLod).toBe('lightweight');
   });
 });

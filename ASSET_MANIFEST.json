@@ -1,8 +1,8 @@
 {
   "project": "Conscient × Hines Elevate, Sector 59, Gurugram (Independent Visualization Study)",
-  "schemaVersion": "1.2.0",
-  "generatedAt": "2026-11-26T12:39:31.912Z",
-  "provenanceNotice": "All spatial geometry generated in this session is procedural demonstration massing calibrated to HRERA A-01, A-32..A-45, OCs, and historical brochure plates. No official developer CAD/BIM, live inventory, or unverified flat numbers are included.",
+  "schemaVersion": "1.3.0",
+  "generatedAt": "2026-11-26T13:02:48.146Z",
+  "provenanceNotice": "All spatial geometry generated in this session is procedural demonstration massing calibrated to HRERA A-01, A-32..A-45, OCs, historical brochure plates, OpenStreetMap Overpass, and Open-Meteo Copernicus DEM 90m. No official developer CAD/BIM, live inventory, or unverified flat numbers are included.",
   "generatedAssets": [
     {
       "id": "DATA-01",
@@ -135,6 +135,66 @@
       "notes": "Runtime lightweight GLB served to React Three Fiber Canvas"
     },
     {
+      "id": "GEO-CITY-BLEND",
+      "path": "models/source/elevate_city_gurugram.blend",
+      "category": "model_source",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 441292,
+      "sha256": "cd78bb7a2d0d4434df884ec1f906c4eb2f099774ebbd8db4155273cd14b61433",
+      "notes": "Procedural Blender Gurugram Copernicus DEM + OSM arterials/metro/parks scene"
+    },
+    {
+      "id": "GEO-CITY-OPT",
+      "path": "public/assets/models/elevate_city_gurugram.glb",
+      "category": "web_model",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 59536,
+      "sha256": "94029e3f5a3c6044265be59d45a4519e1a8f4d7dfaf90c5b5684e6d62b434022",
+      "notes": "Draco-compressed city-scale Gurugram GLB served to R3F"
+    },
+    {
+      "id": "GEO-S59-BLEND",
+      "path": "models/source/elevate_sector59_context.blend",
+      "category": "model_source",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 809577,
+      "sha256": "dcd0c4d789877a346a6c7c88666edfde3b76eb934b9903d4ab51f0dc2b31d5bd",
+      "notes": "Procedural Blender Sector 59 neighborhood (1,568 OSM buildings, 943 roads)"
+    },
+    {
+      "id": "GEO-S59-OPT",
+      "path": "public/assets/models/elevate_sector59_context.glb",
+      "category": "web_model",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 142796,
+      "sha256": "eccc253db1caa3130ed7ac6fe5ab542d0d5465acd00f5267262acb28379b785f",
+      "notes": "Draco-compressed Sector 59 neighborhood GLB served to R3F"
+    },
+    {
+      "id": "GEO-CTX-JSON",
+      "path": "website/data/geo-context.json",
+      "category": "data",
+      "status": "verified_source_ledger",
+      "exists": true,
+      "bytes": 11558,
+      "sha256": "07429417c3641b7668179d91828569b56a31e7ae3ba522f884ee91e78b812dd4",
+      "notes": "Processed Copernicus DEM + curated OSM landmark & parcel geo-context"
+    },
+    {
+      "id": "DESCENT-PATH-JSON",
+      "path": "website/data/descent-path.json",
+      "category": "data",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 6072,
+      "sha256": "2b757b874162accb4b07d9a4fa5b483a2a7e5682760970275b056d6dc120d0b9",
+      "notes": "7-stage continuous camera curve waypoints and editorial copy"
+    },
+    {
       "id": "REND-HERO",
       "path": "cinematic/renders/elevate_master_hero.png",
       "category": "render_still",
@@ -203,6 +263,76 @@
       "bytes": 1531376,
       "sha256": "7216e81ebc923210233caf25ed06e5bfa2c1bd8381c81d98cb48edd8d7579c45",
       "notes": "Cycles CPU Sector 59 60m road arrival, rotonda & stepped crowns"
+    },
+    {
+      "id": "CYCLES-DESCENT-01",
+      "path": "cinematic/renders/descent/descent_01_city_aerial.png",
+      "category": "render_cycles",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 1165600,
+      "sha256": "a304e300f0b58e2d25ffb3cf948ad44b6ab5bd1342f87ec7d2aa721e8ae64ac9",
+      "notes": "Cycles CPU Stage 1 Wide Aerial City View"
+    },
+    {
+      "id": "CYCLES-DESCENT-02",
+      "path": "cinematic/renders/descent/descent_02_neighbourhood_infra.png",
+      "category": "render_cycles",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 1201188,
+      "sha256": "cf33c9581e7ace67734f2e5ad32259c5137fa0800e81fd268d618d8870c1c32d",
+      "notes": "Cycles CPU Stage 2 Neighbourhood Infrastructure Reveal"
+    },
+    {
+      "id": "CYCLES-DESCENT-03",
+      "path": "cinematic/renders/descent/descent_03_approach_elevate.png",
+      "category": "render_cycles",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 1212632,
+      "sha256": "3a1a974508d13d0fa6272aac6378b16aab67c175475d4aa7e6a5096cb259dad5",
+      "notes": "Cycles CPU Stage 3 Approach Towards Elevate"
+    },
+    {
+      "id": "CYCLES-DESCENT-04",
+      "path": "cinematic/renders/descent/descent_04_boundary_reveal.png",
+      "category": "render_cycles",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 1433263,
+      "sha256": "d861686b54af99a80b20093088b569418dfa4a61d054c32963762fc0b2316ecc",
+      "notes": "Cycles CPU Stage 4 Project Boundary Reveal (7.782 acres)"
+    },
+    {
+      "id": "CYCLES-DESCENT-05",
+      "path": "cinematic/renders/descent/descent_05_five_towers.png",
+      "category": "render_cycles",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 1521701,
+      "sha256": "b956448e8bc3d9358dd19d6e73efab9f7d54e8a7313a0ba05465efbe55e37f05",
+      "notes": "Cycles CPU Stage 5 Five-Tower Architectural Reveal"
+    },
+    {
+      "id": "CYCLES-DESCENT-06",
+      "path": "cinematic/renders/descent/descent_06_amenities_courtyard.png",
+      "category": "render_cycles",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 1409295,
+      "sha256": "06e8b532e8dd7e4e707ba0b3fd4fc43eabe1a5f43d2199d11d7109bd235c514e",
+      "notes": "Cycles CPU Stage 6 Central Landscaping & Amenity Discovery"
+    },
+    {
+      "id": "CYCLES-DESCENT-07",
+      "path": "cinematic/renders/descent/descent_07_interactive_explore.png",
+      "category": "render_cycles",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 1496122,
+      "sha256": "13db32ca68d956f0f01b62fabcdc39c1abfc4470e4274223b87293b2705f2155",
+      "notes": "Cycles CPU Stage 7 Transition Into Interactive Explore"
     },
     {
       "id": "SEQ-01-MP4",

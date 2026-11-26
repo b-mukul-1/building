@@ -89,7 +89,8 @@ elevate-starter/
 - `npm test` — Run Vitest provenance & store tests
 - `npm run build` — Typecheck and build production bundle to `dist/`
 - `npm run pipeline:blender:verify` — Verify headless Blender CLI, engines, and glTF export
-- `npm run pipeline:blender` — Generate `.blend`, export raw `.glb`, and render hero PNG
+- `npm run pipeline:blender` — Generate `.blend`, export raw `.glb`, and render 6 Cycles architectural views
+- `npm run pipeline:blender:geo` — Generate multiscale Gurugram city & Sector 59 `.blend`/`.glb` and render 7 Cycles descent reference views
 - `npm run pipeline:optimize` — Compress raw GLBs with `gltf-transform` + Draco and sync to `public/assets/models/`
 - `npm run pipeline:video` — Transcode renders into H.264 MP4, VP9 WebM, and WebP poster via FFmpeg
 - `npm run pipeline:manifest` — Regenerate `ASSET_MANIFEST.json` with current SHA-256 digests

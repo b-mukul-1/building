@@ -70,12 +70,33 @@ const viewRecords = [
   fileRecord(`CYCLES-${id}`, `cinematic/renders/views/${file}`, 'render_cycles', 'generated_demonstration', note),
 );
 
+const geoAssets = [
+  ['GEO-CITY-BLEND', 'models/source/elevate_city_gurugram.blend', 'model_source', 'generated_demonstration', 'Procedural Blender Gurugram Copernicus DEM + OSM arterials/metro/parks scene'],
+  ['GEO-CITY-OPT', 'public/assets/models/elevate_city_gurugram.glb', 'web_model', 'active_web_asset', 'Draco-compressed city-scale Gurugram GLB served to R3F'],
+  ['GEO-S59-BLEND', 'models/source/elevate_sector59_context.blend', 'model_source', 'generated_demonstration', 'Procedural Blender Sector 59 neighborhood (1,568 OSM buildings, 943 roads)'],
+  ['GEO-S59-OPT', 'public/assets/models/elevate_sector59_context.glb', 'web_model', 'active_web_asset', 'Draco-compressed Sector 59 neighborhood GLB served to R3F'],
+  ['GEO-CTX-JSON', 'website/data/geo-context.json', 'data', 'verified_source_ledger', 'Processed Copernicus DEM + curated OSM landmark & parcel geo-context'],
+  ['DESCENT-PATH-JSON', 'website/data/descent-path.json', 'data', 'generated_demonstration', '7-stage continuous camera curve waypoints and editorial copy'],
+].map(([id, relPath, cat, status, note]) => fileRecord(id, relPath, cat, status, note));
+
+const descentRenderRecords = [
+  ['DESCENT-01', 'descent_01_city_aerial.png', 'Cycles CPU Stage 1 Wide Aerial City View'],
+  ['DESCENT-02', 'descent_02_neighbourhood_infra.png', 'Cycles CPU Stage 2 Neighbourhood Infrastructure Reveal'],
+  ['DESCENT-03', 'descent_03_approach_elevate.png', 'Cycles CPU Stage 3 Approach Towards Elevate'],
+  ['DESCENT-04', 'descent_04_boundary_reveal.png', 'Cycles CPU Stage 4 Project Boundary Reveal (7.782 acres)'],
+  ['DESCENT-05', 'descent_05_five_towers.png', 'Cycles CPU Stage 5 Five-Tower Architectural Reveal'],
+  ['DESCENT-06', 'descent_06_amenities_courtyard.png', 'Cycles CPU Stage 6 Central Landscaping & Amenity Discovery'],
+  ['DESCENT-07', 'descent_07_interactive_explore.png', 'Cycles CPU Stage 7 Transition Into Interactive Explore'],
+].map(([id, file, note]) =>
+  fileRecord(`CYCLES-${id}`, `cinematic/renders/descent/${file}`, 'render_cycles', 'generated_demonstration', note),
+);
+
 const manifest = {
   project: 'Conscient × Hines Elevate, Sector 59, Gurugram (Independent Visualization Study)',
-  schemaVersion: '1.2.0',
+  schemaVersion: '1.3.0',
   generatedAt: new Date().toISOString(),
   provenanceNotice:
-    'All spatial geometry generated in this session is procedural demonstration massing calibrated to HRERA A-01, A-32..A-45, OCs, and historical brochure plates. No official developer CAD/BIM, live inventory, or unverified flat numbers are included.',
+    'All spatial geometry generated in this session is procedural demonstration massing calibrated to HRERA A-01, A-32..A-45, OCs, historical brochure plates, OpenStreetMap Overpass, and Open-Meteo Copernicus DEM 90m. No official developer CAD/BIM, live inventory, or unverified flat numbers are included.',
   generatedAssets: [
     fileRecord(
       'DATA-01',
@@ -85,6 +106,7 @@ const manifest = {
       'Canonical project source ledger reconciled across HRERA/DTCP/Brochure/OSM',
     ),
     ...lodAssets,
+    ...geoAssets,
     fileRecord(
       'REND-HERO',
       'cinematic/renders/elevate_master_hero.png',
@@ -93,6 +115,7 @@ const manifest = {
       'Cycles CPU aerial architectural hero still render',
     ),
     ...viewRecords,
+    ...descentRenderRecords,
     fileRecord(
       'SEQ-01-MP4',
       'cinematic/sequences/elevate_master_preview.mp4',

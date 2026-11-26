@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber';
 import { useElevateStore } from '../store/useElevateStore';
 import { WebGLFallback } from '../components/WebGLFallback';
 import { CameraRig } from './CameraRig';
+import { GeoEnvironmentScene } from './GeoEnvironmentScene';
 import { LightingRig, MasterPlanScene } from './MasterPlanScene';
 
 export function detectWebGLSupport(): boolean {
@@ -34,12 +35,13 @@ export function ElevateCanvas() {
 
   return (
     <Canvas
-      aria-label="Demonstration 3D development model calibrated to HRERA A-01"
+      aria-label="Multiscale interactive 3D journey from Gurugram to Conscient Hines Elevate"
       dpr={[1, 1.8]}
-      camera={{ fov: 38, near: 0.5, far: 1400, position: [175, 155, 210] }}
+      camera={{ fov: 38, near: 1.5, far: 18000, position: [-1120, 680, 1720] }}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
     >
       <LightingRig />
+      <GeoEnvironmentScene />
       <MasterPlanScene />
       <CameraRig />
     </Canvas>

@@ -34,3 +34,27 @@
   - `elevate_master_lightweight.glb`: `380,848` → `94,264` bytes (`75.2%` savings, `5` towers, `163` floors)
 - **WebGL LOD Integration:** Added live `Light / Med / Detail` LOD switching in `ExploreStage.tsx` + `useElevateStore.ts` + `MasterPlanScene.tsx`, preserving per-mesh Blender PBR materials while highlighting active floors in champagne gold.
 - **Checks:** `npm run typecheck` (`0` errors), `npm test` (`6/6` passed), `npm run build` (`dist/` built), `npm run qa:browser` (`5/5` passed, `0` console/page/network errors), `ASSET_MANIFEST.json` (`23` tracked assets).
+
+---
+
+## Session 4 — 2026-11-26 (Multiscale Gurugram -> Sector 59 -> Elevate Opening Experience)
+
+### 1. Open Geographic & Topographic Pipeline (Zero Paid Services)
+- `pipelines/research/fetch_open_geo.py`: Collected `research/raw/dem_gurugram_grid.json` (Copernicus DEM GLO-90 via Open-Meteo `21×21` city + `11×11` fine Sector 59 grids, site pin datum `244.0 m` AMSL, city min/max `218.0–311.0 m` spanning plains to Aravalli ridge), `osm_gurugram_city.json` (`1,133` OSM elements: highways, Rapid Metro / Yellow Line corridors, 12 subway stations, golf courses, nature reserves, hospitals), and `osm_sector59_neighborhood.json` (`2,578` OSM elements: `1,568` building footprints, `944` roads, parks & water bodies).
+- `pipelines/research/build_geo_context.py`: Projected WGS84 coordinates around `(28.409367, 77.10596)` to metric coordinates (`North = -Z` Three.js / `+Y` Blender) with site terrain leveled smoothly at `-0.35 m`, excluding Elevate's parcel from Sector 59 OSM extrusions to eliminate overlap, producing `website/data/geo-context.json` (`25` curated OSM landmarks, `7.782-acre` boundary envelope) and `research/data/geo-geometry-cache.json`.
+
+### 2. Blender Multiscale Environment & 7-Stage Cycles Reference Renders
+- `pipelines/blender/geo_builder.py`: Procedural Blender terrain reliefs, city arteries + elevated champagne Rapid Metro spine, concave tessellated (`tessellate_polygon`) city golf/forest reserves, and `1,568` extruded Sector 59 context buildings -> `elevate_city_gurugram.glb` (`59,536` bytes Draco) and `elevate_sector59_context.glb` (`142,796` bytes Draco).
+- `pipelines/blender/descent_path.py`: Exported continuous 7-stage camera curve (`website/data/descent-path.json`, `cinematic/storyboards/opening_descent_path.json`) and rendered **7 Cycles CPU denoised reference frames** (`cinematic/renders/descent/descent_01..07.png`):
+  1. Wide aerial city view (Aravalli foothills, plains, Rapid Metro corridor)
+  2. Neighbourhood infrastructure reveal (Golf Course Ext. Rd, Sector 58–62)
+  3. Approach towards Elevate (`1,568` Sector 59 blocks vs 5 rising towers)
+  4. Project boundary reveal (`7.782 acres`, `153.76 m` frontage, `6 m` revenue rasta)
+  5. Five-tower RBTA / Arcop reveal (`E, A, D, B, C` + stepped crowns)
+  6. Central landscaping & amenity discovery (`Social Club`, `47.95 m Central Water Spine`, `Cascading Waterfall`, `Active Club Pool`, `The Arcade`)
+  7. Continuous transition into interactive spatial studio
+
+### 3. Continuous R3F Opening Descent, Adaptive LOD & Restraint HUD
+- Single persistent canvas viewport (`App.tsx`, `ExploreStage.tsx`, `StudioHeader.tsx`, `global.css`) driven by un-hijacked native scroll (`460vh` track) + `01–07` chapter rail + screen-space projected spatial badges (`GeoEnvironmentScene.tsx`) with zero Drei portal unmount errors.
+- Progressive multi-GLB loading (`City` `58 KB` + `Sector 59` `139 KB` + `Elevate` adaptive `lightweight -> medium -> detailed` via `useDeferredValue`) and required visible `© OpenStreetMap contributors (ODbL) · Copernicus DEM GLO-90` attribution.
+- Verified with `npm run typecheck`, `npm test` (`8/8` passed), `npm run build`, `npm run qa:browser` (`5/5` passed across desktop Stages 1/4/6/7, interactive floor/disassembly/dusk/blueprint, mobile `390×844`, reduced motion + `?webgl=0` fallback, `0` console/page/network errors), and visual screenshot audit.
