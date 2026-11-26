@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 18: BATHROOM
+==============================================================================
+Incoming Continuity: 17_additional_bedrooms entering the Master Bath sanctuary.
+Outgoing Continuity: 19_balcony_entrance returning to the Living terrace sliders opening outdoors.
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Slow refined push-in toward the backlit LED vanity mirror before transitioning outward toward the sunlit balcony threshold.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

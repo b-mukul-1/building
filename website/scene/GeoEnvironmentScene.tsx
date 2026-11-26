@@ -4,6 +4,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { Line, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { geoContextData, projectData, useElevateStore } from '../store/useElevateStore';
+import { applyExteriorPBRMaterials } from './masterMaterialEngine';
 
 const CITY_GLB_PATH = '/assets/models/elevate_city_gurugram.glb';
 const SECTOR59_GLB_PATH = '/assets/models/elevate_sector59_context.glb';
@@ -25,9 +26,16 @@ class GeoLayerBoundary extends Component<
 }
 
 function CityScaleLayer() {
+  const { invalidate } = useThree();
   const gltf = useGLTF(CITY_GLB_PATH);
   const setGeoLayerLoaded = useElevateStore((s) => s.setGeoLayerLoaded);
+  const lightingMode = useElevateStore((s) => s.lightingMode);
   const sceneClone = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
+
+  useEffect(() => {
+    applyExteriorPBRMaterials(sceneClone, lightingMode, invalidate);
+    invalidate();
+  }, [sceneClone, lightingMode, invalidate]);
 
   useEffect(() => {
     setGeoLayerLoaded('city', true);
@@ -38,9 +46,16 @@ function CityScaleLayer() {
 }
 
 function Sector59Layer() {
+  const { invalidate } = useThree();
   const gltf = useGLTF(SECTOR59_GLB_PATH);
   const setGeoLayerLoaded = useElevateStore((s) => s.setGeoLayerLoaded);
+  const lightingMode = useElevateStore((s) => s.lightingMode);
   const sceneClone = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
+
+  useEffect(() => {
+    applyExteriorPBRMaterials(sceneClone, lightingMode, invalidate);
+    invalidate();
+  }, [sceneClone, lightingMode, invalidate]);
 
   useEffect(() => {
     setGeoLayerLoaded('sector59', true);

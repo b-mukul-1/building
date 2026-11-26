@@ -9,7 +9,7 @@ import { resolveFinishOption } from '../data/interiorThemes';
 import type { ApartmentBlueprintData, BlueprintRoom } from '../data/types';
 import { rangeProgress, useApartmentStore } from '../store/useApartmentStore';
 import { useInteriorCustomizerStore } from '../store/useInteriorCustomizerStore';
-import { applyFinishesToApartmentScene } from './themeMaterialEngine';
+import { applyFinishesToApartmentScene, isSoftwareWebGL, normalizeArchitecturalGlass } from './themeMaterialEngine';
 
 const BLUEPRINT_DATA = blueprintRaw as unknown as ApartmentBlueprintData;
 const APARTMENT_GLB = '/assets/models/elevate_apartment_3c.glb';
@@ -30,12 +30,14 @@ function setGroupOpacity(obj: THREE.Object3D | undefined, opacity: number, skipF
       if (!m) return;
       const mat = m as THREE.MeshStandardMaterial;
       const baseOp = typeof mat.userData.baseOpacity === 'number' ? mat.userData.baseOpacity : 1;
-      if (skipFade) {
+      if (skipFade || clamped >= 0.96) {
+        mat.transparent = baseOp < 0.99;
         mat.opacity = baseOp;
+        mat.depthWrite = baseOp >= 0.99;
         return;
       }
       const nextOp = baseOp * clamped;
-      mat.transparent = baseOp < 0.99 || clamped < 0.99;
+      mat.transparent = baseOp < 0.99 || clamped < 0.96;
       mat.opacity = nextOp;
       mat.depthWrite = nextOp > 0.88;
     });
@@ -47,7 +49,7 @@ interface ApartmentInteriorSceneProps {
 }
 
 export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSceneProps) {
-  const { camera } = useThree();
+  const { camera, invalidate } = useThree();
   const gltf = useGLTF(APARTMENT_GLB);
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const aptRootRef = useRef<THREE.Group>(null);
@@ -61,8 +63,8 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
   const emptySplitPlaneRef = useRef(new THREE.Plane(new THREE.Vector3(-1, 0, 0), 999));
 
   const warmLivLightRef = useRef<THREE.PointLight>(null);
-  const warmDinLightRef = useRef<THREE.PointLight>(null);
-  const warmMasterLightRef = useRef<THREE.PointLight>(null);
+  const orbitTimerRef = useRef<number | null>(null);
+  const swDprAppliedRef = useRef(false);
 
   const selectedRoomId = useApartmentStore((s) => s.selectedRoomId);
   const hoveredRoomId = useApartmentStore((s) => s.hoveredRoomId);
@@ -87,34 +89,53 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
   const setHoveredRoomId = useApartmentStore((s) => s.setHoveredRoomId);
   const setUserInteracting = useApartmentStore((s) => s.setUserInteracting);
 
-  // Clone GLB once so we own isolated clipping, custom finishes & opacity states without mutating cache
-  const { clonedScene, nodesByName, clonedMaterials } = useMemo(() => {
+  // Clone GLB materials per layer so each stage can fade independently without 200+ redundant shader clones
+  const { clonedScene, nodesByName, clonedMaterials, furnMaterialSet } = useMemo(() => {
     const root = gltf.scene.clone(true);
     const map: Record<string, THREE.Object3D> = {};
     const matsToDispose: THREE.Material[] = [];
+    const furnSet = new Set<THREE.Material>();
+    const layerPool = new Map<string, THREE.Material>();
 
     root.traverse((obj) => {
       if (obj.name.startsWith('Apt3C_')) {
         map[obj.name] = obj;
       }
-      const isFurnishedGroup =
-        obj.name === 'Apt3C_Furniture' ||
-        obj.name === 'Apt3C_Decor_Lighting' ||
-        obj.parent?.name === 'Apt3C_Furniture' ||
-        obj.parent?.name === 'Apt3C_Decor_Lighting';
       const mesh = obj as THREE.Mesh;
       if (!mesh.isMesh) return;
+
+      let cur: THREE.Object3D | null = obj;
+      let layerTag = 'root';
+      let isFurnishedGroup = false;
+      while (cur && cur !== root) {
+        if (
+          cur.name === 'Apt3C_Furniture' ||
+          cur.name === 'Apt3C_Decor_Lighting'
+        ) {
+          isFurnishedGroup = true;
+        }
+        if (layerTag === 'root' && cur.name.startsWith('Apt3C_')) {
+          layerTag = cur.name;
+        }
+        cur = cur.parent;
+      }
+
       mesh.castShadow = true;
       mesh.receiveShadow = true;
       const cloneMat = (m: THREE.Material): THREE.Material => {
+        const key = `${layerTag}:${m.uuid}:${isFurnishedGroup ? 1 : 0}`;
+        const existing = layerPool.get(key);
+        if (existing) return existing;
+
         const c = m.clone();
+        normalizeArchitecturalGlass(c);
         const std = c as THREE.MeshStandardMaterial;
         std.userData.baseOpacity = std.opacity ?? 1;
-        std.clippingPlanes = isFurnishedGroup
-          ? [clipPlaneRef.current, emptySplitPlaneRef.current]
-          : [clipPlaneRef.current];
+        std.clippingPlanes = null;
         std.clipShadows = true;
+        layerPool.set(key, c);
         matsToDispose.push(c);
+        if (isFurnishedGroup) furnSet.add(c);
         return c;
       };
       mesh.material = Array.isArray(mesh.material)
@@ -126,6 +147,7 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
       clonedScene: root,
       nodesByName: map,
       clonedMaterials: matsToDispose,
+      furnMaterialSet: furnSet,
     };
   }, [gltf.scene]);
 
@@ -133,11 +155,16 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
     if (nodesByName.Apt3C_Ceiling) {
       nodesByName.Apt3C_Ceiling.visible = false;
     }
-    applyFinishesToApartmentScene(clonedScene, finishes);
-  }, [clonedScene, nodesByName, finishes]);
+    applyFinishesToApartmentScene(clonedScene, finishes, invalidate);
+    invalidate();
+  }, [clonedScene, nodesByName, finishes, invalidate]);
 
   useEffect(() => {
     return () => {
+      if (orbitTimerRef.current !== null && typeof window !== 'undefined') {
+        window.clearTimeout(orbitTimerRef.current);
+        orbitTimerRef.current = null;
+      }
       clonedMaterials.forEach((m) => m.dispose());
     };
   }, [clonedMaterials]);
@@ -200,7 +227,7 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
     };
   }, [cadGeo, cadMat]);
 
-  // Synchronize live WebGL section plane & split Empty-Home comparison plane
+  // Synchronize live WebGL section plane & split Empty-Home comparison plane dynamically
   useEffect(() => {
     const plane = clipPlaneRef.current;
     if (!sectionEnabled) {
@@ -210,18 +237,41 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
     } else {
       plane.set(new THREE.Vector3(-1, 0, 0), sectionCutValue);
     }
-  }, [sectionEnabled, sectionAxis, sectionCutValue]);
 
-  useEffect(() => {
     const splitPlane = emptySplitPlaneRef.current;
-    if (emptyCompareMode !== 'split') {
+    const isSplit = emptyCompareMode === 'split';
+    if (!isSplit) {
       splitPlane.set(new THREE.Vector3(-1, 0, 0), 999);
-      return;
+    } else {
+      const { minX, maxX } = BLUEPRINT_DATA.meta.boundsM;
+      const cutX = minX + (maxX - minX) * (compareSplitPct / 100);
+      splitPlane.set(new THREE.Vector3(-1, 0, 0), cutX);
     }
-    const { minX, maxX } = BLUEPRINT_DATA.meta.boundsM;
-    const cutX = minX + (maxX - minX) * (compareSplitPct / 100);
-    splitPlane.set(new THREE.Vector3(-1, 0, 0), cutX);
-  }, [emptyCompareMode, compareSplitPct]);
+
+    for (const m of clonedMaterials) {
+      const std = m as THREE.MeshStandardMaterial;
+      const isFurn = furnMaterialSet.has(m);
+      const nextPlanes: THREE.Plane[] = [];
+      if (sectionEnabled) nextPlanes.push(plane);
+      if (isSplit && isFurn) nextPlanes.push(splitPlane);
+      const hadPlanes = Boolean(std.clippingPlanes && std.clippingPlanes.length > 0);
+      const hasPlanes = nextPlanes.length > 0;
+      std.clippingPlanes = hasPlanes ? nextPlanes : null;
+      if (hadPlanes !== hasPlanes) {
+        std.needsUpdate = true;
+      }
+    }
+    invalidate();
+  }, [
+    sectionEnabled,
+    sectionAxis,
+    sectionCutValue,
+    emptyCompareMode,
+    compareSplitPct,
+    clonedMaterials,
+    furnMaterialSet,
+    invalidate,
+  ]);
 
   // GSAP Smooth Camera Framing when Preset or Room Selection changes
   useEffect(() => {
@@ -272,13 +322,29 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
         camera.position.set(proxy.cx, proxy.cy, proxy.cz);
         controls.target.set(proxy.tx, proxy.ty, proxy.tz);
         controls.update();
+        invalidate();
       },
     });
 
     return () => {
       camTweenRef.current?.kill();
     };
-  }, [camera, cameraPreset, selectedRoomId, revision]);
+  }, [camera, cameraPreset, selectedRoomId, revision, invalidate]);
+
+  useEffect(() => {
+    invalidate();
+  }, [
+    buildProgress,
+    wallMode,
+    emptyMode,
+    lightingPreset,
+    hoveredRoomId,
+    measureActive,
+    measurePointsXZ,
+    invalidate,
+  ]);
+
+  const lastAnimSigRef = useRef('');
 
   // 10-Stage Reversible Frame Update + Screen-Space Room Pins (Zero DOM Portals)
   useFrame((state, delta) => {
@@ -294,27 +360,60 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
     }
 
     const targetProg = useApartmentStore.getState().buildProgress;
-    smoothProgressRef.current += (targetProg - smoothProgressRef.current) * Math.min(1, dt * 11.5);
+    const diff = targetProg - smoothProgressRef.current;
+    if (Math.abs(diff) > 0.001) {
+      smoothProgressRef.current += diff * Math.min(1, dt * 16);
+    } else {
+      smoothProgressRef.current = targetProg;
+    }
     const p = smoothProgressRef.current;
 
-    // Stage 1 (0.00 -> 0.10): Apartment lifts/separates from floor plate below
-    const sepProg = easeOutCubic(rangeProgress(p, 0.0, 0.1));
-    if (aptRootRef.current) {
-      aptRootRef.current.position.y = (sepProg - 1) * 0.35;
-    }
-    if (ghostPlateRef.current) {
-      const plateFade = 1 - easeOutCubic(rangeProgress(p, 0.04, 0.24));
-      ghostPlateRef.current.visible = plateFade > 0.02;
-      ghostPlateRef.current.position.y = -0.35 - sepProg * 1.45;
-      setGroupOpacity(ghostPlateRef.current, plateFade * 0.65);
+    const orbitActive = p >= 0.94 && storeState.cameraPreset === 'cinematic' && !storeState.selectedRoomId;
+    if (storeState.autoPlaying || Math.abs(diff) > 0.001) {
+      state.invalidate();
+    } else if (orbitActive) {
+      const swRenderer = isSoftwareWebGL(state.gl);
+      if (swRenderer && !swDprAppliedRef.current) {
+        swDprAppliedRef.current = true;
+        state.setDpr(0.78);
+      }
+      // Yield main thread under slow frames or software WebGL so UI clicks never queue-stall
+      if (!swRenderer && delta <= 0.045) {
+        state.invalidate();
+      } else if (orbitTimerRef.current === null && typeof window !== 'undefined') {
+        orbitTimerRef.current = window.setTimeout(() => {
+          orbitTimerRef.current = null;
+          state.invalidate();
+        }, swRenderer ? 240 : 120);
+      }
     }
 
-    // Stage 2 (0.10 -> 0.22): CAD lines draw progressively in 3D
-    const cadProg = easeOutCubic(rangeProgress(p, 0.1, 0.22));
-    if (cadLineGroupRef.current) {
-      cadLineGroupRef.current.visible = cadProg > 0.01 && p < 0.72;
-      cadGeo.setDrawRange(0, Math.floor(cadLineCount * cadProg));
-      cadMat.opacity = cadProg * (p > 0.56 ? Math.max(0.15, 1 - rangeProgress(p, 0.56, 0.72)) : 0.92);
+    const curSig = `${p.toFixed(4)}|${storeState.wallMode}|${storeState.emptyMode ? 1 : 0}`;
+    const needSceneUpdate = curSig !== lastAnimSigRef.current;
+    if (needSceneUpdate) {
+      lastAnimSigRef.current = curSig;
+    }
+
+    if (needSceneUpdate) {
+      // Stage 1 (0.00 -> 0.10): Apartment lifts/separates from floor plate below
+      const sepProg = easeOutCubic(rangeProgress(p, 0.0, 0.1));
+      if (aptRootRef.current) {
+        aptRootRef.current.position.y = (sepProg - 1) * 0.35;
+      }
+      if (ghostPlateRef.current) {
+        const plateFade = 1 - easeOutCubic(rangeProgress(p, 0.04, 0.24));
+        ghostPlateRef.current.visible = plateFade > 0.02;
+        ghostPlateRef.current.position.y = -0.35 - sepProg * 1.45;
+        setGroupOpacity(ghostPlateRef.current, plateFade * 0.65);
+      }
+
+      // Stage 2 (0.10 -> 0.22): CAD lines draw progressively in 3D
+      const cadProg = easeOutCubic(rangeProgress(p, 0.1, 0.22));
+      if (cadLineGroupRef.current) {
+        cadLineGroupRef.current.visible = cadProg > 0.01 && p < 0.72;
+        cadGeo.setDrawRange(0, Math.floor(cadLineCount * cadProg));
+        cadMat.opacity = cadProg * (p > 0.56 ? Math.max(0.15, 1 - rangeProgress(p, 0.56, 0.72)) : 0.92);
+      }
     }
 
     // Stage 3 (0.22 -> 0.32): Room labels project onto screen
@@ -350,78 +449,74 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
       });
     }
 
-    // Stage 4 (0.32 -> 0.45): Columns & Walls rise
-    const wallProg = easeOutCubic(rangeProgress(p, 0.32, 0.45));
-    const targetWallH = wallMode === 'cutaway' ? 0.42 : wallMode === 'hidden' ? 0.001 : 1.0;
-    const wallVisible = wallProg > 0.01 && wallMode !== 'hidden';
+    if (needSceneUpdate) {
+      // Stage 4 (0.32 -> 0.45): Columns & Walls rise
+      const wallProg = easeOutCubic(rangeProgress(p, 0.32, 0.45));
+      const targetWallH = wallMode === 'cutaway' ? 0.42 : wallMode === 'hidden' ? 0.001 : 1.0;
+      const wallVisible = wallProg > 0.01 && wallMode !== 'hidden';
 
-    const colNode = nodesByName.Apt3C_Columns;
-    if (colNode) {
-      colNode.visible = wallVisible;
-      colNode.scale.y = Math.max(0.001, wallProg * targetWallH);
-    }
-
-    for (const wName of ['Apt3C_Walls_External', 'Apt3C_Walls_Internal'] as const) {
-      const wNode = nodesByName[wName];
-      if (wNode) {
-        wNode.visible = wallVisible;
-        wNode.scale.y = Math.max(0.001, wallProg * targetWallH);
+      const colNode = nodesByName.Apt3C_Columns;
+      if (colNode) {
+        colNode.visible = wallVisible;
+        colNode.scale.y = Math.max(0.001, wallProg * targetWallH);
       }
-    }
 
-    // Stage 5 (0.45 -> 0.56): Doors & Windows seat cleanly into apertures
-    const openProg = easeOutCubic(rangeProgress(p, 0.45, 0.56));
-    const openNode = nodesByName.Apt3C_Doors_Windows;
-    if (openNode) {
-      openNode.visible = openProg > 0.01;
-      const openScaleY = wallMode === 'cutaway' ? 0.52 : wallMode === 'hidden' ? 0.25 : 1.0;
-      openNode.scale.y = Math.max(0.001, (0.2 + 0.8 * openProg) * openScaleY);
-      openNode.position.y = (1 - openProg) * 0.95;
-      setGroupOpacity(openNode, wallMode === 'hidden' ? 0.26 : openProg);
-    }
+      for (const wName of ['Apt3C_Walls_External', 'Apt3C_Walls_Internal'] as const) {
+        const wNode = nodesByName[wName];
+        if (wNode) {
+          wNode.visible = wallVisible;
+          wNode.scale.y = Math.max(0.001, wallProg * targetWallH);
+        }
+      }
 
-    // Stage 6 (0.56 -> 0.66): Marble/Oak/Tile Flooring materializes
-    const floorProg = easeOutCubic(rangeProgress(p, 0.56, 0.66));
-    const floorNode = nodesByName.Apt3C_Flooring;
-    if (floorNode) {
-      floorNode.visible = floorProg > 0.01;
-      floorNode.position.y = (1 - floorProg) * 0.06;
-      setGroupOpacity(floorNode, floorProg);
-    }
+      // Stage 5 (0.45 -> 0.56): Doors & Windows seat cleanly into apertures
+      const openProg = easeOutCubic(rangeProgress(p, 0.45, 0.56));
+      const openNode = nodesByName.Apt3C_Doors_Windows;
+      if (openNode) {
+        openNode.visible = openProg > 0.01;
+        const openScaleY = wallMode === 'cutaway' ? 0.52 : wallMode === 'hidden' ? 0.25 : 1.0;
+        openNode.scale.y = Math.max(0.001, (0.2 + 0.8 * openProg) * openScaleY);
+        openNode.position.y = (1 - openProg) * 0.95;
+        setGroupOpacity(openNode, wallMode === 'hidden' ? 0.26 : 1, wallMode !== 'hidden');
+      }
 
-    // Stage 7 (0.66 -> 0.76): Kitchen & Bath fittings assemble
-    const fitProg = easeOutCubic(rangeProgress(p, 0.66, 0.76));
-    const fitNode = nodesByName.Apt3C_Kitchen_Baths;
-    if (fitNode) {
-      fitNode.visible = fitProg > 0.01;
-      fitNode.position.y = (1 - fitProg) * 0.75;
-      fitNode.scale.setScalar(0.86 + 0.14 * fitProg);
-      setGroupOpacity(fitNode, fitProg);
-    }
+      // Stage 6 (0.56 -> 0.66): Marble/Oak/Tile Flooring materializes
+      const floorProg = easeOutCubic(rangeProgress(p, 0.56, 0.66));
+      const floorNode = nodesByName.Apt3C_Flooring;
+      if (floorNode) {
+        floorNode.visible = floorProg > 0.02;
+        floorNode.position.y = (1 - floorProg) * 0.06;
+      }
 
-    // Stage 8 (0.76 -> 0.86): Bespoke Furniture drops into position (respects Empty Mode)
-    const furnProg = easeOutCubic(rangeProgress(p, 0.76, 0.86));
-    const furnNode = nodesByName.Apt3C_Furniture;
-    if (furnNode) {
-      furnNode.visible = !emptyMode && furnProg > 0.01;
-      furnNode.position.y = (1 - furnProg) * 0.95;
-      furnNode.scale.setScalar(0.92 + 0.08 * furnProg);
-      setGroupOpacity(furnNode, furnProg);
-    }
+      // Stage 7 (0.66 -> 0.76): Kitchen & Bath fittings assemble
+      const fitProg = easeOutCubic(rangeProgress(p, 0.66, 0.76));
+      const fitNode = nodesByName.Apt3C_Kitchen_Baths;
+      if (fitNode) {
+        fitNode.visible = fitProg > 0.02;
+        fitNode.position.y = (1 - fitProg) * 0.75;
+        fitNode.scale.setScalar(0.86 + 0.14 * fitProg);
+      }
 
-    // Stage 9 (0.86 -> 0.94): Decor, Drapes & Architectural Lighting
-    const decorProg = easeOutCubic(rangeProgress(p, 0.86, 0.94));
-    const decorNode = nodesByName.Apt3C_Decor_Lighting;
-    if (decorNode) {
-      decorNode.visible = !emptyMode && decorProg > 0.01;
-      decorNode.position.y = (1 - decorProg) * 0.65;
-      setGroupOpacity(decorNode, decorProg);
-    }
+      // Stage 8 (0.76 -> 0.86): Bespoke Furniture drops into position (respects Empty Mode)
+      const furnProg = easeOutCubic(rangeProgress(p, 0.76, 0.86));
+      const furnNode = nodesByName.Apt3C_Furniture;
+      if (furnNode) {
+        furnNode.visible = !emptyMode && furnProg > 0.02;
+        furnNode.position.y = (1 - furnProg) * 0.95;
+        furnNode.scale.setScalar(0.92 + 0.08 * furnProg);
+      }
 
-    const warmBoost = lightingPreset === 'evening' ? 2.1 : 1.0;
-    if (warmLivLightRef.current) warmLivLightRef.current.intensity = decorProg * 14 * warmBoost;
-    if (warmDinLightRef.current) warmDinLightRef.current.intensity = decorProg * 18 * warmBoost;
-    if (warmMasterLightRef.current) warmMasterLightRef.current.intensity = decorProg * 14 * warmBoost;
+      // Stage 9 (0.86 -> 0.94): Decor, Drapes & Architectural Lighting
+      const decorProg = easeOutCubic(rangeProgress(p, 0.86, 0.94));
+      const decorNode = nodesByName.Apt3C_Decor_Lighting;
+      if (decorNode) {
+        decorNode.visible = !emptyMode && decorProg > 0.02;
+        decorNode.position.y = (1 - decorProg) * 0.65;
+      }
+
+      const warmBoost = lightingPreset === 'evening' ? 2.1 : 1.0;
+      if (warmLivLightRef.current) warmLivLightRef.current.intensity = decorProg * 22 * warmBoost;
+    }
   });
 
   const isOrbitStage = buildProgress >= 0.94 && cameraPreset === 'cinematic' && !selectedRoomId;
@@ -461,10 +556,8 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
         color="#d4e2f4"
       />
 
-      {/* Warm interior Stage 9 fixtures */}
-      <pointLight ref={warmDinLightRef} position={[0.45, 2.5, 0.3]} color="#ffdfa8" distance={11} decay={1.6} />
-      <pointLight ref={warmLivLightRef} position={[-0.9, 2.2, -3.5]} color="#ffe5b8" distance={9} decay={1.6} />
-      <pointLight ref={warmMasterLightRef} position={[-3.2, 2.2, -3.6]} color="#ffd99a" distance={9} decay={1.6} />
+      {/* Warm interior Stage 9 luminaire */}
+      <pointLight ref={warmLivLightRef} position={[-0.8, 2.55, -2.0]} color="#ffe2b0" distance={18} decay={1.4} />
 
       <OrbitControls
         ref={controlsRef}

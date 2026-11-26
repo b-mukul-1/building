@@ -2,6 +2,7 @@ import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import blueprintRaw from '../data/apartment-3c-blueprint.json';
 import type { ApartmentBlueprintData, BlueprintRoom } from '../data/types';
 import {
@@ -15,7 +16,8 @@ import {
 } from '../data/walkthroughNavigation';
 import { useWalkthroughStore } from '../store/useWalkthroughStore';
 import { useInteriorCustomizerStore } from '../store/useInteriorCustomizerStore';
-import { applyFinishesToApartmentScene } from './themeMaterialEngine';
+import { applyExteriorPBRMaterials } from './masterMaterialEngine';
+import { applyFinishesToApartmentScene, isSoftwareWebGL, normalizeArchitecturalGlass } from './themeMaterialEngine';
 
 const BLUEPRINT_DATA = blueprintRaw as unknown as ApartmentBlueprintData;
 const APARTMENT_GLB = '/assets/models/elevate_apartment_3c.glb';
@@ -33,8 +35,14 @@ function setMeshOpacity(obj: THREE.Object3D | undefined, opacity: number) {
       if (!m) return;
       const mat = m as THREE.MeshStandardMaterial;
       const baseOp = typeof mat.userData.baseOpacity === 'number' ? mat.userData.baseOpacity : 1;
+      if (clamped >= 0.96) {
+        mat.transparent = baseOp < 0.99;
+        mat.opacity = baseOp;
+        mat.depthWrite = baseOp >= 0.99;
+        return;
+      }
       const next = baseOp * clamped;
-      mat.transparent = baseOp < 0.99 || clamped < 0.99;
+      mat.transparent = baseOp < 0.99 || clamped < 0.96;
       mat.opacity = next;
       mat.depthWrite = next > 0.85;
     });
@@ -113,6 +121,62 @@ function SolarSkyDome({
   );
 }
 
+interface BakedMeshEntry {
+  geom: THREE.BufferGeometry;
+  mat: THREE.Material;
+  matrix: THREE.Matrix4;
+}
+
+function mergeBucketedMeshes(entries: BakedMeshEntry[], groupName: string): THREE.Group {
+  const group = new THREE.Group();
+  group.name = groupName;
+  const buckets = new Map<string, { mat: THREE.Material; geoms: THREE.BufferGeometry[] }>();
+
+  for (const entry of entries) {
+    const baked = entry.geom.clone();
+    baked.applyMatrix4(entry.matrix);
+    const attrSig = Object.keys(baked.attributes).sort().join(',');
+    const idxSig = baked.index ? 'I' : 'N';
+    const key = `${entry.mat.uuid}|${idxSig}|${attrSig}`;
+    let bucket = buckets.get(key);
+    if (!bucket) {
+      bucket = { mat: entry.mat, geoms: [] };
+      buckets.set(key, bucket);
+    }
+    bucket.geoms.push(baked);
+  }
+
+  let idx = 0;
+  for (const { mat, geoms } of buckets.values()) {
+    let merged: THREE.BufferGeometry | null = null;
+    if (geoms.length === 1) {
+      merged = geoms[0];
+    } else {
+      merged = mergeGeometries(geoms, false);
+      geoms.forEach((g) => g.dispose());
+    }
+    if (!merged) continue;
+    const mesh = new THREE.Mesh(merged, mat);
+    mesh.name = `${groupName}_${mat.name || idx}`;
+    mesh.castShadow = false;
+    mesh.receiveShadow = false;
+    mesh.matrixAutoUpdate = false;
+    mesh.updateMatrix();
+    group.add(mesh);
+    idx += 1;
+  }
+  return group;
+}
+
+function disposeGroupGeometries(group: THREE.Group) {
+  group.traverse((obj) => {
+    const mesh = obj as THREE.Mesh;
+    if (mesh.isMesh && mesh.geometry) {
+      mesh.geometry.dispose();
+    }
+  });
+}
+
 function VerifiedExteriorHorizon({
   towerId,
   floor,
@@ -121,6 +185,7 @@ function VerifiedExteriorHorizon({
   bearingDeg,
   usesFallbackBay,
   visible,
+  lightingMode,
 }: {
   towerId: string;
   floor: number;
@@ -129,30 +194,154 @@ function VerifiedExteriorHorizon({
   bearingDeg: number;
   usesFallbackBay: boolean;
   visible: boolean;
+  lightingMode: 'daylight' | 'dusk';
 }) {
+  const { invalidate } = useThree();
   const masterGltf = useGLTF(MASTER_MEDIUM_GLB);
   const ctxGltf = useGLTF(SECTOR59_CTX_GLB);
 
-  const clonedMaster = useMemo(() => masterGltf.scene.clone(true), [masterGltf.scene]);
-  const clonedCtx = useMemo(() => ctxGltf.scene.clone(true), [ctxGltf.scene]);
+  // Clone source materials once per horizon instance & index world-baked mesh entries for batch merging
+  const horizonIndex = useMemo(() => {
+    const clonedMats = new Map<string, THREE.Material>();
+    const mapMat = (m: THREE.Material): THREE.Material => {
+      const existing = clonedMats.get(m.uuid);
+      if (existing) return existing;
+      const copy = m.clone();
+      copy.userData = {};
+      clonedMats.set(m.uuid, copy);
+      return copy;
+    };
 
-  // Hide host tower slabs at/above active floor (and keep floors below intact stepping downward)
-  // so no exterior schematic volume ever intrudes into Type 3C rooms or the balcony rail
-  useEffect(() => {
-    const floorPattern = /^TW_([A-E])_F(\d{2})$/;
-    clonedMaster.traverse((obj) => {
-      const m = floorPattern.exec(obj.name);
-      if (m) {
-        const [, tid, fStr] = m;
-        const lv = parseInt(fStr, 10);
-        if (!usesFallbackBay && tid === towerId && lv >= Math.max(1, floor - 1)) {
-          obj.visible = false;
-        } else {
-          obj.visible = true;
+    const collectEntries = (root: THREE.Object3D, trackFloors: boolean) => {
+      root.updateMatrixWorld(true);
+      const floorPattern = /^TW_([A-E])_F(\d{2})$/;
+      const shared: BakedMeshEntry[] = [];
+      const byTower = new Map<string, Array<{ floor: number; entry: BakedMeshEntry }>>();
+
+      const pushMesh = (mesh: THREE.Mesh, floorMeta: { tid: string; lv: number } | null) => {
+        const rawMats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        const groups =
+          Array.isArray(mesh.material) && mesh.geometry.groups.length > 0
+            ? mesh.geometry.groups
+            : [{ start: 0, count: Infinity, materialIndex: 0 }];
+        const matrix = mesh.matrixWorld.clone();
+
+        for (const grp of groups) {
+          const srcMat = rawMats[grp.materialIndex ?? 0] ?? rawMats[0];
+          if (!srcMat) continue;
+          // Only full-geometry primitives merge directly; multi-group falls back cleanly per material
+          if (groups.length === 1) {
+            const entry: BakedMeshEntry = {
+              geom: mesh.geometry,
+              mat: mapMat(srcMat),
+              matrix,
+            };
+            if (floorMeta) {
+              let arr = byTower.get(floorMeta.tid);
+              if (!arr) {
+                arr = [];
+                byTower.set(floorMeta.tid, arr);
+              }
+              arr.push({ floor: floorMeta.lv, entry });
+            } else {
+              shared.push(entry);
+            }
+            return;
+          }
         }
+
+        // Fallback if multi-material groups exist on a mesh: keep unmerged clone entry with first mat
+        const fallbackMat = mapMat(rawMats[0]);
+        const entry: BakedMeshEntry = { geom: mesh.geometry, mat: fallbackMat, matrix };
+        if (floorMeta) {
+          let arr = byTower.get(floorMeta.tid);
+          if (!arr) {
+            arr = [];
+            byTower.set(floorMeta.tid, arr);
+          }
+          arr.push({ floor: floorMeta.lv, entry });
+        } else {
+          shared.push(entry);
+        }
+      };
+
+      const walk = (obj: THREE.Object3D, curFloor: { tid: string; lv: number } | null) => {
+        let nextFloor = curFloor;
+        if (trackFloors && !nextFloor) {
+          const m = floorPattern.exec(obj.name);
+          if (m) {
+            nextFloor = { tid: m[1], lv: parseInt(m[2], 10) };
+          }
+        }
+        const mesh = obj as THREE.Mesh;
+        if (mesh.isMesh && mesh.geometry) {
+          pushMesh(mesh, nextFloor);
+        }
+        for (const ch of obj.children) {
+          walk(ch, nextFloor);
+        }
+      };
+
+      walk(root, null);
+      return { shared, byTower };
+    };
+
+    const masterData = collectEntries(masterGltf.scene, true);
+    const ctxData = collectEntries(ctxGltf.scene, false);
+    const mergedCtxGroup = mergeBucketedMeshes(ctxData.shared, 'Merged_Sector59');
+
+    return {
+      masterData,
+      mergedCtxGroup,
+      disposableMats: Array.from(clonedMats.values()),
+    };
+  }, [masterGltf.scene, ctxGltf.scene]);
+
+  useEffect(() => {
+    return () => {
+      disposeGroupGeometries(horizonIndex.mergedCtxGroup);
+      horizonIndex.disposableMats.forEach((m) => m.dispose());
+    };
+  }, [horizonIndex]);
+
+  // Merge non-host towers + shared landscape once per active tower (~18 draw calls total)
+  const mergedBackdropGroup = useMemo(() => {
+    const entries: BakedMeshEntry[] = [...horizonIndex.masterData.shared];
+    for (const [tid, floors] of horizonIndex.masterData.byTower.entries()) {
+      if (tid !== towerId) {
+        for (const item of floors) entries.push(item.entry);
       }
-    });
-  }, [clonedMaster, towerId, floor, usesFallbackBay]);
+    }
+    return mergeBucketedMeshes(entries, `Merged_Backdrop_${towerId}`);
+  }, [horizonIndex, towerId]);
+
+  useEffect(() => {
+    return () => disposeGroupGeometries(mergedBackdropGroup);
+  }, [mergedBackdropGroup]);
+
+  // Merge active host tower floors below apartment level (~4 draw calls total)
+  const mergedHostTowerGroup = useMemo(() => {
+    const hostFloors = horizonIndex.masterData.byTower.get(towerId) ?? [];
+    const cutoff = Math.max(1, floor - 1);
+    const entries: BakedMeshEntry[] = [];
+    for (const item of hostFloors) {
+      if (usesFallbackBay || item.floor < cutoff) {
+        entries.push(item.entry);
+      }
+    }
+    return mergeBucketedMeshes(entries, `Merged_HostTower_${towerId}_F${cutoff}`);
+  }, [horizonIndex, towerId, floor, usesFallbackBay]);
+
+  useEffect(() => {
+    return () => disposeGroupGeometries(mergedHostTowerGroup);
+  }, [mergedHostTowerGroup]);
+
+  useEffect(() => {
+    applyExteriorPBRMaterials(horizonIndex.mergedCtxGroup, lightingMode, invalidate);
+    applyExteriorPBRMaterials(mergedBackdropGroup, lightingMode, invalidate);
+    applyExteriorPBRMaterials(mergedHostTowerGroup, lightingMode, invalidate);
+    invalidate();
+  }, [horizonIndex.mergedCtxGroup, mergedBackdropGroup, mergedHostTowerGroup, lightingMode, invalidate]);
 
   // Align world outward past wing facade edge along bearingDeg (-Z local = outward balcony face)
   const bearingRad = (bearingDeg * Math.PI) / 180;
@@ -162,8 +351,9 @@ function VerifiedExteriorHorizon({
   return (
     <group visible={visible} rotation={[0, bearingRad, 0]}>
       <group position={[-(wingOffsetXZ[0] + outX), -heightAboveRoadM - 0.15, -(wingOffsetXZ[1] + outZ)]}>
-        <primitive object={clonedMaster} />
-        <primitive object={clonedCtx} />
+        <primitive object={mergedBackdropGroup} />
+        <primitive object={mergedHostTowerGroup} />
+        <primitive object={horizonIndex.mergedCtxGroup} />
       </group>
     </group>
   );
@@ -174,8 +364,15 @@ interface WalkthroughSceneProps {
 }
 
 export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
-  const { camera, gl } = useThree();
+  const { camera, gl, setDpr, invalidate } = useThree();
   const gltf = useGLTF(APARTMENT_GLB);
+
+  useEffect(() => {
+    if (isSoftwareWebGL(gl)) {
+      setDpr(0.78);
+      invalidate();
+    }
+  }, [gl, setDpr, invalidate]);
 
   const smoothWalkTRef = useRef(useWalkthroughStore.getState().walkProgress);
   const eyePosRef = useRef(new THREE.Vector3(-0.98, 1.58, 1.15));
@@ -220,11 +417,12 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
     [solar.sunWorldDir, bearingRad],
   );
 
-  // Clone Type 3C GLB cleanly once with independent materials per role
+  // Clone Type 3C GLB cleanly once with independent materials pooled per architectural layer
   const { clonedApt, nodes, clonedMats } = useMemo(() => {
     const root = gltf.scene.clone(true);
     const map: Record<string, THREE.Object3D> = {};
     const disposables: THREE.Material[] = [];
+    const layerPool = new Map<string, THREE.Material>();
 
     root.traverse((obj) => {
       if (obj.name.startsWith('Apt3C_')) {
@@ -232,16 +430,33 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
       }
       const mesh = obj as THREE.Mesh;
       if (!mesh.isMesh) return;
-      mesh.castShadow = true;
+
+      let cur: THREE.Object3D | null = obj;
+      let layerTag = 'root';
+      while (cur && cur !== root) {
+        if (cur.name.startsWith('Apt3C_')) {
+          layerTag = cur.name;
+          break;
+        }
+        cur = cur.parent;
+      }
+
+      mesh.castShadow = layerTag !== 'Apt3C_Decor_Lighting';
       mesh.receiveShadow = true;
       const cloneMat = (m: THREE.Material): THREE.Material => {
+        const key = `${layerTag}:${m.uuid}`;
+        const existing = layerPool.get(key);
+        if (existing) return existing;
+
         const c = m.clone();
         const std = c as THREE.MeshStandardMaterial;
+        normalizeArchitecturalGlass(c);
         std.userData.baseOpacity = std.opacity ?? 1;
         // Boost matte diffuse realism on marble/oak without harsh glare
         if (std.name.includes('BottochinoMarble')) {
           std.roughness = 0.24;
         }
+        layerPool.set(key, c);
         disposables.push(c);
         return c;
       };
@@ -258,8 +473,9 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
   }, [gltf.scene]);
 
   useEffect(() => {
-    applyFinishesToApartmentScene(clonedApt, finishes);
-  }, [clonedApt, finishes]);
+    applyFinishesToApartmentScene(clonedApt, finishes, invalidate);
+    invalidate();
+  }, [clonedApt, finishes, invalidate]);
 
   useEffect(() => {
     if (nodes.Apt3C_Furniture) nodes.Apt3C_Furniture.visible = true;
@@ -291,6 +507,7 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
       navPathRef.current = [];
       yawRef.current -= dx * 0.0042;
       pitchRef.current = Math.max(-0.48, Math.min(0.45, pitchRef.current - dy * 0.0036));
+      invalidate();
     };
 
     const onPointerUp = () => {
@@ -305,6 +522,7 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
       if (['w', 'a', 's', 'd', 'W', 'A', 'S', 'D', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
         keysPressedRef.current.add(e.key.toLowerCase());
         navPathRef.current = [];
+        invalidate();
       }
     };
 
@@ -324,7 +542,7 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
     };
-  }, [gl]);
+  }, [gl, invalidate]);
 
   // Trigger natural BFS portal route when clicking a room in Mini-Map / UI
   useEffect(() => {
@@ -340,13 +558,15 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
     );
     navPathRef.current = plan.waypoints.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
     navStartMsRef.current = typeof performance !== 'undefined' ? performance.now() : Date.now();
-    navDurationMsRef.current = Math.max(700, Math.min(1100, plan.waypoints.length * 240));
+    navDurationMsRef.current = Math.max(380, Math.min(520, plan.waypoints.length * 115));
     navFinalLookRef.current = new THREE.Vector3(...plan.finalLook);
-  }, [targetRoomId, navNonce]);
+    invalidate();
+  }, [targetRoomId, navNonce, invalidate]);
 
-  useFrame((_, delta) => {
+  useFrame((frameState, delta) => {
     const dt = Math.min(delta, 0.05);
     const state = useWalkthroughStore.getState();
+    let needsMoreFrames = false;
 
     // Sync shadow-casting directional sun vector
     if (sunLightRef.current) {
@@ -366,6 +586,7 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
           walkProgress: next,
           playing: next < 1,
         });
+        needsMoreFrames = true;
       }
       const targetT = useWalkthroughStore.getState().walkProgress;
       smoothWalkTRef.current += (targetT - smoothWalkTRef.current) * Math.min(1, dt * 8.5);
@@ -376,6 +597,14 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
       eyePosRef.current.lerp(targetEye, Math.min(1, dt * 9));
       lookPosRef.current.lerp(targetLook, Math.min(1, dt * 9));
       desiredCutaway = pose.cutaway;
+
+      if (
+        Math.abs(targetT - smoothWalkTRef.current) > 0.0008 ||
+        eyePosRef.current.distanceTo(targetEye) > 0.008 ||
+        lookPosRef.current.distanceTo(targetLook) > 0.008
+      ) {
+        needsMoreFrames = true;
+      }
 
       // Keep Free-Explore yaw/pitch seamlessly synchronized with guided camera orientation
       const viewDir = lookPosRef.current.clone().sub(eyePosRef.current).normalize();
@@ -392,6 +621,7 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
       desiredCutaway = state.cutawayOverride === 'open' ? 0.95 : 0.0;
 
       if (navPathRef.current.length >= 2) {
+        needsMoreFrames = true;
         const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
         const rawT = Math.max(0, Math.min(1, (now - navStartMsRef.current) / navDurationMsRef.current));
         const eased = rawT < 0.5 ? 2 * rawT * rawT : 1 - (-2 * rawT + 2) ** 2 / 2;
@@ -442,6 +672,9 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
         if (keys.has('s') || keys.has('arrowdown')) fwd -= 1;
         if (keys.has('d')) strafe += 1;
         if (keys.has('a')) strafe -= 1;
+        if (keys.size > 0 || draggingRef.current) {
+          needsMoreFrames = true;
+        }
 
         if (fwd !== 0 || strafe !== 0) {
           const fx = -Math.sin(yawRef.current);
@@ -530,6 +763,17 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
         `translate(${eyePosRef.current.x.toFixed(2)} ${eyePosRef.current.z.toFixed(2)}) rotate(${headingDeg.toFixed(1)})`,
       );
     }
+
+    if (
+      Math.abs(targetWallScale - wallScaleRef.current) > 0.004 ||
+      (camera.position.y <= 3.15 && Math.abs(ceilTarget - ceilAlphaRef.current) > 0.004)
+    ) {
+      needsMoreFrames = true;
+    }
+
+    if (needsMoreFrames) {
+      frameState.invalidate();
+    }
   });
 
   const isNight = timeOfDay === 'nighttime';
@@ -568,12 +812,8 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
       />
 
       {/* Warm interior fixtures ramping naturally at sunset and night */}
-      <pointLight position={[0.45, 2.52, 0.3]} color="#ffdfa6" intensity={15 * warmMult} distance={11} decay={1.6} />
-      <pointLight position={[-0.7, 2.55, -2.5]} color="#ffe5b8" intensity={13 * warmMult} distance={10} decay={1.6} />
-      <pointLight position={[-3.8, 2.55, 3.05]} color="#fff0d4" intensity={11 * warmMult} distance={8} decay={1.6} />
-      <pointLight position={[-3.8, 2.50, -3.6]} color="#ffd99a" intensity={12 * warmMult} distance={9} decay={1.6} />
-      <pointLight position={[5.2, 2.50, -0.8]} color="#ffe2b0" intensity={10 * warmMult} distance={8} decay={1.6} />
-      <pointLight position={[2.2, 2.45, 4.4]} color="#ffe2b0" intensity={10 * warmMult} distance={8} decay={1.6} />
+      <pointLight position={[-0.6, 2.55, -1.8]} color="#ffe2b0" intensity={18 * warmMult} distance={14} decay={1.45} />
+      <pointLight position={[1.4, 2.50, 1.8]} color="#ffdfa6" intensity={14 * warmMult} distance={13} decay={1.45} />
 
       {/* Floor-specific verified exterior site horizon aligned below L-balcony */}
       <group ref={horizonGroupRef} visible={false}>
@@ -586,6 +826,7 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
             bearingDeg={balconyCtx.bearingDeg}
             usesFallbackBay={balconyCtx.usesFallbackBay}
             visible
+            lightingMode={isNight || timeOfDay === 'sunset' ? 'dusk' : 'daylight'}
           />
         </Suspense>
       </group>

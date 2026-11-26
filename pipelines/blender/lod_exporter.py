@@ -15,6 +15,7 @@ from pathlib import Path
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import save_blend_and_export_glb
 from geometry_utils import link_object
 from landscape_builder import build_site_and_landscape
 from materials import build_material_library
@@ -63,15 +64,7 @@ def build_lod_scene(lod: str, project: dict, repo_root: Path) -> dict:
     blend_path = blend_dir / f"elevate_master_{lod}.blend"
     raw_glb_path = raw_dir / f"elevate_master_{lod}.glb"
 
-    bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
-    bpy.ops.export_scene.gltf(
-        filepath=str(raw_glb_path),
-        export_format="GLB",
-        export_yup=True,
-        export_extras=True,
-        export_materials="EXPORT",
-        export_apply=False,
-    )
+    save_blend_and_export_glb(blend_path, raw_glb_path)
 
     # Keep canonical medium blend/raw aliases synced for downstream defaults
     if lod == "medium":

@@ -1,0 +1,72 @@
+{
+  "ref_brochure_p06_aerial.png": {
+    "localPath": "cinematic-production/references/ref_brochure_p06_aerial.png",
+    "sourcePath": "research/rendered_pages/brochure_pdf_p06.png",
+    "bytes": 3698327
+  },
+  "ref_brochure_p07_masterplan.png": {
+    "localPath": "cinematic-production/references/ref_brochure_p07_masterplan.png",
+    "sourcePath": "research/rendered_pages/brochure_pdf_p07.png",
+    "bytes": 4314916
+  },
+  "ref_brochure_p09_water_spine.png": {
+    "localPath": "cinematic-production/references/ref_brochure_p09_water_spine.png",
+    "sourcePath": "research/rendered_pages/brochure_pdf_p09.png",
+    "bytes": 4942022
+  },
+  "ref_brochure_p10_balcony.png": {
+    "localPath": "cinematic-production/references/ref_brochure_p10_balcony.png",
+    "sourcePath": "research/rendered_pages/brochure_pdf_p10.png",
+    "bytes": 4880605
+  },
+  "ref_brochure_p11_arcade.png": {
+    "localPath": "cinematic-production/references/ref_brochure_p11_arcade.png",
+    "sourcePath": "research/rendered_pages/brochure_pdf_p11.png",
+    "bytes": 4406865
+  },
+  "ref_brochure_p17_social_club.png": {
+    "localPath": "cinematic-production/references/ref_brochure_p17_social_club.png",
+    "sourcePath": "research/rendered_pages/brochure_pdf_p17.png",
+    "bytes": 4512667
+  },
+  "ref_brochure_p19_active_club.png": {
+    "localPath": "cinematic-production/references/ref_brochure_p19_active_club.png",
+    "sourcePath": "research/rendered_pages/brochure_pdf_p19.png",
+    "bytes": 6282787
+  },
+  "ref_brochure_p23_living_dining.png": {
+    "localPath": "cinematic-production/references/ref_brochure_p23_living_dining.png",
+    "sourcePath": "research/rendered_pages/brochure_pdf_p23.png",
+    "bytes": 2767415
+  },
+  "ref_brochure_p24_kitchen.png": {
+    "localPath": "cinematic-production/references/ref_brochure_p24_kitchen.png",
+    "sourcePath": "research/rendered_pages/brochure_pdf_p24.png",
+    "bytes": 2655917
+  },
+  "ref_brochure_p25_master_suite.png": {
+    "localPath": "cinematic-production/references/ref_brochure_p25_master_suite.png",
+    "sourcePath": "research/rendered_pages/brochure_pdf_p25.png",
+    "bytes": 2269553
+  },
+  "ref_brochure_p26_master_bath.png": {
+    "localPath": "cinematic-production/references/ref_brochure_p26_master_bath.png",
+    "sourcePath": "research/rendered_pages/brochure_pdf_p26.png",
+    "bytes": 2481255
+  },
+  "ref_brochure_p29_type3c_plan.png": {
+    "localPath": "cinematic-production/references/ref_brochure_p29_type3c_plan.png",
+    "sourcePath": "research/rendered_pages/brochure_pdf_p29.png",
+    "bytes": 938687
+  },
+  "ref_hrera_site_plan.png": {
+    "localPath": "cinematic-production/references/ref_hrera_site_plan.png",
+    "sourcePath": "research/rendered_pages/hrera/p2_approved_site_plan_p01.png",
+    "bytes": 4735851
+  },
+  "ref_hrera_tower_d_plan.png": {
+    "localPath": "cinematic-production/references/ref_hrera_tower_d_plan.png",
+    "sourcePath": "research/rendered_pages/hrera/p2_tower_d_1_21_p01.png",
+    "bytes": 22454667
+  }
+}

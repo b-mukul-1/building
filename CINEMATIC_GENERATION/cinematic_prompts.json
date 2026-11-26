@@ -268,29 +268,29 @@
       "expectedRawClip": "CINEMATIC_GENERATION/raw_clips/06_landscaped_amenities.mp4",
       "cameraStartThree": {
         "eye": [
-          -24,
-          7.5,
-          4
+          19.0,
+          4.8,
+          -16.0
         ],
         "target": [
-          18,
-          4.5,
-          22
+          -6.0,
+          4.0,
+          24.0
         ],
-        "lens": 24
+        "lens": 22
       },
       "cameraEndThree": {
         "eye": [
-          4,
-          5.2,
-          16
+          11.5,
+          5.8,
+          6.0
         ],
         "target": [
-          -8,
-          12,
-          34
+          -6.0,
+          4.8,
+          32.0
         ],
-        "lens": 24
+        "lens": 21
       },
       "recommendedSettings": {
         "workflow": "Google Flow \u2014 Frames to Video",
@@ -531,16 +531,16 @@
       },
       "cameraEndThree": {
         "eye": [
-          3.35,
-          1.58,
-          -3.75
+          2.55,
+          1.56,
+          -2.55
         ],
         "target": [
-          4.95,
-          1.32,
-          -4.85
+          4.65,
+          1.25,
+          -4.35
         ],
-        "lens": 21
+        "lens": 20
       },
       "recommendedSettings": {
         "workflow": "Google Flow \u2014 Frames to Video",

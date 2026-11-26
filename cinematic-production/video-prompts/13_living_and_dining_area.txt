@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 13: LIVING AND DINING AREA
+==============================================================================
+Incoming Continuity: 12_living_room_entry natural walk-in continuity.
+Outgoing Continuity: 14_kitchen pivoting smoothly into the matte taupe and Calacatta kitchen corridor.
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Calm interior pan-and-dolly gliding beside the dining table toward the western Kitchen portal.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

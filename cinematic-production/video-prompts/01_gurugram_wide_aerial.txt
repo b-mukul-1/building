@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 01: GURUGRAM WIDE AERIAL
+==============================================================================
+Incoming Continuity: Opening aerial establishing shot above Gurugram plains & Aravalli ridge.
+Outgoing Continuity: 02_sector59_neighbourhood (glides down Golf Course Extension Road corridor).
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Slow majestic aerial drone descent moving forward from wide Gurugram city scale toward Sector 59 along Golf Course Extension Road, connecting Scene 01 seamlessly into Scene 02 under consistent afternoon sun azimuth 228 deg.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

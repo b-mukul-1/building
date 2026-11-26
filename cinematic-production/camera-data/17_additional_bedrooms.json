@@ -1,0 +1,297 @@
+{
+  "sceneNumber": "17",
+  "slug": "additional_bedrooms",
+  "title": "Additional Bedrooms",
+  "isHeroValidation": false,
+  "heroLabel": null,
+  "blendMode": "interior_3c_enclosed",
+  "continuity": {
+    "transitionFrom": "16_master_bedroom showing secondary guest bedroom comfort (Bedroom 2, 15'1\" x 11'2\").",
+    "transitionTo": "18_bathroom stepping into the Master Dressing & Stone Bathroom."
+  },
+  "cameras": {
+    "desktop": {
+      "orientation": "desktop",
+      "resolution": [
+        1600,
+        900
+      ],
+      "aspectRatio": "16:9",
+      "positionThreeYUp": [
+        3.88,
+        1.46,
+        -0.75
+      ],
+      "positionBlenderZUp": [
+        3.88,
+        0.75,
+        1.46
+      ],
+      "targetThreeYUp": [
+        6.45,
+        1.18,
+        -0.95
+      ],
+      "targetBlenderZUp": [
+        6.45,
+        0.95,
+        1.18
+      ],
+      "rotationEulerRad": [
+        1.462599,
+        0.0,
+        -1.493132
+      ],
+      "rotationEulerDeg": [
+        83.801,
+        0.0,
+        -85.55
+      ],
+      "quaternionWXYZ": [
+        0.54634,
+        0.49021,
+        -0.453543,
+        -0.505475
+      ],
+      "focalLengthMm": 21.0,
+      "sensorFit": "HORIZONTAL",
+      "sensorSizeMm": [
+        36.0,
+        20.25
+      ],
+      "fovDeg": {
+        "horizontal": 81.203,
+        "vertical": 51.481,
+        "diagonal": 89.043
+      }
+    },
+    "portrait": {
+      "orientation": "portrait",
+      "resolution": [
+        900,
+        1600
+      ],
+      "aspectRatio": "9:16",
+      "positionThreeYUp": [
+        3.85,
+        1.46,
+        -0.78
+      ],
+      "positionBlenderZUp": [
+        3.85,
+        0.78,
+        1.46
+      ],
+      "targetThreeYUp": [
+        6.45,
+        1.24,
+        -0.95
+      ],
+      "targetBlenderZUp": [
+        6.45,
+        0.95,
+        1.24
+      ],
+      "rotationEulerRad": [
+        1.486561,
+        -0.0,
+        -1.505505
+      ],
+      "rotationEulerDeg": [
+        85.174,
+        -0.0,
+        -86.259
+      ],
+      "quaternionWXYZ": [
+        0.537324,
+        0.493867,
+        -0.462631,
+        -0.503339
+      ],
+      "focalLengthMm": 19.0,
+      "sensorFit": "VERTICAL",
+      "sensorSizeMm": [
+        20.25,
+        36.0
+      ],
+      "fovDeg": {
+        "horizontal": 56.106,
+        "vertical": 86.904,
+        "diagonal": 94.772
+      }
+    }
+  },
+  "lighting": {
+    "preset": "afternoon",
+    "mood": "daylight",
+    "hdriFile": "kloofendal_43d_clear_puresky_1k.hdr",
+    "worldStrength": 0.92,
+    "exposure": -0.78,
+    "sunElevationDeg": 29.0,
+    "sunAzimuthDeg": 228.0,
+    "sunEnergy": 4.2,
+    "sunColor": [
+      1.0,
+      0.94,
+      0.86
+    ],
+    "sunDirectionBlenderZUp": [
+      -0.64997,
+      -0.58523,
+      0.48481
+    ],
+    "sunDirectionThreeYUp": [
+      -0.64997,
+      0.48481,
+      0.58523
+    ]
+  },
+  "mistRangeMeters": [
+    0.6,
+    6.5
+  ],
+  "architecturalGeometryIdentifiers": [
+    "Apt3C_Ceiling",
+    "Apt3C_Furniture",
+    "Apt3C_Flooring",
+    "Apt3C_Openings",
+    "Room:bedroom_2"
+  ],
+  "semanticMaterialSegmentationClasses": [
+    {
+      "id": 0,
+      "label": "Sky / Background",
+      "rgbMask": [
+        0.02,
+        0.02,
+        0.03
+      ]
+    },
+    {
+      "id": 1,
+      "label": "Terrain / Earth",
+      "rgbMask": [
+        0.36,
+        0.34,
+        0.24
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Asphalt / Roads",
+      "rgbMask": [
+        0.2,
+        0.22,
+        0.25
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Vegetation / Lawns / Palms",
+      "rgbMask": [
+        0.2,
+        0.68,
+        0.28
+      ]
+    },
+    {
+      "id": 4,
+      "label": "Water / Pools / Waterfall",
+      "rgbMask": [
+        0.1,
+        0.74,
+        0.86
+      ]
+    },
+    {
+      "id": 5,
+      "label": "Architectural Plaster / Walls / Ceilings",
+      "rgbMask": [
+        0.94,
+        0.92,
+        0.88
+      ]
+    },
+    {
+      "id": 6,
+      "label": "Natural Stone / Travertine / Marble",
+      "rgbMask": [
+        0.85,
+        0.73,
+        0.48
+      ]
+    },
+    {
+      "id": 7,
+      "label": "Architectural Glazing / Mirrors",
+      "rgbMask": [
+        0.32,
+        0.56,
+        0.92
+      ]
+    },
+    {
+      "id": 8,
+      "label": "Timber / Walnut / Oak / GRC Fins",
+      "rgbMask": [
+        0.58,
+        0.32,
+        0.16
+      ]
+    },
+    {
+      "id": 9,
+      "label": "Upholstery / Rugs / Bedding / Drapery",
+      "rgbMask": [
+        0.76,
+        0.52,
+        0.86
+      ]
+    },
+    {
+      "id": 10,
+      "label": "Metals / Fixtures / Luminaires",
+      "rgbMask": [
+        0.95,
+        0.42,
+        0.3
+      ]
+    },
+    {
+      "id": 11,
+      "label": "Surrounding Sector 59 / City Massing",
+      "rgbMask": [
+        0.52,
+        0.54,
+        0.58
+      ]
+    }
+  ],
+  "activeMaterialPassIndicesCount": 49,
+  "references": [
+    "cinematic-production/references/ref_brochure_p25_master_suite.png",
+    "cinematic-production/references/ref_brochure_p29_type3c_plan.png"
+  ],
+  "provenance": {
+    "verifiedFacts": "Verified property geometry & context: 7.782-acre parcel boundary (HRERA A-01), 5 towers (E/A/D/B/C) floor counts (S+31/S+31/S+30/S+33/S+30) per DTCP OCs, Copernicus DEM GLO-90 site datum (244.0 m AMSL), OpenStreetMap Sector 59 arterials & 1,568 building footprints, and Type 3C room dimensions from HRERA A-32/A-40 & Brochure p.29 (2,595 sq ft super / 1,432 sq ft carpet / 303 sq ft balcony).",
+    "approximateElements": "Approximate / procedural demonstration elements: indicative designer furniture silhouettes, fluted walnut millwork & cove lighting, stone/oak/linen surface finishes, non-structural accessories, and extrapolated exterior window horizon at +64 m floor height."
+  },
+  "outputs": {
+    "desktop": {
+      "keyframe": "cinematic-production/keyframes/17_additional_bedrooms_desktop.png",
+      "bytes": 1274921,
+      "depthMap": "cinematic-production/depth-maps/17_additional_bedrooms_desktop_depth.png",
+      "materialMask": "cinematic-production/depth-maps/17_additional_bedrooms_desktop_mask.png"
+    },
+    "portrait": {
+      "keyframe": "cinematic-production/keyframes/17_additional_bedrooms_portrait.png",
+      "bytes": 1288096,
+      "depthMap": "cinematic-production/depth-maps/17_additional_bedrooms_portrait_depth.png",
+      "materialMask": "cinematic-production/depth-maps/17_additional_bedrooms_portrait_mask.png"
+    }
+  },
+  "prompts": {
+    "enhancementPrompt": "cinematic-production/enhancement-prompts/17_additional_bedrooms.txt",
+    "videoPrompt": "cinematic-production/video-prompts/17_additional_bedrooms.txt"
+  }
+}

@@ -25,6 +25,8 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import MODELS_SOURCE_DIR, RENDERS_DIR, REPO_ROOT
+from apartment_builder import append_outdoor_window_horizon
+from materials import setup_hdri_world_and_compositor
 
 
 def _three_to_blender_xz(x: float, z_three: float) -> tuple[float, float]:
@@ -88,20 +90,11 @@ def _setup_lighting(time_of_day: str, include_interior_lights: bool = True) -> N
     scene.view_settings.exposure = p["exposure"]
 
     if time_of_day == "nighttime":
-        bg.inputs["Color"].default_value = (0.015, 0.022, 0.045, 1.0)
-        bg.inputs["Strength"].default_value = 0.25
-        nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
+        setup_hdri_world_and_compositor(scene, mood="twilight", sun_elev_deg=2.0, sun_az_deg=260.0, exposure=-0.85)
+    elif time_of_day == "sunset":
+        setup_hdri_world_and_compositor(scene, mood="sunset", sun_elev_deg=9.5, sun_az_deg=256.0, exposure=-0.50)
     else:
-        bg.inputs["Strength"].default_value = p["sky_strength"]
-        sky = nt.nodes.new("ShaderNodeTexSky")
-        avail = [i.identifier for i in sky.bl_rna.properties["sky_type"].enum_items]
-        sky.sky_type = "MULTIPLE_SCATTERING" if "MULTIPLE_SCATTERING" in avail else "PREETHAM"
-        if hasattr(sky, "sun_elevation"):
-            sky.sun_elevation = math.radians(max(1.0, p["sun_elev"]))
-        if hasattr(sky, "sun_rotation"):
-            sky.sun_rotation = math.radians(p["sun_rot"])
-        nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
-        nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
+        setup_hdri_world_and_compositor(scene, mood=time_of_day, sun_elev_deg=p["sun_elev"], sun_az_deg=p["sun_rot"], exposure=p["exposure"])
 
     sun_data = bpy.data.lights.new("WT_Sun", type="SUN")
     sun_data.energy = p["sun_energy"]
@@ -132,6 +125,8 @@ def _setup_lighting(time_of_day: str, include_interior_lights: bool = True) -> N
             lo = bpy.data.objects.new(lname, ld)
             bx, by = _three_to_blender_xz(three_loc[0], three_loc[2])
             lo.location = (bx, by, three_loc[1])
+            lo.visible_glossy = False
+            lo.visible_transmission = False
             scene.collection.objects.link(lo)
 
 
@@ -185,6 +180,7 @@ def render_walkthrough_frames(samples: int = 24) -> list[dict]:
 
     # Part A: Interior & Dollhouse-to-Eye-Level Walkthrough Frames from elevate_apartment_3c.blend
     bpy.ops.wm.open_mainfile(filepath=str(apt_blend))
+    append_outdoor_window_horizon()
     cam_obj = _configure_cycles(samples=samples)
     ceil_obj = bpy.data.objects.get("Apt3C_Ceiling")
 

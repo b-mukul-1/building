@@ -38,7 +38,7 @@ export function CameraRig() {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const tweenRef = useRef<gsap.core.Tween | null>(null);
   const userInterruptedRef = useRef(false);
-  const { camera, size } = useThree();
+  const { camera, size, invalidate } = useThree();
 
   const tower = useElevateStore((s) => s.tower);
   const floor = useElevateStore((s) => s.floor);
@@ -81,7 +81,7 @@ export function CameraRig() {
   };
 
   // Continuous 7-stage descent interpolation while journeyProgress < 0.93
-  useFrame((_, delta) => {
+  useFrame((frameState, delta) => {
     const controls = controlsRef.current;
     if (!controls) return;
     const state = useElevateStore.getState();
@@ -101,11 +101,13 @@ export function CameraRig() {
     const portraitBoost = aspect < 0.9 ? (0.9 - aspect) * 24 : 0;
     const targetFov = 38 + stage6Factor * 4 + portraitBoost;
     const persp = camera as THREE.PerspectiveCamera;
+    let needsMoreFrames = false;
     if (persp.isPerspectiveCamera && Math.abs(persp.fov - targetFov) > 0.08) {
       persp.fov = state.reducedMotion
         ? targetFov
         : THREE.MathUtils.damp(persp.fov, targetFov, 7, Math.min(delta, 0.05));
       persp.updateProjectionMatrix();
+      needsMoreFrames = Math.abs(persp.fov - targetFov) > 0.08;
     }
 
     if (state.reducedMotion) {
@@ -121,6 +123,16 @@ export function CameraRig() {
       controls.target.y = THREE.MathUtils.damp(controls.target.y, scratchTarget.y, 8, dt);
       controls.target.z = THREE.MathUtils.damp(controls.target.z, scratchTarget.z, 8, dt);
       controls.update();
+      if (
+        camera.position.distanceTo(scratchCam) > 0.04 ||
+        controls.target.distanceTo(scratchTarget) > 0.04
+      ) {
+        needsMoreFrames = true;
+      }
+    }
+
+    if (needsMoreFrames) {
+      frameState.invalidate();
     }
   });
 
@@ -198,10 +210,34 @@ export function CameraRig() {
       nextPos = [175 * distanceScale, 155 * distanceScale, 210 * distanceScale];
     }
 
+    // Center hero architecture inside clear left open frame beside floating 312px desktop dock
+    if (size.width >= 960) {
+      const fwd = new THREE.Vector3(
+        nextTarget[0] - nextPos[0],
+        0,
+        nextTarget[2] - nextPos[2],
+      ).normalize();
+      if (fwd.lengthSq() > 0.01) {
+        const screenRight = new THREE.Vector3(-fwd.z, 0, fwd.x).normalize();
+        const rightShift = cameraMode === 'extracted' ? 5.5 : cameraMode === 'tower' ? 9.5 : 18.0;
+        nextTarget = [
+          nextTarget[0] + screenRight.x * rightShift,
+          nextTarget[1],
+          nextTarget[2] + screenRight.z * rightShift,
+        ];
+        nextPos = [
+          nextPos[0] + screenRight.x * rightShift,
+          nextPos[1],
+          nextPos[2] + screenRight.z * rightShift,
+        ];
+      }
+    }
+
     if (reducedMotion) {
       camera.position.set(...nextPos);
       controls.target.set(...nextTarget);
       controls.update();
+      invalidate();
       return;
     }
 
@@ -227,16 +263,18 @@ export function CameraRig() {
         camera.position.set(proxy.cx, proxy.cy, proxy.cz);
         controls.target.set(proxy.tx, proxy.ty, proxy.tz);
         controls.update();
+        invalidate();
       },
       onComplete: () => {
         tweenRef.current = null;
+        invalidate();
       },
     });
 
     return () => {
       killActiveTween();
     };
-  }, [isExplore, camera, cameraMode, floor, floorExtracted, reducedMotion, resetCounter, size.width, tower]);
+  }, [isExplore, camera, cameraMode, floor, floorExtracted, reducedMotion, resetCounter, size.width, tower, invalidate]);
 
   return (
     <OrbitControls

@@ -1,0 +1,17 @@
+ELEVATE CINEMATIC PRODUCTION — AI ENHANCEMENT PROMPT · SCENE 20: PANORAMIC BALCONY VIEW
+==============================================================================
+Hero Validation Frame: No
+Locked Geometries: Tower_A, TW_A_F18, Tower_B, Tower_C, Tower_D, WaterSpine_And_ActiveClub, Sector59_Buildings
+Desktop Ref: cinematic-production/keyframes/20_panoramic_balcony_view_desktop.png
+Portrait Ref: cinematic-production/keyframes/20_panoramic_balcony_view_portrait.png
+Depth Map Guidance: cinematic-production/depth-maps/20_panoramic_balcony_view_desktop_depth.png
+Segmentation Mask: cinematic-production/depth-maps/20_panoramic_balcony_view_desktop_mask.png
+Primary References: ref_brochure_p10_balcony.png, ref_brochure_p09_water_spine.png
+
+PROMPT:
+Sun-washed late-afternoon elevated architectural view from Elevate Tower A 18th-floor glass balcony (+67.6m) overlooking the 47.95m turquoise Central Water Spine, Active Club lap pool, Royal Palm avenues, symmetrical Tower C twin-wing facade, and authentic Sector 59 low-rise Gurugram horizon. Keep glass balustrade reflections natural without inventing coastal or downtown skyscrapers.
+
+STRICT ARCHITECTURAL GUARDRAILS:
+- Verified property geometry & context: 7.782-acre parcel boundary (HRERA A-01), 5 towers (E/A/D/B/C) floor counts (S+31/S+31/S+30/S+33/S+30) per DTCP OCs, Copernicus DEM GLO-90 site datum (244.0 m AMSL), OpenStreetMap Sector 59 arterials & 1,568 building footprints, and Type 3C room dimensions from HRERA A-32/A-40 & Brochure p.29 (2,595 sq ft super / 1,432 sq ft carpet / 303 sq ft balcony).
+- Approximate / procedural demonstration elements: facade window mullions, courtyard paver tiling, landscaped foliage species placement, surrounding OSM uniform extrusions without facade photos, and Phase I Towers A/B typical wing arrangement derived from Brochure p.27 (2018 CAD pending).
+- Maintain locked perspective, camera lens (19.0mm desktop / 17.5mm portrait), sun azimuth 238.0 deg / elevation 16.0 deg (sunset), and edge fidelity matching depth & segmentation maps.

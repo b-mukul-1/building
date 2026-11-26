@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 07: TOWER FACADE FROM GROUND LEVEL
+==============================================================================
+Incoming Continuity: 06_central_landscaped_water_spine panning upward from courtyard paving.
+Outgoing Continuity: 08_selected_tower_exterior ascending smoothly to focus full Tower A elevation.
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Continuous upward tilting drone ascent rising from courtyard level up the tower exterior to inspect Tower A's full 31-story massing.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "view_01_aerial_master",
+    "file": "cinematic/renders/views/view_01_aerial_master.png",
+    "seconds": 8.73
+  },
+  {
+    "id": "view_02_water_spine_tower_c",
+    "file": "cinematic/renders/views/view_02_water_spine_tower_c.png",
+    "seconds": 15.8
+  },
+  {
+    "id": "view_03_balcony_courtyard",
+    "file": "cinematic/renders/views/view_03_balcony_courtyard.png",
+    "seconds": 17.07
+  },
+  {
+    "id": "view_04_colonnaded_arcade",
+    "file": "cinematic/renders/views/view_04_colonnaded_arcade.png",
+    "seconds": 13.95
+  },
+  {
+    "id": "view_05_active_club_waterfall",
+    "file": "cinematic/renders/views/view_05_active_club_waterfall.png",
+    "seconds": 14.99
+  },
+  {
+    "id": "view_06_north_arrival_crowns",
+    "file": "cinematic/renders/views/view_06_north_arrival_crowns.png",
+    "seconds": 9.59
+  }
+]

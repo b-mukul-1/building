@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 10: EXTRACTED APARTMENT ARCHITECTURAL MODEL
+==============================================================================
+Incoming Continuity: 09_selected_floor_perspective zooming onto isolated Type 3C structural layout.
+Outgoing Continuity: 11_furnished_apartment_dollhouse locked camera match-cut populating all rooms with fittings, stone/wood finishes, and furniture.
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Exact locked-camera architectural assembly sequence where kitchen islands, stone counters, oak cabinetry, drapes, and bespoke furniture glide smoothly into the shell (Match-Cut Scene 10 -> Scene 11).
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

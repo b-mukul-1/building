@@ -1,0 +1,17 @@
+ELEVATE CINEMATIC PRODUCTION — AI ENHANCEMENT PROMPT · SCENE 21: EVENING RESIDENCE
+==============================================================================
+Hero Validation Frame: No
+Locked Geometries: Tower_A, Tower_B, Tower_C, Tower_D, Tower_E, SocialClub_And_Arcade, WaterSpine_And_ActiveClub, Sector59_Buildings
+Desktop Ref: cinematic-production/keyframes/21_evening_residence_desktop.png
+Portrait Ref: cinematic-production/keyframes/21_evening_residence_portrait.png
+Depth Map Guidance: cinematic-production/depth-maps/21_evening_residence_desktop_depth.png
+Segmentation Mask: cinematic-production/depth-maps/21_evening_residence_desktop_mask.png
+Primary References: ref_brochure_p06_aerial.png, ref_brochure_p17_social_club.png
+
+PROMPT:
+Quiet luxury blue-hour architectural twilight photograph of Conscient Hines Elevate (Sector 59, Gurugram) under crisp dusk sky. Maintain exact five-tower geometry, varied warm amber lit residential window panes (realistic selective occupancy across blue-tinted dark glass), warm travertine stilt colonnade glow, shimmering courtyard pool reflections, and dark Sector 59 evening context.
+
+STRICT ARCHITECTURAL GUARDRAILS:
+- Verified property geometry & context: 7.782-acre parcel boundary (HRERA A-01), 5 towers (E/A/D/B/C) floor counts (S+31/S+31/S+30/S+33/S+30) per DTCP OCs, Copernicus DEM GLO-90 site datum (244.0 m AMSL), OpenStreetMap Sector 59 arterials & 1,568 building footprints, and Type 3C room dimensions from HRERA A-32/A-40 & Brochure p.29 (2,595 sq ft super / 1,432 sq ft carpet / 303 sq ft balcony).
+- Approximate / procedural demonstration elements: facade window mullions, courtyard paver tiling, landscaped foliage species placement, surrounding OSM uniform extrusions without facade photos, and Phase I Towers A/B typical wing arrangement derived from Brochure p.27 (2018 CAD pending).
+- Maintain locked perspective, camera lens (24.0mm desktop / 21.0mm portrait), sun azimuth 248.0 deg / elevation 7.5 deg (twilight), and edge fidelity matching depth & segmentation maps.

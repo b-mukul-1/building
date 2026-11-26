@@ -32,6 +32,7 @@ const STAGE_SHORT_NAMES = [
 export function ExploreStage() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [copied, setCopied] = useState(false);
+  const [panelCollapsed, setPanelCollapsed] = useState(false);
 
   const selectedTower = useElevateStore((s) => s.tower);
   const floor = useElevateStore((s) => s.floor);
@@ -71,28 +72,46 @@ export function ExploreStage() {
     [selectedTower, floor],
   );
 
+  const urlGuardActiveRef = useRef<boolean>(
+    typeof window !== 'undefined' &&
+      (window.location.search.includes('spread=') || window.location.search.includes('cam=extracted')),
+  );
+
   // Bidirectional deterministic scroll handler:
   // 0..DESCENT_END_SCROLL_FRAC -> 7-stage city descent (journeyProgress 0..1)
   // DESCENT_END_SCROLL_FRAC..1 -> forward & reverse floor disassembly transform (spread 0..1)
   useEffect(() => {
     let prevScrollY = window.scrollY;
     const mountedAt = performance.now();
+    let userWheelTouched = false;
+
+    const markUserScroll = () => {
+      userWheelTouched = true;
+      urlGuardActiveRef.current = false;
+    };
 
     const syncFromScroll = () => {
       if (reducedMotion || !webglAvailable || !sectionRef.current) return;
       const curY = window.scrollY;
-      // Ignore browser automatic scroll-restoration firing right on reload without user delta
-      if (performance.now() - mountedAt < 250 && Math.abs(curY - prevScrollY) < 2) {
+      // Ignore browser automatic scroll-restoration firing on reload without user scroll input
+      if (!userWheelTouched && urlGuardActiveRef.current) {
+        if (Math.abs(curY - prevScrollY) < 2 || performance.now() - mountedAt < 3000) {
+          prevScrollY = curY;
+          return;
+        }
+      }
+      if (!userWheelTouched && performance.now() - mountedAt < 1200) {
+        prevScrollY = curY;
         return;
       }
       if (Math.abs(curY - prevScrollY) < 1) return;
       prevScrollY = curY;
 
       const rect = sectionRef.current.getBoundingClientRect();
-      const denom = rect.height - window.innerHeight + 58;
+      const denom = rect.height - window.innerHeight + 50;
       if (denom <= 40) return;
 
-      const raw = (58 - rect.top) / denom;
+      const raw = (50 - rect.top) / denom;
       const clampedScroll = Math.max(0, Math.min(1, raw));
       const compact = window.innerWidth < 820;
 
@@ -115,9 +134,13 @@ export function ExploreStage() {
       }
     };
 
+    window.addEventListener('wheel', markUserScroll, { passive: true });
+    window.addEventListener('touchmove', markUserScroll, { passive: true });
     window.addEventListener('scroll', syncFromScroll, { passive: true });
     window.addEventListener('resize', syncFromScroll, { passive: true });
     return () => {
+      window.removeEventListener('wheel', markUserScroll);
+      window.removeEventListener('touchmove', markUserScroll);
       window.removeEventListener('scroll', syncFromScroll);
       window.removeEventListener('resize', syncFromScroll);
     };
@@ -401,23 +424,51 @@ export function ExploreStage() {
           </div>
         )}
 
+        {isExplore && panelCollapsed && (
+          <button
+            type="button"
+            id="reopen-explore-dock-btn"
+            className="dock-reopen-pill"
+            onClick={() => setPanelCollapsed(false)}
+          >
+            Studio Controls ⊞
+          </button>
+        )}
+
         {/* Stage 7: Signature Interactive Tower & Floor Exploration Studio */}
         <aside
-          className={isExplore ? 'control-aside control-aside-open' : 'control-aside'}
+          className={
+            isExplore
+              ? panelCollapsed
+                ? 'control-aside control-aside-open control-aside-collapsed'
+                : 'control-aside control-aside-open'
+              : 'control-aside'
+          }
           aria-label="Tower and floor controls"
-          aria-hidden={!isExplore}
+          aria-hidden={!isExplore || panelCollapsed}
         >
           <div className="aside-top-row">
             <div className="eyebrow">07 / {modeSummary}</div>
-            {webglAvailable && !reducedMotion && (
+            <div className="aside-top-actions">
+              {webglAvailable && !reducedMotion && (
+                <button
+                  type="button"
+                  className="ghost revisit-btn"
+                  onClick={() => jumpToStage(1)}
+                >
+                  ↑ Stages 1–6
+                </button>
+              )}
               <button
                 type="button"
-                className="ghost revisit-btn"
-                onClick={() => jumpToStage(1)}
+                id="toggle-explore-dock-btn"
+                className="dock-collapse-btn"
+                aria-expanded={!panelCollapsed}
+                onClick={() => setPanelCollapsed(true)}
               >
-                ↑ Replay aerial descent
+                Hide ✕
               </button>
-            )}
+            </div>
           </div>
 
           <h2 id="stage-heading">
@@ -630,7 +681,14 @@ export function ExploreStage() {
           </div>
 
           <div className="action-row">
-            <button type="button" id="reset-view" onClick={() => playCollapseSequence('master')}>
+            <button
+              type="button"
+              id="reset-view"
+              onClick={() => {
+                urlGuardActiveRef.current = false;
+                playCollapseSequence('master');
+              }}
+            >
               Return to master plan
             </button>
             <button type="button" className="ghost" onClick={handleCopyShareLink}>
@@ -649,7 +707,7 @@ export function ExploreStage() {
           </p>
         </aside>
 
-        <div className={isExplore ? 'stage-hud stage-hud-split' : 'stage-hud'}>
+        <div className={isExplore && !panelCollapsed ? 'stage-hud stage-hud-split' : 'stage-hud'}>
           <div className="stage-label" id="stage-label">
             {isExplore ? (
               <>

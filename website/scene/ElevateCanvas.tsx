@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { useEffect, useRef } from 'react';
+import { Canvas, useThree } from '@react-three/fiber';
 import { useElevateStore } from '../store/useElevateStore';
 import { WebGLFallback } from '../components/WebGLFallback';
 import { CameraRig } from './CameraRig';
@@ -23,9 +23,22 @@ export function detectWebGLSupport(): boolean {
   }
 }
 
+function ElevateDemandInvalidator() {
+  const { invalidate } = useThree();
+  const sig = useElevateStore(
+    (s) =>
+      `${s.tower}|${s.floor}|${s.spread.toFixed(4)}|${s.slotIndex ?? ''}|${s.hoveredUnitIndex ?? ''}|${s.cameraMode}|${s.lightingMode}|${s.modelLod}|${s.journeyProgress.toFixed(4)}|${s.activeStage}|${s.resetCounter}|${s.floorExtracted ? 1 : 0}|${s.cityLoaded ? 1 : 0}|${s.sector59Loaded ? 1 : 0}|${s.modelSource}`,
+  );
+
+  useEffect(() => {
+    invalidate();
+  }, [sig, invalidate]);
+
+  return null;
+}
+
 export function ElevateCanvas() {
   const wrapRef = useRef<HTMLDivElement | null>(null);
-  const [inView, setInView] = useState(true);
   const webglAvailable = useElevateStore((s) => s.webglAvailable);
   const setWebglAvailable = useElevateStore((s) => s.setWebglAvailable);
 
@@ -35,19 +48,6 @@ export function ElevateCanvas() {
     setWebglAvailable(detectWebGLSupport());
   }, [setWebglAvailable]);
 
-  useEffect(() => {
-    const el = wrapRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]) setInView(entries[0].isIntersecting);
-      },
-      { rootMargin: '120px 0px' },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
   if (!webglAvailable) {
     return <WebGLFallback />;
   }
@@ -56,12 +56,17 @@ export function ElevateCanvas() {
     <div ref={wrapRef} style={{ width: '100%', height: '100%' }}>
       <Canvas
         aria-label="Multiscale interactive 3D journey from Gurugram to Conscient Hines Elevate"
-        frameloop={inView ? 'always' : 'demand'}
-        dpr={[1, 1.6]}
+        frameloop="demand"
+        dpr={[1, 1.5]}
         camera={{ fov: 38, near: 1.5, far: 18000, position: [-1120, 680, 1720] }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
       >
-        <StudioEnvironment mood={lightingMode === 'dusk' ? 'dusk' : 'daylight'} intensity={0.78} />
+        <ElevateDemandInvalidator />
+        <StudioEnvironment
+          mood={lightingMode === 'dusk' ? 'dusk' : 'daylight'}
+          intensity={lightingMode === 'dusk' ? 0.65 : 0.85}
+          applyBackground
+        />
         <LightingRig />
         <GeoEnvironmentScene />
         <MasterPlanScene />

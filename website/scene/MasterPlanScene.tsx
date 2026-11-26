@@ -1,6 +1,6 @@
 import { Component, Suspense, useDeferredValue, useEffect, useMemo, useRef } from 'react';
 import type { ReactNode } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import type { ThreeEvent } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
@@ -16,6 +16,7 @@ import {
   LIGHTING_PROFILES,
   STUDIO_MATERIALS,
 } from './materials';
+import { applyExteriorPBRMaterials } from './masterMaterialEngine';
 
 const LOD_MODEL_PATHS: Record<ModelLod, string> = {
   detailed: '/assets/models/elevate_master_detailed.glb',
@@ -58,6 +59,9 @@ function createMaterialPools(entries: FloorEntry[]): MaterialPools {
       if (!illuminatedMap.has(key)) {
         const illum = orig.clone() as THREE.MeshStandardMaterial;
         if ('emissive' in illum) {
+          if (illum.name === 'Mat_ArchGlass') {
+            illum.emissiveMap = null;
+          }
           illum.emissive = WARM_GLOW_COLOR.clone();
           illum.emissiveIntensity = 0.28;
         }
@@ -85,7 +89,7 @@ function createMaterialPools(entries: FloorEntry[]): MaterialPools {
 }
 
 function useFloorAnimation(entries: FloorEntry[], pools: MaterialPools) {
-  useFrame((_, delta) => {
+  useFrame((frameState, delta) => {
     const dt = Math.min(delta, 0.05);
     const state = useElevateStore.getState();
     const selectedTower = state.tower;
@@ -93,6 +97,7 @@ function useFloorAnimation(entries: FloorEntry[], pools: MaterialPools) {
     const spread = state.spread;
     const reducedMotion = state.reducedMotion;
     const isDissolved = spread > 0.04;
+    let needsMoreFrames = false;
 
     // Fade opacities driven cleanly by disassembly spread
     const targetSameTowerOpacity = Math.max(0.16, 1.0 - spread * 0.84);
@@ -105,6 +110,9 @@ function useFloorAnimation(entries: FloorEntry[], pools: MaterialPools) {
         ? targetSameTowerOpacity
         : THREE.MathUtils.damp(std.opacity, targetSameTowerOpacity, 10, dt);
       std.depthWrite = std.opacity > 0.85;
+      if (!reducedMotion && Math.abs(std.opacity - targetSameTowerOpacity) > 0.002) {
+        needsMoreFrames = true;
+      }
     }
 
     for (const mat of pools.fadedOtherTowerMap.values()) {
@@ -113,6 +121,9 @@ function useFloorAnimation(entries: FloorEntry[], pools: MaterialPools) {
         ? targetOtherTowerOpacity
         : THREE.MathUtils.damp(std.opacity, targetOtherTowerOpacity, 10, dt);
       std.depthWrite = std.opacity > 0.85;
+      if (!reducedMotion && Math.abs(std.opacity - targetOtherTowerOpacity) > 0.002) {
+        needsMoreFrames = true;
+      }
     }
 
     for (const mat of pools.illuminatedMap.values()) {
@@ -121,6 +132,9 @@ function useFloorAnimation(entries: FloorEntry[], pools: MaterialPools) {
         std.emissiveIntensity = reducedMotion
           ? targetEmissiveIntensity
           : THREE.MathUtils.damp(std.emissiveIntensity, targetEmissiveIntensity, 10, dt);
+        if (!reducedMotion && Math.abs(std.emissiveIntensity - targetEmissiveIntensity) > 0.003) {
+          needsMoreFrames = true;
+        }
       }
     }
 
@@ -154,6 +168,13 @@ function useFloorAnimation(entries: FloorEntry[], pools: MaterialPools) {
         entry.group.position.x = THREE.MathUtils.damp(entry.group.position.x, targetX, 9, dt);
         entry.group.position.y = THREE.MathUtils.damp(entry.group.position.y, targetY, 9, dt);
         entry.group.position.z = THREE.MathUtils.damp(entry.group.position.z, targetZ, 9, dt);
+        if (
+          Math.abs(entry.group.position.x - targetX) > 0.01 ||
+          Math.abs(entry.group.position.y - targetY) > 0.01 ||
+          Math.abs(entry.group.position.z - targetZ) > 0.01
+        ) {
+          needsMoreFrames = true;
+        }
       }
 
       for (const mesh of entry.meshes) {
@@ -169,6 +190,10 @@ function useFloorAnimation(entries: FloorEntry[], pools: MaterialPools) {
           mesh.material = orig;
         }
       }
+    }
+
+    if (needsMoreFrames) {
+      frameState.invalidate();
     }
   });
 }
@@ -213,9 +238,11 @@ function usePickHandler() {
 }
 
 function BlenderMasterPlan() {
+  const { invalidate } = useThree();
   const modelLod = useElevateStore((s) => s.modelLod);
   const deferredLod = useDeferredValue(modelLod);
   const sector59Loaded = useElevateStore((s) => s.sector59Loaded);
+  const lightingMode = useElevateStore((s) => s.lightingMode);
   const gltf = useGLTF(LOD_MODEL_PATHS[deferredLod]);
   const setModelSource = useElevateStore((s) => s.setModelSource);
   const { onPointerOver, onPointerOut, onPointerDown, onPointerUp } = usePickHandler();
@@ -280,6 +307,31 @@ function BlenderMasterPlan() {
       horizonObj.visible = !sector59Loaded;
     }
   }, [horizonObj, sector59Loaded]);
+
+  useEffect(() => {
+    applyExteriorPBRMaterials(clonedScene, lightingMode, invalidate);
+    const isDusk = lightingMode === 'dusk';
+    for (const entry of floorEntries) {
+      for (const mesh of entry.meshes) {
+        const orig = mesh.userData.originalMaterial as THREE.MeshStandardMaterial | undefined;
+        if (orig && orig.name === 'Mat_ArchGlass') {
+          if (isDusk) {
+            orig.emissive.set('#ffc884');
+            orig.emissiveIntensity = 1.35;
+            orig.color.set('#8ba2b4');
+          } else {
+            orig.map = null;
+            orig.emissiveMap = null;
+            orig.emissive.set('#58758a');
+            orig.emissiveIntensity = 0.24;
+            orig.color.set('#9cb6c9');
+          }
+          orig.needsUpdate = true;
+        }
+      }
+    }
+    invalidate();
+  }, [clonedScene, floorEntries, lightingMode, invalidate]);
 
   useEffect(() => {
     setModelSource(floorEntries.length > 0 ? 'blender-glb' : 'procedural-fallback');
@@ -475,7 +527,6 @@ export function LightingRig() {
 
   return (
     <>
-      <color attach="background" args={[profile.background]} />
       <fog ref={fogRef} attach="fog" args={[profile.fogColor, 2400, 11500]} />
       <ambientLight intensity={0.44} />
       <hemisphereLight

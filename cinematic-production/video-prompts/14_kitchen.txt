@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 14: KITCHEN
+==============================================================================
+Incoming Continuity: 13_living_and_dining_area looking west into the kitchen corridor.
+Outgoing Continuity: 15_lounge returning across the central living gallery into the eastern Family Lounge.
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Smooth linear slider shot peering down the dual marble kitchen counters before gliding back across to the sunlit Family Lounge.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

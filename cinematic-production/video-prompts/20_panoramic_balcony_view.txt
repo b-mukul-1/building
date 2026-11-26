@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 20: PANORAMIC BALCONY VIEW
+==============================================================================
+Incoming Continuity: 19_balcony_entrance seamless step onto Tower A Level 18 terrace.
+Outgoing Continuity: 21_evening_residence pulling outward across the Sector 59 dusk sky into the illuminated night hero.
+Sun Direction (Three Y-up): [-0.8152, 0.27564, 0.50939] (sunset)
+
+VIDEO MOTION PROMPT:
+Sweeping elevated pull-back rising gently off the balcony rail as golden sunset deepens into blue twilight across all five illuminated Elevate towers.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

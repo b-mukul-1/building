@@ -25,6 +25,8 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import MODELS_SOURCE_DIR, REPO_ROOT
+from apartment_builder import append_outdoor_window_horizon
+from materials import setup_hdri_world_and_compositor
 
 CINEMATIC_GEN_DIR = REPO_ROOT / "CINEMATIC_GENERATION"
 KEYFRAMES_DIR = CINEMATIC_GEN_DIR / "keyframes"
@@ -93,44 +95,20 @@ def _setup_lighting(mood: str, is_interior: bool = False) -> None:
     out = nt.nodes.new("ShaderNodeOutputWorld")
 
     presets = {
-        "morning": (0.28, 22.0, 108.0, 2.7, (1.0, 0.90, 0.76), -0.70, 0.55),
-        "afternoon": (0.34, 48.0, 192.0, 3.1, (1.0, 0.96, 0.90), -0.80, 0.45),
-        "sunset": (0.22, 9.5, 256.0, 3.3, (1.0, 0.68, 0.42), -0.45, 0.95),
+        "morning": (0.28, 22.0, 108.0, 2.7, (1.0, 0.90, 0.76), -0.82, 0.55),
+        "afternoon": (0.34, 48.0, 192.0, 3.1, (1.0, 0.96, 0.90), -0.90, 0.45),
+        "sunset": (0.22, 9.5, 256.0, 3.3, (1.0, 0.68, 0.42), -0.50, 0.95),
         "twilight": (0.10, 2.5, 255.0, 0.6, (0.55, 0.68, 0.95), -0.35, 1.25),
     }
-    sky_s, elev, az, sun_e, sun_c, exp, int_mult = presets.get(mood, presets["afternoon"])
-    scene.view_settings.exposure = exp
+    _, elev, az, sun_e, sun_c, exp, int_mult = presets.get(mood, presets["afternoon"])
+    setup_hdri_world_and_compositor(scene, mood=mood, sun_elev_deg=elev, sun_az_deg=az, exposure=exp)
 
-    if mood == "twilight":
-        sky = nt.nodes.new("ShaderNodeTexSky")
-        avail = [i.identifier for i in sky.bl_rna.properties["sky_type"].enum_items]
-        sky.sky_type = "PREETHAM" if "PREETHAM" in avail else avail[0]
-        if hasattr(sky, "sun_elevation"):
-            sky.sun_elevation = math.radians(2.5)
-        if hasattr(sky, "sun_rotation"):
-            sky.sun_rotation = math.radians(255.0)
-        bg.inputs["Strength"].default_value = sky_s
-        nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
-        nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
-
-        # Add warm architectural facade window glow on evening exterior renders
-        arch_glass = bpy.data.materials.get("Mat_ArchGlass")
-        if arch_glass and arch_glass.use_nodes:
-            bsdf = arch_glass.node_tree.nodes.get("Principled BSDF")
-            if bsdf and "Emission Color" in bsdf.inputs:
-                bsdf.inputs["Emission Color"].default_value = (1.0, 0.76, 0.44, 1.0)
-                bsdf.inputs["Emission Strength"].default_value = 1.65
-    else:
-        bg.inputs["Strength"].default_value = sky_s
-        sky = nt.nodes.new("ShaderNodeTexSky")
-        avail = [i.identifier for i in sky.bl_rna.properties["sky_type"].enum_items]
-        sky.sky_type = "MULTIPLE_SCATTERING" if "MULTIPLE_SCATTERING" in avail else "PREETHAM"
-        if hasattr(sky, "sun_elevation"):
-            sky.sun_elevation = math.radians(elev)
-        if hasattr(sky, "sun_rotation"):
-            sky.sun_rotation = math.radians(az)
-        nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
-        nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
+    arch_glass = bpy.data.materials.get("Mat_ArchGlass")
+    if arch_glass and arch_glass.use_nodes:
+        bsdf = next((n for n in arch_glass.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if bsdf and "Emission Strength" in bsdf.inputs:
+            # Preserve per-bay organic window mask (42% warm lit rooms vs 58% dark sapphire reflections)
+            bsdf.inputs["Emission Strength"].default_value = 1.65 if mood == "twilight" else 0.08
 
     sun_data = bpy.data.lights.new("Cine_Sun", type="SUN")
     sun_data.energy = sun_e
@@ -292,9 +270,9 @@ SCENE_SPECS = [
         "blendMode": "exterior_sector59",
         "mood": "afternoon",
         "targetAnchor": {"section": "explore", "stage": 6, "startProgress": 0.86, "endProgress": 0.96},
-        "start": {"eye": (-24, 7.5, 4), "target": (18, 4.5, 22), "lens": 24},
-        "end": {"eye": (4, 5.2, 16), "target": (-8, 12, 34), "lens": 24},
-        "motion": "Smooth curved track moving from the colonnaded stone promenade past Active Club lap pool toward cascading stepped landscape terraces.",
+        "start": {"eye": (19.0, 4.8, -16.0), "target": (-6.0, 4.0, 24.0), "lens": 22},
+        "end": {"eye": (11.5, 5.8, 6.0), "target": (-6.0, 4.8, 32.0), "lens": 21},
+        "motion": "Smooth curved track moving from the sunlit courtyard promenade past the Cascading Waterfall and Active Club lap pool.",
         "prompt": (
             "Quiet luxury resort-style architectural cinematography tracking smoothly from the start colonnade angle to the end Active Club pool courtyard view. "
             "Maintain faithful travertine double-height columns, glazed fitness pavilion roof deck, stepped emerald lawn berms, mature palms, and surrounding ivory H-wing facades. "
@@ -373,7 +351,7 @@ SCENE_SPECS = [
         "mood": "afternoon",
         "targetAnchor": {"section": "walkthrough", "stage": 4, "startProgress": 0.38, "endProgress": 0.45},
         "start": {"eye": (1.95, 1.58, -3.20), "target": (4.65, 1.28, -3.45), "lens": 21},
-        "end": {"eye": (3.35, 1.58, -3.75), "target": (4.95, 1.32, -4.85), "lens": 21},
+        "end": {"eye": (2.55, 1.56, -2.55), "target": (4.65, 1.25, -4.35), "lens": 20},
         "motion": "Smooth intimate arc turning from the central Living Room archway into the sunlit eastern Family Lounge overlooking the terrace.",
         "prompt": (
             "Calm architectural interior push-in connecting the central living portal to the compact 9'5\" x 8'0\" Type 3C Family Lounge. "
@@ -416,9 +394,17 @@ SCENE_SPECS = [
 ]
 
 
+def _lerp_pose(pose_a: dict, pose_b: dict, t: float) -> dict:
+    eye = tuple(pose_a["eye"][i] + (pose_b["eye"][i] - pose_a["eye"][i]) * t for i in range(3))
+    target = tuple(pose_a["target"][i] + (pose_b["target"][i] - pose_a["target"][i]) * t for i in range(3))
+    lens = pose_a["lens"] + (pose_b["lens"] - pose_a["lens"]) * t
+    return {"eye": eye, "target": target, "lens": lens}
+
+
 def _render_single_mode(mode: str, scenes_for_mode: list[dict], samples: int) -> None:
     if mode == "interior_3c":
         bpy.ops.wm.open_mainfile(filepath=str(MODELS_SOURCE_DIR / "elevate_apartment_3c.blend"))
+        append_outdoor_window_horizon()
         ceil_obj = bpy.data.objects.get("Apt3C_Ceiling")
         if ceil_obj is not None:
             ceil_obj.hide_render = False
@@ -426,24 +412,31 @@ def _render_single_mode(mode: str, scenes_for_mode: list[dict], samples: int) ->
         cam_obj = _configure_render(samples)
         for sc in scenes_for_mode:
             _setup_lighting(sc["mood"], is_interior=True)
-            for tag in ("start", "end"):
-                if sc["blendMode"] == "hybrid_balcony" and tag == "end":
+            for tag in ("start", "mid", "end"):
+                if sc["blendMode"] == "hybrid_balcony" and tag in ("mid", "end"):
                     continue
-                _aim_camera(cam_obj, tuple(sc[tag]["eye"]), tuple(sc[tag]["target"]), sc[tag]["lens"])
+                pose = _lerp_pose(sc["start"], sc["end"], 0.5) if tag == "mid" else sc[tag]
+                bpy.context.scene.cycles.samples = max(12, samples - 4) if tag == "mid" else samples
+                bpy.context.scene.render.resolution_x = 960 if tag == "mid" else 1280
+                bpy.context.scene.render.resolution_y = 540 if tag == "mid" else 720
+                _aim_camera(cam_obj, tuple(pose["eye"]), tuple(pose["target"]), pose["lens"])
                 out_path = KEYFRAMES_DIR / f"{sc['num']}_{sc['slug']}_{tag}.png"
                 bpy.context.scene.render.filepath = str(out_path)
                 bpy.ops.render.render(write_still=True)
                 print(f"[cine_kf] {out_path.name} ({out_path.stat().st_size:,} B)", flush=True)
     else:
         bpy.ops.wm.open_mainfile(filepath=str(MODELS_SOURCE_DIR / "elevate_master_detailed.blend"))
-        need_city = True
-        _append_geo_context(include_city=need_city, include_sector59=True)
+        _append_geo_context(include_city=True, include_sector59=True)
         cam_obj = _configure_render(samples)
         for sc in scenes_for_mode:
             _setup_lighting(sc["mood"], is_interior=False)
-            tags = ("end",) if sc["blendMode"] == "hybrid_balcony" else ("start", "end")
+            tags = ("end",) if sc["blendMode"] == "hybrid_balcony" else ("start", "mid", "end")
             for tag in tags:
-                _aim_camera(cam_obj, tuple(sc[tag]["eye"]), tuple(sc[tag]["target"]), sc[tag]["lens"])
+                pose = _lerp_pose(sc["start"], sc["end"], 0.5) if tag == "mid" else sc[tag]
+                bpy.context.scene.cycles.samples = max(12, samples - 4) if tag == "mid" else samples
+                bpy.context.scene.render.resolution_x = 960 if tag == "mid" else 1280
+                bpy.context.scene.render.resolution_y = 540 if tag == "mid" else 720
+                _aim_camera(cam_obj, tuple(pose["eye"]), tuple(pose["target"]), pose["lens"])
                 out_path = KEYFRAMES_DIR / f"{sc['num']}_{sc['slug']}_{tag}.png"
                 bpy.context.scene.render.filepath = str(out_path)
                 bpy.ops.render.render(write_still=True)

@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 06: CENTRAL LANDSCAPED WATER SPINE
+==============================================================================
+Incoming Continuity: 05_main_entrance continuing directly down the central pedestrian axis.
+Outgoing Continuity: 07_tower_facade_from_ground_level panning rightward across the travertine stilt colonnade and Tower B/C elevation.
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Calm low-altitude gimbal walk along the Central Water Spine edge turning toward the stone stilt colonnade and rising tower facade.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

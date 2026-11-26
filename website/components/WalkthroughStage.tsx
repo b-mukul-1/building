@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import blueprintRaw from '../data/apartment-3c-blueprint.json';
 import type { WingCode } from '../data/towerSlots';
 import type { ApartmentBlueprintData, TimeOfDayPreset, TowerId } from '../data/types';
@@ -72,6 +72,7 @@ export function WalkthroughStage() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const minimapFovRef = useRef<SVGGElement | null>(null);
   const lastScrollYRef = useRef(-1);
+  const [panelCollapsed, setPanelCollapsed] = useState(false);
 
   const reducedMotion = useElevateStore((s) => s.reducedMotion);
   const webglAvailable = useElevateStore((s) => s.webglAvailable);
@@ -195,11 +196,36 @@ export function WalkthroughStage() {
               )}
             </div>
           )}
+          {panelCollapsed && (
+            <button
+              type="button"
+              id="reopen-wt-dock-btn"
+              className="dock-reopen-pill"
+              onClick={() => setPanelCollapsed(false)}
+            >
+              Walkthrough Controls ⊞
+            </button>
+          )}
         </div>
 
-        <aside className="wt-panel" aria-label="Photorealistic Walkthrough & Solar Horizon Controls">
+        <aside
+          className={panelCollapsed ? 'wt-panel wt-panel-collapsed' : 'wt-panel'}
+          aria-label="Photorealistic Walkthrough & Solar Horizon Controls"
+          aria-hidden={panelCollapsed}
+        >
           <div className="wt-panel-head">
-            <span className="eyebrow">04 / ARCHITECTURAL WALKTHROUGH</span>
+            <div className="dock-head-row">
+              <span className="eyebrow">04 / ARCHITECTURAL WALKTHROUGH</span>
+              <button
+                type="button"
+                id="toggle-wt-dock-btn"
+                className="dock-collapse-btn"
+                aria-expanded={!panelCollapsed}
+                onClick={() => setPanelCollapsed(true)}
+              >
+                Hide ✕
+              </button>
+            </div>
             <strong>Dollhouse → Eye-Level → Balcony</strong>
             <small>
               {activeRoom

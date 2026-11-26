@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 04: COMPLETE FIVE-TOWER REVEAL
+==============================================================================
+Incoming Continuity: 03_elevate_development_approach continuous aerial orbit.
+Outgoing Continuity: 05_main_entrance descending smoothly onto the North Rotonda porte-cochere driveway.
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Graceful descending drone arc descending from the five-tower hero overview down toward Elevate's landscaped Rotonda arrival court.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

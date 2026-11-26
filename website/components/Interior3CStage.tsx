@@ -61,6 +61,7 @@ export function Interior3CStage() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const lastScrollYRef = useRef(-1);
   const [studioTab, setStudioTab] = useState<'build' | 'themes' | 'tools'>('build');
+  const [panelCollapsed, setPanelCollapsed] = useState(false);
 
   const reducedMotion = useElevateStore((s) => s.reducedMotion);
   const webglAvailable = useElevateStore((s) => s.webglAvailable);
@@ -186,11 +187,36 @@ export function Interior3CStage() {
               )}
             </div>
           )}
+          {panelCollapsed && (
+            <button
+              type="button"
+              id="reopen-apt3c-dock-btn"
+              className="dock-reopen-pill"
+              onClick={() => setPanelCollapsed(false)}
+            >
+              3C Studio ⊞
+            </button>
+          )}
         </div>
 
-        <aside className="apt3c-panel" aria-label="Type 3C Blueprint-to-Reality Controls">
+        <aside
+          className={panelCollapsed ? 'apt3c-panel apt3c-panel-collapsed' : 'apt3c-panel'}
+          aria-label="Type 3C Blueprint-to-Reality Controls"
+          aria-hidden={panelCollapsed}
+        >
           <div className="apt3c-panel-head">
-            <span className="eyebrow">03 / BLUEPRINT TO REALITY · TYPE 3C</span>
+            <div className="dock-head-row">
+              <span className="eyebrow">03 / BLUEPRINT TO REALITY · TYPE 3C</span>
+              <button
+                type="button"
+                id="toggle-apt3c-dock-btn"
+                className="dock-collapse-btn"
+                aria-expanded={!panelCollapsed}
+                onClick={() => setPanelCollapsed(true)}
+              >
+                Hide ✕
+              </button>
+            </div>
             <strong>{BLUEPRINT_DATA.meta.name}</strong>
             <small>
               {BLUEPRINT_DATA.meta.superSqft.toLocaleString()} sq ft super ·{' '}

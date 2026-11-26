@@ -1,0 +1,299 @@
+{
+  "sceneNumber": "20",
+  "slug": "panoramic_balcony_view",
+  "title": "Panoramic Balcony View",
+  "isHeroValidation": false,
+  "heroLabel": null,
+  "blendMode": "exterior_full",
+  "continuity": {
+    "transitionFrom": "19_balcony_entrance seamless step onto Tower A Level 18 terrace.",
+    "transitionTo": "21_evening_residence pulling outward across the Sector 59 dusk sky into the illuminated night hero."
+  },
+  "cameras": {
+    "desktop": {
+      "orientation": "desktop",
+      "resolution": [
+        1600,
+        900
+      ],
+      "aspectRatio": "16:9",
+      "positionThreeYUp": [
+        24.8,
+        67.95,
+        -26.9
+      ],
+      "positionBlenderZUp": [
+        24.8,
+        26.9,
+        67.95
+      ],
+      "targetThreeYUp": [
+        -6.0,
+        44.0,
+        28.0
+      ],
+      "targetBlenderZUp": [
+        -6.0,
+        -28.0,
+        44.0
+      ],
+      "rotationEulerRad": [
+        1.207245,
+        -0.0,
+        2.630328
+      ],
+      "rotationEulerDeg": [
+        69.17,
+        -0.0,
+        150.707
+      ],
+      "quaternionWXYZ": [
+        0.208173,
+        0.143529,
+        0.549183,
+        0.796531
+      ],
+      "focalLengthMm": 19.0,
+      "sensorFit": "HORIZONTAL",
+      "sensorSizeMm": [
+        36.0,
+        20.25
+      ],
+      "fovDeg": {
+        "horizontal": 86.904,
+        "vertical": 56.106,
+        "diagonal": 94.772
+      }
+    },
+    "portrait": {
+      "orientation": "portrait",
+      "resolution": [
+        900,
+        1600
+      ],
+      "aspectRatio": "9:16",
+      "positionThreeYUp": [
+        24.8,
+        67.95,
+        -26.9
+      ],
+      "positionBlenderZUp": [
+        24.8,
+        26.9,
+        67.95
+      ],
+      "targetThreeYUp": [
+        -4.0,
+        46.0,
+        28.0
+      ],
+      "targetBlenderZUp": [
+        -4.0,
+        -28.0,
+        46.0
+      ],
+      "rotationEulerRad": [
+        1.230511,
+        -0.0,
+        2.658467
+      ],
+      "rotationEulerDeg": [
+        70.503,
+        -0.0,
+        152.319
+      ],
+      "quaternionWXYZ": [
+        0.195354,
+        0.13807,
+        0.560409,
+        0.792915
+      ],
+      "focalLengthMm": 17.5,
+      "sensorFit": "VERTICAL",
+      "sensorSizeMm": [
+        20.25,
+        36.0
+      ],
+      "fovDeg": {
+        "horizontal": 60.105,
+        "vertical": 91.614,
+        "diagonal": 99.446
+      }
+    }
+  },
+  "lighting": {
+    "preset": "sunset",
+    "mood": "sunset",
+    "hdriFile": "qwantani_dusk_2_puresky_1k.hdr",
+    "worldStrength": 0.72,
+    "exposure": -0.65,
+    "sunElevationDeg": 16.0,
+    "sunAzimuthDeg": 238.0,
+    "sunEnergy": 3.4,
+    "sunColor": [
+      1.0,
+      0.78,
+      0.56
+    ],
+    "sunDirectionBlenderZUp": [
+      -0.8152,
+      -0.50939,
+      0.27564
+    ],
+    "sunDirectionThreeYUp": [
+      -0.8152,
+      0.27564,
+      0.50939
+    ]
+  },
+  "mistRangeMeters": [
+    2.0,
+    380.0
+  ],
+  "architecturalGeometryIdentifiers": [
+    "Tower_A",
+    "TW_A_F18",
+    "Tower_B",
+    "Tower_C",
+    "Tower_D",
+    "WaterSpine_And_ActiveClub",
+    "Sector59_Buildings"
+  ],
+  "semanticMaterialSegmentationClasses": [
+    {
+      "id": 0,
+      "label": "Sky / Background",
+      "rgbMask": [
+        0.02,
+        0.02,
+        0.03
+      ]
+    },
+    {
+      "id": 1,
+      "label": "Terrain / Earth",
+      "rgbMask": [
+        0.36,
+        0.34,
+        0.24
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Asphalt / Roads",
+      "rgbMask": [
+        0.2,
+        0.22,
+        0.25
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Vegetation / Lawns / Palms",
+      "rgbMask": [
+        0.2,
+        0.68,
+        0.28
+      ]
+    },
+    {
+      "id": 4,
+      "label": "Water / Pools / Waterfall",
+      "rgbMask": [
+        0.1,
+        0.74,
+        0.86
+      ]
+    },
+    {
+      "id": 5,
+      "label": "Architectural Plaster / Walls / Ceilings",
+      "rgbMask": [
+        0.94,
+        0.92,
+        0.88
+      ]
+    },
+    {
+      "id": 6,
+      "label": "Natural Stone / Travertine / Marble",
+      "rgbMask": [
+        0.85,
+        0.73,
+        0.48
+      ]
+    },
+    {
+      "id": 7,
+      "label": "Architectural Glazing / Mirrors",
+      "rgbMask": [
+        0.32,
+        0.56,
+        0.92
+      ]
+    },
+    {
+      "id": 8,
+      "label": "Timber / Walnut / Oak / GRC Fins",
+      "rgbMask": [
+        0.58,
+        0.32,
+        0.16
+      ]
+    },
+    {
+      "id": 9,
+      "label": "Upholstery / Rugs / Bedding / Drapery",
+      "rgbMask": [
+        0.76,
+        0.52,
+        0.86
+      ]
+    },
+    {
+      "id": 10,
+      "label": "Metals / Fixtures / Luminaires",
+      "rgbMask": [
+        0.95,
+        0.42,
+        0.3
+      ]
+    },
+    {
+      "id": 11,
+      "label": "Surrounding Sector 59 / City Massing",
+      "rgbMask": [
+        0.52,
+        0.54,
+        0.58
+      ]
+    }
+  ],
+  "activeMaterialPassIndicesCount": 35,
+  "references": [
+    "cinematic-production/references/ref_brochure_p10_balcony.png",
+    "cinematic-production/references/ref_brochure_p09_water_spine.png"
+  ],
+  "provenance": {
+    "verifiedFacts": "Verified property geometry & context: 7.782-acre parcel boundary (HRERA A-01), 5 towers (E/A/D/B/C) floor counts (S+31/S+31/S+30/S+33/S+30) per DTCP OCs, Copernicus DEM GLO-90 site datum (244.0 m AMSL), OpenStreetMap Sector 59 arterials & 1,568 building footprints, and Type 3C room dimensions from HRERA A-32/A-40 & Brochure p.29 (2,595 sq ft super / 1,432 sq ft carpet / 303 sq ft balcony).",
+    "approximateElements": "Approximate / procedural demonstration elements: facade window mullions, courtyard paver tiling, landscaped foliage species placement, surrounding OSM uniform extrusions without facade photos, and Phase I Towers A/B typical wing arrangement derived from Brochure p.27 (2018 CAD pending)."
+  },
+  "outputs": {
+    "desktop": {
+      "keyframe": "cinematic-production/keyframes/20_panoramic_balcony_view_desktop.png",
+      "bytes": 1709739,
+      "depthMap": "cinematic-production/depth-maps/20_panoramic_balcony_view_desktop_depth.png",
+      "materialMask": "cinematic-production/depth-maps/20_panoramic_balcony_view_desktop_mask.png"
+    },
+    "portrait": {
+      "keyframe": "cinematic-production/keyframes/20_panoramic_balcony_view_portrait.png",
+      "bytes": 1713991,
+      "depthMap": "cinematic-production/depth-maps/20_panoramic_balcony_view_portrait_depth.png",
+      "materialMask": "cinematic-production/depth-maps/20_panoramic_balcony_view_portrait_mask.png"
+    }
+  },
+  "prompts": {
+    "enhancementPrompt": "cinematic-production/enhancement-prompts/20_panoramic_balcony_view.txt",
+    "videoPrompt": "cinematic-production/video-prompts/20_panoramic_balcony_view.txt"
+  }
+}

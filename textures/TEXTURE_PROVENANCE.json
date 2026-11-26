@@ -1,0 +1,152 @@
+{
+  "hdris": {
+    "daylight": {
+      "provider": "Poly Haven (CC0)",
+      "id": "kloofendal_43d_clear_puresky",
+      "hdrPath": "textures/hdri/kloofendal_43d_clear_puresky_1k.hdr",
+      "webpPath": "public/assets/textures/env/daylight.webp"
+    },
+    "sunset": {
+      "provider": "Poly Haven (CC0)",
+      "id": "qwantani_dusk_2_puresky",
+      "hdrPath": "textures/hdri/qwantani_dusk_2_puresky_1k.hdr",
+      "webpPath": "public/assets/textures/env/sunset.webp"
+    },
+    "twilight": {
+      "provider": "Poly Haven (CC0)",
+      "id": "evening_road_01_puresky",
+      "hdrPath": "textures/hdri/evening_road_01_puresky_1k.hdr",
+      "webpPath": "public/assets/textures/env/twilight.webp"
+    }
+  },
+  "textures": {
+    "white_plaster": {
+      "provider": "Poly Haven (CC0)",
+      "id": "white_plaster_02",
+      "srcFiles": {
+        "color": "textures/pbr/white_plaster/color.jpg",
+        "normal": "textures/pbr/white_plaster/normal.jpg",
+        "roughness": "textures/pbr/white_plaster/roughness.jpg"
+      },
+      "publicDir": "public/assets/textures/pbr/white_plaster"
+    },
+    "american_walnut": {
+      "provider": "Poly Haven (CC0)",
+      "id": "american_walnut_veneer",
+      "srcFiles": {
+        "color": "textures/pbr/american_walnut/color.jpg",
+        "normal": "textures/pbr/american_walnut/normal.jpg",
+        "roughness": "textures/pbr/american_walnut/roughness.jpg"
+      },
+      "publicDir": "public/assets/textures/pbr/american_walnut"
+    },
+    "european_oak": {
+      "provider": "Poly Haven (CC0)",
+      "id": "white_oak_veneer",
+      "srcFiles": {
+        "color": "textures/pbr/european_oak/color.jpg",
+        "normal": "textures/pbr/european_oak/normal.jpg",
+        "roughness": "textures/pbr/european_oak/roughness.jpg"
+      },
+      "publicDir": "public/assets/textures/pbr/european_oak"
+    },
+    "boucle_linen": {
+      "provider": "Poly Haven (CC0)",
+      "id": "rough_linen",
+      "srcFiles": {
+        "color": "textures/pbr/boucle_linen/color.jpg",
+        "normal": "textures/pbr/boucle_linen/normal.jpg",
+        "roughness": "textures/pbr/boucle_linen/roughness.jpg"
+      },
+      "publicDir": "public/assets/textures/pbr/boucle_linen"
+    },
+    "slate_tile": {
+      "provider": "Poly Haven (CC0)",
+      "id": "concrete_floor_02",
+      "srcFiles": {
+        "color": "textures/pbr/slate_tile/color.jpg",
+        "normal": "textures/pbr/slate_tile/normal.jpg",
+        "roughness": "textures/pbr/slate_tile/roughness.jpg"
+      },
+      "publicDir": "public/assets/textures/pbr/slate_tile"
+    },
+    "asphalt": {
+      "provider": "Poly Haven (CC0)",
+      "id": "worn_asphalt",
+      "srcFiles": {
+        "color": "textures/pbr/asphalt/color.jpg",
+        "normal": "textures/pbr/asphalt/normal.jpg",
+        "roughness": "textures/pbr/asphalt/roughness.jpg"
+      },
+      "publicDir": "public/assets/textures/pbr/asphalt"
+    },
+    "grass_turf": {
+      "provider": "Poly Haven (CC0)",
+      "id": "sparse_grass",
+      "srcFiles": {
+        "color": "textures/pbr/grass_turf/color.jpg",
+        "normal": "textures/pbr/grass_turf/normal.jpg",
+        "roughness": "textures/pbr/grass_turf/roughness.jpg"
+      },
+      "publicDir": "public/assets/textures/pbr/grass_turf"
+    },
+    "travertine": {
+      "provider": "ambientCG (CC0)",
+      "id": "Travertine009",
+      "srcFiles": {
+        "color": "textures/pbr/travertine/color.jpg",
+        "normal": "textures/pbr/travertine/normal.jpg",
+        "roughness": "textures/pbr/travertine/roughness.jpg"
+      },
+      "publicDir": "public/assets/textures/pbr/travertine"
+    },
+    "botticino_marble": {
+      "provider": "ambientCG (CC0)",
+      "id": "Marble012",
+      "srcFiles": {
+        "color": "textures/pbr/botticino_marble/color.jpg",
+        "normal": "textures/pbr/botticino_marble/normal.jpg",
+        "roughness": "textures/pbr/botticino_marble/roughness.jpg"
+      },
+      "publicDir": "public/assets/textures/pbr/botticino_marble"
+    },
+    "calacatta_marble": {
+      "provider": "ambientCG (CC0)",
+      "id": "Marble016",
+      "srcFiles": {
+        "color": "textures/pbr/calacatta_marble/color.jpg",
+        "normal": "textures/pbr/calacatta_marble/normal.jpg",
+        "roughness": "textures/pbr/calacatta_marble/roughness.jpg"
+      },
+      "publicDir": "public/assets/textures/pbr/calacatta_marble"
+    },
+    "courtyard_pavers": {
+      "provider": "ambientCG (CC0)",
+      "id": "Tiles141",
+      "srcFiles": {
+        "color": "textures/pbr/courtyard_pavers/color.jpg",
+        "normal": "textures/pbr/courtyard_pavers/normal.jpg",
+        "roughness": "textures/pbr/courtyard_pavers/roughness.jpg"
+      },
+      "publicDir": "public/assets/textures/pbr/courtyard_pavers"
+    },
+    "pool_mosaic": {
+      "provider": "ambientCG (CC0)",
+      "id": "Tiles007",
+      "srcFiles": {
+        "color": "textures/pbr/pool_mosaic/color.jpg",
+        "normal": "textures/pbr/pool_mosaic/normal.jpg",
+        "roughness": "textures/pbr/pool_mosaic/roughness.jpg"
+      },
+      "publicDir": "public/assets/textures/pbr/pool_mosaic"
+    },
+    "facade_windows": {
+      "source": "procedural_architectural_atlas_cc0",
+      "dir": "public/assets/textures/pbr/facade_windows"
+    },
+    "unit_floorplate": {
+      "source": "shared_3c_cad_schematic",
+      "dir": "public/assets/textures/pbr/unit_floorplate"
+    }
+  }
+}

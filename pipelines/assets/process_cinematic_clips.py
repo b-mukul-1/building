@@ -229,26 +229,36 @@ def build_optimized_outputs(
         if proc.returncode != 0:
             raise RuntimeError(f"FFmpeg optimize failed for {stem}:\n{proc.stderr}")
     else:
-        # Synthesize crisp 4.2-second Blender architectural transition clip (start -> gentle push -> smooth blend to end)
-        fc = (
-            "[0:v]scale=1920:1080,zoompan=z='min(zoom+0.0014,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=65:s=1280x720:fps=24,format=yuv420p[s0];"
-            "[1:v]scale=1920:1080,zoompan=z='max(1.06-0.0011*in,1.0)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=65:s=1280x720:fps=24,format=yuv420p[s1];"
-            "[s0][s1]xfade=transition=fade:duration=1.1:offset=1.6,format=yuv420p[v]"
-        )
+        mid_kf = KEYFRAMES_DIR / f"{stem}_mid.png"
+        if mid_kf.is_file():
+            # Three-anchor 3D Cycles perspective glide (start -> true 3D midpoint -> end)
+            fc = (
+                "[0:v]scale=1920:1080,zoompan=z='min(zoom+0.0011,1.05)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=50:s=1280x720:fps=24,format=yuv420p[s0];"
+                "[1:v]scale=1920:1080,zoompan=z='min(zoom+0.0010,1.04)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=52:s=1280x720:fps=24,format=yuv420p[s1];"
+                "[2:v]scale=1920:1080,zoompan=z='max(1.05-0.0010*in,1.0)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=50:s=1280x720:fps=24,format=yuv420p[s2];"
+                "[s0][s1]xfade=transition=dissolve:duration=0.85:offset=1.15[m01];"
+                "[m01][s2]xfade=transition=dissolve:duration=0.85:offset=2.45,format=yuv420p[v]"
+            )
+            inputs = ["-i", str(start_kf), "-i", str(mid_kf), "-i", str(end_kf)]
+        else:
+            # Synthesize crisp 4.2-second Blender architectural transition clip (start -> gentle push -> smooth blend to end)
+            fc = (
+                "[0:v]scale=1920:1080,zoompan=z='min(zoom+0.0014,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=65:s=1280x720:fps=24,format=yuv420p[s0];"
+                "[1:v]scale=1920:1080,zoompan=z='max(1.06-0.0011*in,1.0)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=65:s=1280x720:fps=24,format=yuv420p[s1];"
+                "[s0][s1]xfade=transition=fade:duration=1.1:offset=1.6,format=yuv420p[v]"
+            )
+            inputs = ["-i", str(start_kf), "-i", str(end_kf)]
         proc = _run(
             [
                 ffmpeg_bin,
                 "-y",
-                "-i",
-                str(start_kf),
-                "-i",
-                str(end_kf),
+                *inputs,
                 "-filter_complex",
                 fc,
                 "-map",
                 "[v]",
                 "-t",
-                "4.2",
+                "4.4",
                 "-c:v",
                 "libx264",
                 "-preset",

@@ -23,8 +23,11 @@ export function SalesGalleryOverlay() {
   const resumePresentationAuto = usePlatformStore((s) => s.resumePresentationAuto);
   const closePresentationMode = usePlatformStore((s) => s.closePresentationMode);
 
-  // Sync native Fullscreen gracefully on open/close
+  // Sync native Fullscreen + kiosk HUD clearance class cleanly on open/close
   useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.body.classList.toggle('gallery-kiosk-active', presentationOpen);
+    }
     if (!presentationOpen) {
       if (typeof document !== 'undefined' && document.fullscreenElement) {
         document.exitFullscreen?.().catch(() => {});
@@ -36,6 +39,11 @@ export function SalesGalleryOverlay() {
         // Headless browsers without user gesture fall back seamlessly to kiosk viewport mode
       });
     }
+    return () => {
+      if (typeof document !== 'undefined') {
+        document.body.classList.remove('gallery-kiosk-active');
+      }
+    };
   }, [presentationOpen]);
 
   // Execute active chapter choreography cleanly across existing sections & stores

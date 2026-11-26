@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 19: BALCONY ENTRANCE
+==============================================================================
+Incoming Continuity: 18_bathroom moving toward the open North glass sliders of the Living Room.
+Outgoing Continuity: 20_panoramic_balcony_view stepping straight across the 1800 mm timber balcony deck into Elevate's elevated courtyard panorama.
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Fluid forward camera step passing across the bronze slider track onto the 18th-floor balcony deck overlooking Elevate's central pool courtyard.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

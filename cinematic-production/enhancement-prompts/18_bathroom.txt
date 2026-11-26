@@ -1,0 +1,17 @@
+ELEVATE CINEMATIC PRODUCTION — AI ENHANCEMENT PROMPT · SCENE 18: BATHROOM
+==============================================================================
+Hero Validation Frame: No
+Locked Geometries: Apt3C_Ceiling, Apt3C_Fittings, Apt3C_Walls_Int, Apt3C_Flooring, Room:master_toilet
+Desktop Ref: cinematic-production/keyframes/18_bathroom_desktop.png
+Portrait Ref: cinematic-production/keyframes/18_bathroom_portrait.png
+Depth Map Guidance: cinematic-production/depth-maps/18_bathroom_desktop_depth.png
+Segmentation Mask: cinematic-production/depth-maps/18_bathroom_desktop_mask.png
+Primary References: ref_brochure_p26_master_bath.png, ref_brochure_p29_type3c_plan.png
+
+PROMPT:
+Spa-luxury interior photograph of Elevate Type 3C Master Bathroom (6'6" x 9'0") featuring a walnut floating vanity beneath Calacatta marble countertop, ceramic vessel basin, crisp backlit rectangular LED vanity mirror, brushed bronze hardware, frameless walk-in rain shower partition, and honed stone tilework.
+
+STRICT ARCHITECTURAL GUARDRAILS:
+- Verified property geometry & context: 7.782-acre parcel boundary (HRERA A-01), 5 towers (E/A/D/B/C) floor counts (S+31/S+31/S+30/S+33/S+30) per DTCP OCs, Copernicus DEM GLO-90 site datum (244.0 m AMSL), OpenStreetMap Sector 59 arterials & 1,568 building footprints, and Type 3C room dimensions from HRERA A-32/A-40 & Brochure p.29 (2,595 sq ft super / 1,432 sq ft carpet / 303 sq ft balcony).
+- Approximate / procedural demonstration elements: indicative designer furniture silhouettes, fluted walnut millwork & cove lighting, stone/oak/linen surface finishes, non-structural accessories, and extrapolated exterior window horizon at +64 m floor height.
+- Maintain locked perspective, camera lens (15.0mm desktop / 14.0mm portrait), sun azimuth 228.0 deg / elevation 29.0 deg (afternoon), and edge fidelity matching depth & segmentation maps.

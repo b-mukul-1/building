@@ -1,0 +1,17 @@
+ELEVATE CINEMATIC PRODUCTION — AI ENHANCEMENT PROMPT · SCENE 08: SELECTED TOWER EXTERIOR
+==============================================================================
+Hero Validation Frame: No
+Locked Geometries: Tower_A, TW_A_F00..F31, Site_Ground_And_Roads
+Desktop Ref: cinematic-production/keyframes/08_selected_tower_exterior_desktop.png
+Portrait Ref: cinematic-production/keyframes/08_selected_tower_exterior_portrait.png
+Depth Map Guidance: cinematic-production/depth-maps/08_selected_tower_exterior_desktop_depth.png
+Segmentation Mask: cinematic-production/depth-maps/08_selected_tower_exterior_desktop_mask.png
+Primary References: ref_brochure_p06_aerial.png, ref_hrera_tower_d_plan.png
+
+PROMPT:
+Clean architectural three-quarter elevation study isolating Tower A (Phase I, S+31) showing double-height travertine stilt podium, H-wing balcony projections, upper stepped terrace setback above Floor 29, and RBTA rooftop portal crown. Preserve exact structural proportions and afternoon lighting.
+
+STRICT ARCHITECTURAL GUARDRAILS:
+- Verified property geometry & context: 7.782-acre parcel boundary (HRERA A-01), 5 towers (E/A/D/B/C) floor counts (S+31/S+31/S+30/S+33/S+30) per DTCP OCs, Copernicus DEM GLO-90 site datum (244.0 m AMSL), OpenStreetMap Sector 59 arterials & 1,568 building footprints, and Type 3C room dimensions from HRERA A-32/A-40 & Brochure p.29 (2,595 sq ft super / 1,432 sq ft carpet / 303 sq ft balcony).
+- Approximate / procedural demonstration elements: facade window mullions, courtyard paver tiling, landscaped foliage species placement, surrounding OSM uniform extrusions without facade photos, and Phase I Towers A/B typical wing arrangement derived from Brochure p.27 (2018 CAD pending).
+- Maintain locked perspective, camera lens (20.0mm desktop / 18.5mm portrait), sun azimuth 228.0 deg / elevation 29.0 deg (afternoon), and edge fidelity matching depth & segmentation maps.

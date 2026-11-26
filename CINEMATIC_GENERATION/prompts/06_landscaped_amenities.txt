@@ -4,7 +4,7 @@ START FRAME: CINEMATIC_GENERATION/keyframes/06_landscaped_amenities_start.png
 END FRAME: CINEMATIC_GENERATION/keyframes/06_landscaped_amenities_end.png
 EXPECTED RAW OUTPUT FILENAME: CINEMATIC_GENERATION/raw_clips/06_landscaped_amenities.mp4
 
-CAMERA MOTION: Smooth curved track moving from the colonnaded stone promenade past Active Club lap pool toward cascading stepped landscape terraces.
+CAMERA MOTION: Smooth curved track moving from the sunlit courtyard promenade past the Cascading Waterfall and Active Club lap pool.
 
 PROMPT:
 Quiet luxury resort-style architectural cinematography tracking smoothly from the start colonnade angle to the end Active Club pool courtyard view. Maintain faithful travertine double-height columns, glazed fitness pavilion roof deck, stepped emerald lawn berms, mature palms, and surrounding ivory H-wing facades. Subtle water shimmer, warm stone bounce lighting, natural foliage sway without hallucinated umbrellas or signage.

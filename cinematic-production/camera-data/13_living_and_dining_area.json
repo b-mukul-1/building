@@ -1,0 +1,299 @@
+{
+  "sceneNumber": "13",
+  "slug": "living_and_dining_area",
+  "title": "Living And Dining Area",
+  "isHeroValidation": true,
+  "heroLabel": "Living room interior",
+  "blendMode": "interior_3c_enclosed",
+  "continuity": {
+    "transitionFrom": "12_living_room_entry natural walk-in continuity.",
+    "transitionTo": "14_kitchen pivoting smoothly into the matte taupe and Calacatta kitchen corridor."
+  },
+  "cameras": {
+    "desktop": {
+      "orientation": "desktop",
+      "resolution": [
+        1600,
+        900
+      ],
+      "aspectRatio": "16:9",
+      "positionThreeYUp": [
+        1.38,
+        1.44,
+        1.92
+      ],
+      "positionBlenderZUp": [
+        1.38,
+        -1.92,
+        1.44
+      ],
+      "targetThreeYUp": [
+        -0.15,
+        1.18,
+        -4.45
+      ],
+      "targetBlenderZUp": [
+        -0.15,
+        4.45,
+        1.18
+      ],
+      "rotationEulerRad": [
+        1.53113,
+        -0.0,
+        0.235723
+      ],
+      "rotationEulerDeg": [
+        87.727,
+        -0.0,
+        13.506
+      ],
+      "quaternionWXYZ": [
+        0.715989,
+        0.688137,
+        0.081483,
+        0.084781
+      ],
+      "focalLengthMm": 21.0,
+      "sensorFit": "HORIZONTAL",
+      "sensorSizeMm": [
+        36.0,
+        20.25
+      ],
+      "fovDeg": {
+        "horizontal": 81.203,
+        "vertical": 51.481,
+        "diagonal": 89.043
+      }
+    },
+    "portrait": {
+      "orientation": "portrait",
+      "resolution": [
+        900,
+        1600
+      ],
+      "aspectRatio": "9:16",
+      "positionThreeYUp": [
+        1.45,
+        1.44,
+        2.25
+      ],
+      "positionBlenderZUp": [
+        1.45,
+        -2.25,
+        1.44
+      ],
+      "targetThreeYUp": [
+        -0.1,
+        1.38,
+        -4.25
+      ],
+      "targetBlenderZUp": [
+        -0.1,
+        4.25,
+        1.38
+      ],
+      "rotationEulerRad": [
+        1.561818,
+        -0.0,
+        0.23409
+      ],
+      "rotationEulerDeg": [
+        89.486,
+        -0.0,
+        13.412
+      ],
+      "quaternionWXYZ": [
+        0.705414,
+        0.699109,
+        0.082203,
+        0.082944
+      ],
+      "focalLengthMm": 18.0,
+      "sensorFit": "VERTICAL",
+      "sensorSizeMm": [
+        20.25,
+        36.0
+      ],
+      "fovDeg": {
+        "horizontal": 58.716,
+        "vertical": 90.0,
+        "diagonal": 97.851
+      }
+    }
+  },
+  "lighting": {
+    "preset": "afternoon",
+    "mood": "daylight",
+    "hdriFile": "kloofendal_43d_clear_puresky_1k.hdr",
+    "worldStrength": 0.92,
+    "exposure": -0.78,
+    "sunElevationDeg": 29.0,
+    "sunAzimuthDeg": 228.0,
+    "sunEnergy": 4.2,
+    "sunColor": [
+      1.0,
+      0.94,
+      0.86
+    ],
+    "sunDirectionBlenderZUp": [
+      -0.64997,
+      -0.58523,
+      0.48481
+    ],
+    "sunDirectionThreeYUp": [
+      -0.64997,
+      0.48481,
+      0.58523
+    ]
+  },
+  "mistRangeMeters": [
+    1.2,
+    8.8
+  ],
+  "architecturalGeometryIdentifiers": [
+    "Apt3C_Ceiling",
+    "Apt3C_Walls_Int",
+    "Apt3C_Flooring",
+    "Apt3C_Furniture",
+    "Apt3C_Decor",
+    "Apt3C_Openings",
+    "Room:living_dining"
+  ],
+  "semanticMaterialSegmentationClasses": [
+    {
+      "id": 0,
+      "label": "Sky / Background",
+      "rgbMask": [
+        0.02,
+        0.02,
+        0.03
+      ]
+    },
+    {
+      "id": 1,
+      "label": "Terrain / Earth",
+      "rgbMask": [
+        0.36,
+        0.34,
+        0.24
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Asphalt / Roads",
+      "rgbMask": [
+        0.2,
+        0.22,
+        0.25
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Vegetation / Lawns / Palms",
+      "rgbMask": [
+        0.2,
+        0.68,
+        0.28
+      ]
+    },
+    {
+      "id": 4,
+      "label": "Water / Pools / Waterfall",
+      "rgbMask": [
+        0.1,
+        0.74,
+        0.86
+      ]
+    },
+    {
+      "id": 5,
+      "label": "Architectural Plaster / Walls / Ceilings",
+      "rgbMask": [
+        0.94,
+        0.92,
+        0.88
+      ]
+    },
+    {
+      "id": 6,
+      "label": "Natural Stone / Travertine / Marble",
+      "rgbMask": [
+        0.85,
+        0.73,
+        0.48
+      ]
+    },
+    {
+      "id": 7,
+      "label": "Architectural Glazing / Mirrors",
+      "rgbMask": [
+        0.32,
+        0.56,
+        0.92
+      ]
+    },
+    {
+      "id": 8,
+      "label": "Timber / Walnut / Oak / GRC Fins",
+      "rgbMask": [
+        0.58,
+        0.32,
+        0.16
+      ]
+    },
+    {
+      "id": 9,
+      "label": "Upholstery / Rugs / Bedding / Drapery",
+      "rgbMask": [
+        0.76,
+        0.52,
+        0.86
+      ]
+    },
+    {
+      "id": 10,
+      "label": "Metals / Fixtures / Luminaires",
+      "rgbMask": [
+        0.95,
+        0.42,
+        0.3
+      ]
+    },
+    {
+      "id": 11,
+      "label": "Surrounding Sector 59 / City Massing",
+      "rgbMask": [
+        0.52,
+        0.54,
+        0.58
+      ]
+    }
+  ],
+  "activeMaterialPassIndicesCount": 49,
+  "references": [
+    "cinematic-production/references/ref_brochure_p23_living_dining.png",
+    "cinematic-production/references/ref_brochure_p29_type3c_plan.png"
+  ],
+  "provenance": {
+    "verifiedFacts": "Verified property geometry & context: 7.782-acre parcel boundary (HRERA A-01), 5 towers (E/A/D/B/C) floor counts (S+31/S+31/S+30/S+33/S+30) per DTCP OCs, Copernicus DEM GLO-90 site datum (244.0 m AMSL), OpenStreetMap Sector 59 arterials & 1,568 building footprints, and Type 3C room dimensions from HRERA A-32/A-40 & Brochure p.29 (2,595 sq ft super / 1,432 sq ft carpet / 303 sq ft balcony).",
+    "approximateElements": "Approximate / procedural demonstration elements: indicative designer furniture silhouettes, fluted walnut millwork & cove lighting, stone/oak/linen surface finishes, non-structural accessories, and extrapolated exterior window horizon at +64 m floor height."
+  },
+  "outputs": {
+    "desktop": {
+      "keyframe": "cinematic-production/keyframes/13_living_and_dining_area_desktop.png",
+      "bytes": 1370886,
+      "depthMap": "cinematic-production/depth-maps/13_living_and_dining_area_desktop_depth.png",
+      "materialMask": "cinematic-production/depth-maps/13_living_and_dining_area_desktop_mask.png"
+    },
+    "portrait": {
+      "keyframe": "cinematic-production/keyframes/13_living_and_dining_area_portrait.png",
+      "bytes": 1358349,
+      "depthMap": "cinematic-production/depth-maps/13_living_and_dining_area_portrait_depth.png",
+      "materialMask": "cinematic-production/depth-maps/13_living_and_dining_area_portrait_mask.png"
+    }
+  },
+  "prompts": {
+    "enhancementPrompt": "cinematic-production/enhancement-prompts/13_living_and_dining_area.txt",
+    "videoPrompt": "cinematic-production/video-prompts/13_living_and_dining_area.txt"
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "sceneNumber": "11",
+  "slug": "furnished_apartment_dollhouse",
+  "title": "Fully Furnished Apartment Dollhouse",
+  "isHeroValidation": true,
+  "heroLabel": "Furnished apartment dollhouse",
+  "blendMode": "interior_3c_dollhouse",
+  "continuity": {
+    "transitionFrom": "10_extracted_apartment_architectural_model locked match-cut after assembly.",
+    "transitionTo": "12_living_room_entry descending smoothly down through cutaway ceiling into the marble Foyer entrance."
+  },
+  "cameras": {
+    "desktop": {
+      "orientation": "desktop",
+      "resolution": [
+        1600,
+        900
+      ],
+      "aspectRatio": "16:9",
+      "positionThreeYUp": [
+        -9.2,
+        14.8,
+        10.2
+      ],
+      "positionBlenderZUp": [
+        -9.2,
+        -10.2,
+        14.8
+      ],
+      "targetThreeYUp": [
+        0.2,
+        0.4,
+        0.2
+      ],
+      "targetBlenderZUp": [
+        0.2,
+        -0.2,
+        0.4
+      ],
+      "rotationEulerRad": [
+        0.761382,
+        0.0,
+        -0.75448
+      ],
+      "rotationEulerDeg": [
+        43.624,
+        0.0,
+        -43.229
+      ],
+      "quaternionWXYZ": [
+        0.863127,
+        0.345436,
+        -0.136867,
+        -0.341985
+      ],
+      "focalLengthMm": 28.0,
+      "sensorFit": "HORIZONTAL",
+      "sensorSizeMm": [
+        36.0,
+        20.25
+      ],
+      "fovDeg": {
+        "horizontal": 65.47,
+        "vertical": 39.761,
+        "diagonal": 72.824
+      }
+    },
+    "portrait": {
+      "orientation": "portrait",
+      "resolution": [
+        900,
+        1600
+      ],
+      "aspectRatio": "9:16",
+      "positionThreeYUp": [
+        -9.0,
+        15.6,
+        10.6
+      ],
+      "positionBlenderZUp": [
+        -9.0,
+        -10.6,
+        15.6
+      ],
+      "targetThreeYUp": [
+        0.2,
+        0.4,
+        0.2
+      ],
+      "targetBlenderZUp": [
+        0.2,
+        -0.2,
+        0.4
+      ],
+      "rotationEulerRad": [
+        0.740225,
+        -0.0,
+        -0.72425
+      ],
+      "rotationEulerDeg": [
+        42.412,
+        -0.0,
+        -41.496
+      ],
+      "quaternionWXYZ": [
+        0.871824,
+        0.338262,
+        -0.128144,
+        -0.330274
+      ],
+      "focalLengthMm": 24.0,
+      "sensorFit": "VERTICAL",
+      "sensorSizeMm": [
+        20.25,
+        36.0
+      ],
+      "fovDeg": {
+        "horizontal": 45.747,
+        "vertical": 73.74,
+        "diagonal": 81.425
+      }
+    }
+  },
+  "lighting": {
+    "preset": "afternoon",
+    "mood": "daylight",
+    "hdriFile": "kloofendal_43d_clear_puresky_1k.hdr",
+    "worldStrength": 0.92,
+    "exposure": -0.78,
+    "sunElevationDeg": 29.0,
+    "sunAzimuthDeg": 228.0,
+    "sunEnergy": 4.2,
+    "sunColor": [
+      1.0,
+      0.94,
+      0.86
+    ],
+    "sunDirectionBlenderZUp": [
+      -0.64997,
+      -0.58523,
+      0.48481
+    ],
+    "sunDirectionThreeYUp": [
+      -0.64997,
+      0.48481,
+      0.58523
+    ]
+  },
+  "mistRangeMeters": [
+    9.5,
+    22.0
+  ],
+  "architecturalGeometryIdentifiers": [
+    "Apt3C_Slab",
+    "Apt3C_Flooring",
+    "Apt3C_Columns",
+    "Apt3C_Walls_Ext",
+    "Apt3C_Walls_Int",
+    "Apt3C_Openings",
+    "Apt3C_Fittings",
+    "Apt3C_Furniture",
+    "Apt3C_Decor"
+  ],
+  "semanticMaterialSegmentationClasses": [
+    {
+      "id": 0,
+      "label": "Sky / Background",
+      "rgbMask": [
+        0.02,
+        0.02,
+        0.03
+      ]
+    },
+    {
+      "id": 1,
+      "label": "Terrain / Earth",
+      "rgbMask": [
+        0.36,
+        0.34,
+        0.24
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Asphalt / Roads",
+      "rgbMask": [
+        0.2,
+        0.22,
+        0.25
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Vegetation / Lawns / Palms",
+      "rgbMask": [
+        0.2,
+        0.68,
+        0.28
+      ]
+    },
+    {
+      "id": 4,
+      "label": "Water / Pools / Waterfall",
+      "rgbMask": [
+        0.1,
+        0.74,
+        0.86
+      ]
+    },
+    {
+      "id": 5,
+      "label": "Architectural Plaster / Walls / Ceilings",
+      "rgbMask": [
+        0.94,
+        0.92,
+        0.88
+      ]
+    },
+    {
+      "id": 6,
+      "label": "Natural Stone / Travertine / Marble",
+      "rgbMask": [
+        0.85,
+        0.73,
+        0.48
+      ]
+    },
+    {
+      "id": 7,
+      "label": "Architectural Glazing / Mirrors",
+      "rgbMask": [
+        0.32,
+        0.56,
+        0.92
+      ]
+    },
+    {
+      "id": 8,
+      "label": "Timber / Walnut / Oak / GRC Fins",
+      "rgbMask": [
+        0.58,
+        0.32,
+        0.16
+      ]
+    },
+    {
+      "id": 9,
+      "label": "Upholstery / Rugs / Bedding / Drapery",
+      "rgbMask": [
+        0.76,
+        0.52,
+        0.86
+      ]
+    },
+    {
+      "id": 10,
+      "label": "Metals / Fixtures / Luminaires",
+      "rgbMask": [
+        0.95,
+        0.42,
+        0.3
+      ]
+    },
+    {
+      "id": 11,
+      "label": "Surrounding Sector 59 / City Massing",
+      "rgbMask": [
+        0.52,
+        0.54,
+        0.58
+      ]
+    }
+  ],
+  "activeMaterialPassIndicesCount": 24,
+  "references": [
+    "cinematic-production/references/ref_brochure_p29_type3c_plan.png",
+    "cinematic-production/references/ref_brochure_p23_living_dining.png"
+  ],
+  "provenance": {
+    "verifiedFacts": "Verified property geometry & context: 7.782-acre parcel boundary (HRERA A-01), 5 towers (E/A/D/B/C) floor counts (S+31/S+31/S+30/S+33/S+30) per DTCP OCs, Copernicus DEM GLO-90 site datum (244.0 m AMSL), OpenStreetMap Sector 59 arterials & 1,568 building footprints, and Type 3C room dimensions from HRERA A-32/A-40 & Brochure p.29 (2,595 sq ft super / 1,432 sq ft carpet / 303 sq ft balcony).",
+    "approximateElements": "Approximate / procedural demonstration elements: indicative designer furniture silhouettes, fluted walnut millwork & cove lighting, stone/oak/linen surface finishes, non-structural accessories, and extrapolated exterior window horizon at +64 m floor height."
+  },
+  "outputs": {
+    "desktop": {
+      "keyframe": "cinematic-production/keyframes/11_furnished_apartment_dollhouse_desktop.png",
+      "bytes": 1517656,
+      "depthMap": "cinematic-production/depth-maps/11_furnished_apartment_dollhouse_desktop_depth.png",
+      "materialMask": "cinematic-production/depth-maps/11_furnished_apartment_dollhouse_desktop_mask.png"
+    },
+    "portrait": {
+      "keyframe": "cinematic-production/keyframes/11_furnished_apartment_dollhouse_portrait.png",
+      "bytes": 1442450,
+      "depthMap": "cinematic-production/depth-maps/11_furnished_apartment_dollhouse_portrait_depth.png",
+      "materialMask": "cinematic-production/depth-maps/11_furnished_apartment_dollhouse_portrait_mask.png"
+    }
+  },
+  "prompts": {
+    "enhancementPrompt": "cinematic-production/enhancement-prompts/11_furnished_apartment_dollhouse.txt",
+    "videoPrompt": "cinematic-production/video-prompts/11_furnished_apartment_dollhouse.txt"
+  }
+}

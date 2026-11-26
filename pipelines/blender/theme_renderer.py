@@ -19,6 +19,8 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import MODELS_SOURCE_DIR, RENDERS_DIR, REPO_ROOT
+from apartment_builder import append_outdoor_window_horizon
+from materials import setup_hdri_world_and_compositor
 
 PUBLIC_THEMES_DIR = REPO_ROOT / "public" / "assets" / "renders" / "themes"
 RENDERS_THEMES_DIR = RENDERS_DIR / "themes"
@@ -107,13 +109,16 @@ def _set_bsdf(mat_name: str, rgba: tuple[float, float, float, float], rough: flo
     bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
     if bsdf is None:
         return
-    bsdf.inputs["Roughness"].default_value = rough
+    if not bsdf.inputs["Roughness"].links:
+        bsdf.inputs["Roughness"].default_value = rough
     if "Base Color" in bsdf.inputs:
         bsdf.inputs["Base Color"].default_value = rgba
-    # Also tint MixRGB/ColorRamp if procedural texture drives Base Color
     for link in list(bsdf.inputs["Base Color"].links):
         src = link.from_node
-        if src.type == "VALTORGB" and hasattr(src, "color_ramp") and len(src.color_ramp.elements) >= 2:
+        if src.type == "MIX":
+            src.inputs[7].default_value = rgba
+            src.inputs["Factor"].default_value = 0.88
+        elif src.type == "VALTORGB" and hasattr(src, "color_ramp") and len(src.color_ramp.elements) >= 2:
             src.color_ramp.elements[0].color = rgba
             src.color_ramp.elements[1].color = (
                 min(1.0, rgba[0] * 1.12),
@@ -129,35 +134,17 @@ def _setup_mood(mood: str) -> None:
         if obj.type == "LIGHT":
             bpy.data.objects.remove(obj, do_unlink=True)
 
-    world = scene.world or bpy.data.worlds.new("ThemeSky")
-    scene.world = world
-    if not world.use_nodes:
-        world.use_nodes = True
-    nt = world.node_tree
-    nt.nodes.clear()
-    bg = nt.nodes.new("ShaderNodeBackground")
-    out = nt.nodes.new("ShaderNodeOutputWorld")
-    nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
-
     if mood == "midnight":
-        bg.inputs["Color"].default_value = (0.04, 0.05, 0.08, 1.0)
-        bg.inputs["Strength"].default_value = 0.25
-        scene.view_settings.exposure = -0.20
-        sun_e, sun_c, elev = 0.35, (0.62, 0.72, 1.0), 8.0
+        setup_hdri_world_and_compositor(scene, mood="twilight", sun_elev_deg=8.0, sun_az_deg=145.0, exposure=-0.25)
+        sun_e, sun_c, elev = 0.45, (0.62, 0.72, 1.0), 8.0
     elif mood == "evening":
-        bg.inputs["Color"].default_value = (0.28, 0.22, 0.20, 1.0)
-        bg.inputs["Strength"].default_value = 0.32
-        scene.view_settings.exposure = -0.35
-        sun_e, sun_c, elev = 2.6, (1.0, 0.70, 0.44), 11.0
+        setup_hdri_world_and_compositor(scene, mood="sunset", sun_elev_deg=11.0, sun_az_deg=145.0, exposure=-0.40)
+        sun_e, sun_c, elev = 2.6, (1.0, 0.72, 0.46), 11.0
     elif mood == "nordic":
-        bg.inputs["Color"].default_value = (0.68, 0.76, 0.84, 1.0)
-        bg.inputs["Strength"].default_value = 0.58
-        scene.view_settings.exposure = -0.55
+        setup_hdri_world_and_compositor(scene, mood="daylight", sun_elev_deg=38.0, sun_az_deg=145.0, exposure=-0.65)
         sun_e, sun_c, elev = 2.1, (0.98, 0.99, 1.0), 38.0
     else:
-        bg.inputs["Color"].default_value = (0.58, 0.64, 0.72, 1.0)
-        bg.inputs["Strength"].default_value = 0.45
-        scene.view_settings.exposure = -0.45
+        setup_hdri_world_and_compositor(scene, mood="daylight", sun_elev_deg=34.0, sun_az_deg=145.0, exposure=-0.55)
         sun_e, sun_c, elev = 2.9, (1.0, 0.94, 0.84), 34.0
 
     sd = bpy.data.lights.new("Theme_Sun", type="SUN")
@@ -192,6 +179,7 @@ def render_themes(samples: int = 18) -> list[dict]:
     RENDERS_THEMES_DIR.mkdir(parents=True, exist_ok=True)
 
     bpy.ops.wm.open_mainfile(filepath=str(blend_file))
+    append_outdoor_window_horizon()
     ceil_obj = bpy.data.objects.get("Apt3C_Ceiling")
     if ceil_obj is not None:
         ceil_obj.hide_render = False

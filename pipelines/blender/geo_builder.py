@@ -39,36 +39,48 @@ GEO_CACHE_PATH = REPO_ROOT / "research" / "data" / "geo-geometry-cache.json"
 
 
 def build_geo_materials() -> dict[str, bpy.types.Material]:
-    """Create moody editorial studio materials for city & Sector 59 geography.
+    """Create grounded photorealistic materials for city & Sector 59 geography.
 
-    Keeps Base Color unlinked on Principled BSDF so glTF 2.0 exports exact sRGB/linear
-    hues to Three.js while procedural Noise drives subtle Cycles micro-bump.
+    Attaches Poly Haven sparse_grass & worn_asphalt PBR sets cleanly while preserving
+    authentic base colors for glTF WebGL fallback / shared PBR augmentation.
     """
+    from materials import attach_pbr_image_set
+
     mats: dict[str, bpy.types.Material] = {}
 
     specs = [
-        ("city_plains", "Mat_CityPlains", (0.034, 0.052, 0.040, 1.0), (0.046, 0.068, 0.050, 1.0), 0.94, 0.0, 0.22),
-        ("city_ridge", "Mat_AravalliRidge", (0.068, 0.090, 0.046, 1.0), (0.094, 0.118, 0.062, 1.0), 0.90, 0.0, 0.30),
-        ("city_green", "Mat_CityGreenBelt", (0.028, 0.105, 0.038, 1.0), (0.046, 0.145, 0.055, 1.0), 0.85, 0.0, 0.18),
-        ("city_arterial", "Mat_CityArterial", (0.022, 0.025, 0.025, 1.0), (0.034, 0.038, 0.037, 1.0), 0.80, 0.04, 0.10),
-        ("city_secondary", "Mat_CitySecondaryRoad", (0.028, 0.032, 0.031, 1.0), (0.042, 0.046, 0.044, 1.0), 0.86, 0.0, 0.08),
-        ("city_metro", "Mat_RapidMetroSpine", (0.640, 0.510, 0.240, 1.0), (0.760, 0.620, 0.320, 1.0), 0.32, 0.62, 0.05),
-        ("s59_ground", "Mat_Sector59Ground", (0.038, 0.058, 0.043, 1.0), (0.052, 0.075, 0.055, 1.0), 0.92, 0.0, 0.20),
-        ("s59_road", "Mat_Sector59Street", (0.024, 0.027, 0.026, 1.0), (0.036, 0.040, 0.038, 1.0), 0.84, 0.0, 0.10),
-        ("s59_water", "Mat_Sector59Water", (0.045, 0.220, 0.255, 1.0), (0.080, 0.295, 0.325, 1.0), 0.08, 0.18, 0.10),
-        ("bldg_high", "Mat_ContextHighrise", (0.215, 0.220, 0.202, 1.0), (0.265, 0.270, 0.246, 1.0), 0.68, 0.06, 0.08),
-        ("bldg_mid", "Mat_ContextMidrise", (0.175, 0.182, 0.165, 1.0), (0.215, 0.222, 0.200, 1.0), 0.76, 0.04, 0.10),
-        ("bldg_low", "Mat_ContextLowrise", (0.138, 0.144, 0.130, 1.0), (0.172, 0.178, 0.160, 1.0), 0.82, 0.02, 0.12),
-        ("bldg_glass", "Mat_ContextCommercial", (0.095, 0.175, 0.195, 1.0), (0.125, 0.215, 0.240, 1.0), 0.22, 0.45, 0.04),
+        ("city_plains", "Mat_CityPlains", (0.075, 0.095, 0.068, 1.0), (0.105, 0.128, 0.090, 1.0), 0.92, 0.0, 0.22, "grass_turf", 0.015),
+        ("city_ridge", "Mat_AravalliRidge", (0.088, 0.120, 0.056, 1.0), (0.125, 0.158, 0.078, 1.0), 0.88, 0.0, 0.30, "grass_turf", 0.025),
+        ("city_green", "Mat_CityGreenBelt", (0.036, 0.135, 0.045, 1.0), (0.058, 0.180, 0.068, 1.0), 0.84, 0.0, 0.18, "grass_turf", 0.08),
+        ("city_arterial", "Mat_CityArterial", (0.035, 0.038, 0.039, 1.0), (0.052, 0.056, 0.057, 1.0), 0.78, 0.04, 0.10, "asphalt", 0.06),
+        ("city_secondary", "Mat_CitySecondaryRoad", (0.044, 0.048, 0.046, 1.0), (0.062, 0.067, 0.064, 1.0), 0.84, 0.0, 0.08, "asphalt", 0.08),
+        ("city_metro", "Mat_RapidMetroSpine", (0.640, 0.510, 0.240, 1.0), (0.760, 0.620, 0.320, 1.0), 0.32, 0.62, 0.05, None, 0.1),
+        ("s59_ground", "Mat_Sector59Ground", (0.082, 0.105, 0.074, 1.0), (0.112, 0.138, 0.095, 1.0), 0.90, 0.0, 0.20, "grass_turf", 0.04),
+        ("s59_road", "Mat_Sector59Street", (0.038, 0.042, 0.041, 1.0), (0.054, 0.058, 0.056, 1.0), 0.82, 0.0, 0.10, "asphalt", 0.10),
+        ("s59_water", "Mat_Sector59Water", (0.045, 0.250, 0.285, 1.0), (0.080, 0.335, 0.365, 1.0), 0.05, 0.18, 0.10, None, 0.1),
+        ("bldg_high", "Mat_ContextHighrise", (0.310, 0.300, 0.275, 1.0), (0.375, 0.360, 0.330, 1.0), 0.62, 0.06, 0.08, "white_plaster", 0.18),
+        ("bldg_mid", "Mat_ContextMidrise", (0.255, 0.250, 0.228, 1.0), (0.305, 0.298, 0.272, 1.0), 0.72, 0.04, 0.10, "travertine", 0.16),
+        ("bldg_low", "Mat_ContextLowrise", (0.205, 0.198, 0.178, 1.0), (0.250, 0.242, 0.218, 1.0), 0.78, 0.02, 0.12, "white_plaster", 0.20),
+        ("bldg_glass", "Mat_ContextCommercial", (0.105, 0.195, 0.225, 1.0), (0.140, 0.240, 0.275, 1.0), 0.16, 0.48, 0.04, "facade_windows", 0.06),
     ]
 
-    for key, mat_name, col_a, col_b, rough, metal, bump_str in specs:
+    for key, mat_name, col_a, col_b, rough, metal, bump_str, pbr_slug, uv_sc in specs:
         mat, nt, bsdf = _get_or_create_material(mat_name)
         bsdf.inputs["Roughness"].default_value = rough
         bsdf.inputs["Metallic"].default_value = metal
-        _add_procedural_noise_bump(
-            nt, bsdf, scale=1.4, detail=5.0, strength=bump_str, color_a=col_a, color_b=col_b
-        )
+        if pbr_slug and attach_pbr_image_set(
+            nt,
+            bsdf,
+            pbr_slug,
+            uv_scale=uv_sc,
+            tint_rgba=tuple((a + b) * 0.5 for a, b in zip(col_a, col_b)),
+            normal_strength=0.45,
+        ):
+            bsdf.inputs["Base Color"].default_value = tuple((a + b) * 0.5 for a, b in zip(col_a, col_b))
+        else:
+            _add_procedural_noise_bump(
+                nt, bsdf, scale=1.4, detail=5.0, strength=bump_str, color_a=col_a, color_b=col_b
+            )
         mats[key] = mat
 
     return mats
@@ -287,19 +299,20 @@ def build_city_gurugram(cache: dict) -> dict:
 
     city_grid = cache["cityGridRows"]
 
-    # 1. Copernicus DEM Topography (~13km x 13km, plains vs Aravalli ridge)
+    # 1. Copernicus DEM Topography (~13km x 13km) + seamless 28km regional plain skirt to dissolve horizon
     bm_dem = bmesh.new()
     _add_dem_surface(
         bm_dem,
         city_grid,
-        subdiv_factor=2,
+        subdiv_factor=3,
         plain_mat_idx=0,
         ridge_mat_idx=1,
         ridge_threshold_m=15.0,
         cutout_half_box=120.0,
     )
+    add_box_to_bmesh(bm_dem, (28000.0, 28000.0, 2.0), (0.0, 0.0, -4.8), mat_index=0)
     bmesh.ops.recalc_face_normals(bm_dem, faces=bm_dem.faces)
-    dem_mesh = finalize_bmesh_to_mesh(bm_dem, "Mesh_City_DEM", [mats["city_plains"], mats["city_ridge"]])
+    dem_mesh = finalize_bmesh_to_mesh(bm_dem, "Mesh_City_DEM", [mats["city_plains"], mats["city_ridge"]], uv_scale=0.015)
     link_object("City_Copernicus_Terrain", dem_mesh, (0.0, 0.0, 0.0), root, col)
 
     # 2. City Highways & Expressways + Rapid Metro Corridor
@@ -408,10 +421,10 @@ def build_sector59_context(cache: dict) -> dict:
     infra_mesh = finalize_bmesh_to_mesh(bm_infra, "Mesh_Sector59_Streets_Greens", infra_mats)
     link_object("Sector59_Streets_And_Parks", infra_mesh, (0.0, 0.0, 0.0), root, col)
 
-    # 3. Extruded OSM Context Buildings (1,568 buildings outside Elevate's parcel)
+    # 3. Extruded OSM Context Buildings with roof crowns (1,568 buildings outside Elevate's parcel)
     bm_bldgs = bmesh.new()
     bldg_mats = [mats["bldg_high"], mats["bldg_mid"], mats["bldg_low"], mats["bldg_glass"]]
-    for b in cache["s59Buildings"]:
+    for idx_b, b in enumerate(cache["s59Buildings"]):
         h = float(b["heightM"])
         kind = str(b.get("kind", "yes")).lower()
         if kind in ("commercial", "hotel", "office"):
@@ -422,10 +435,17 @@ def build_sector59_context(cache: dict) -> dict:
             mat_idx = 1
         else:
             mat_idx = 2
-        _add_polygon_patch(bm_bldgs, b["pts"], float(b["baseZM"]) - 0.5, h, mat_idx)
+        bz = float(b["baseZM"]) - 0.5
+        _add_polygon_patch(bm_bldgs, b["pts"], bz, h, mat_idx)
+        # Subtle roof mechanical penthouse & facade top rim on mid/highrise blocks
+        if h >= 15.0 and len(b["pts"]) >= 3:
+            cx = sum(p[0] for p in b["pts"]) / len(b["pts"])
+            cy = sum(p[1] for p in b["pts"]) / len(b["pts"])
+            span = min(7.0, max(2.8, math.hypot(b["pts"][0][0] - cx, b["pts"][0][1] - cy) * 0.42))
+            add_box_to_bmesh(bm_bldgs, (span, span * 0.8, 1.8), (cx, cy, bz + h + 0.9), mat_index=1 if mat_idx == 0 else 2, rot_z=(idx_b % 5) * 0.25)
 
     bmesh.ops.recalc_face_normals(bm_bldgs, faces=bm_bldgs.faces)
-    bldgs_mesh = finalize_bmesh_to_mesh(bm_bldgs, "Mesh_Sector59_Buildings", bldg_mats)
+    bldgs_mesh = finalize_bmesh_to_mesh(bm_bldgs, "Mesh_Sector59_Buildings", bldg_mats, uv_scale=0.14)
     link_object("Sector59_Buildings_Massing", bldgs_mesh, (0.0, 0.0, 0.0), root, col)
 
     blend_path = MODELS_SOURCE_DIR / "elevate_sector59_context.blend"

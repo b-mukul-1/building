@@ -1,0 +1,302 @@
+{
+  "sceneNumber": "01",
+  "slug": "gurugram_wide_aerial",
+  "title": "Gurugram Wide Aerial",
+  "isHeroValidation": false,
+  "heroLabel": null,
+  "blendMode": "exterior_full",
+  "continuity": {
+    "transitionFrom": "Opening aerial establishing shot above Gurugram plains & Aravalli ridge.",
+    "transitionTo": "02_sector59_neighbourhood (glides down Golf Course Extension Road corridor)."
+  },
+  "cameras": {
+    "desktop": {
+      "orientation": "desktop",
+      "resolution": [
+        1600,
+        900
+      ],
+      "aspectRatio": "16:9",
+      "positionThreeYUp": [
+        -680.0,
+        390.0,
+        960.0
+      ],
+      "positionBlenderZUp": [
+        -680.0,
+        -960.0,
+        390.0
+      ],
+      "targetThreeYUp": [
+        0.0,
+        32.0,
+        -80.0
+      ],
+      "targetBlenderZUp": [
+        0.0,
+        80.0,
+        32.0
+      ],
+      "rotationEulerRad": [
+        1.290283,
+        0.0,
+        -0.579074
+      ],
+      "rotationEulerDeg": [
+        73.928,
+        0.0,
+        -33.179
+      ],
+      "quaternionWXYZ": [
+        0.765757,
+        0.576283,
+        -0.17168,
+        -0.228126
+      ],
+      "focalLengthMm": 24.0,
+      "sensorFit": "HORIZONTAL",
+      "sensorSizeMm": [
+        36.0,
+        20.25
+      ],
+      "fovDeg": {
+        "horizontal": 73.74,
+        "vertical": 45.747,
+        "diagonal": 81.425
+      }
+    },
+    "portrait": {
+      "orientation": "portrait",
+      "resolution": [
+        900,
+        1600
+      ],
+      "aspectRatio": "9:16",
+      "positionThreeYUp": [
+        -590.0,
+        420.0,
+        880.0
+      ],
+      "positionBlenderZUp": [
+        -590.0,
+        -880.0,
+        420.0
+      ],
+      "targetThreeYUp": [
+        0.0,
+        36.0,
+        -40.0
+      ],
+      "targetBlenderZUp": [
+        0.0,
+        40.0,
+        36.0
+      ],
+      "rotationEulerRad": [
+        1.232921,
+        -0.0,
+        -0.570238
+      ],
+      "rotationEulerDeg": [
+        70.641,
+        -0.0,
+        -32.672
+      ],
+      "quaternionWXYZ": [
+        0.782989,
+        0.55481,
+        -0.162617,
+        -0.229498
+      ],
+      "focalLengthMm": 22.0,
+      "sensorFit": "VERTICAL",
+      "sensorSizeMm": [
+        20.25,
+        36.0
+      ],
+      "fovDeg": {
+        "horizontal": 49.426,
+        "vertical": 78.579,
+        "diagonal": 86.38
+      }
+    }
+  },
+  "lighting": {
+    "preset": "afternoon",
+    "mood": "daylight",
+    "hdriFile": "kloofendal_43d_clear_puresky_1k.hdr",
+    "worldStrength": 0.92,
+    "exposure": -0.78,
+    "sunElevationDeg": 29.0,
+    "sunAzimuthDeg": 228.0,
+    "sunEnergy": 4.2,
+    "sunColor": [
+      1.0,
+      0.94,
+      0.86
+    ],
+    "sunDirectionBlenderZUp": [
+      -0.64997,
+      -0.58523,
+      0.48481
+    ],
+    "sunDirectionThreeYUp": [
+      -0.64997,
+      0.48481,
+      0.58523
+    ]
+  },
+  "mistRangeMeters": [
+    140.0,
+    2200.0
+  ],
+  "architecturalGeometryIdentifiers": [
+    "City_Terrain_DEM",
+    "City_Arterial_Roads",
+    "City_Rapid_Metro",
+    "City_Green_Parks",
+    "Sector59_Buildings",
+    "Tower_A",
+    "Tower_B",
+    "Tower_C",
+    "Tower_D",
+    "Tower_E"
+  ],
+  "semanticMaterialSegmentationClasses": [
+    {
+      "id": 0,
+      "label": "Sky / Background",
+      "rgbMask": [
+        0.02,
+        0.02,
+        0.03
+      ]
+    },
+    {
+      "id": 1,
+      "label": "Terrain / Earth",
+      "rgbMask": [
+        0.36,
+        0.34,
+        0.24
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Asphalt / Roads",
+      "rgbMask": [
+        0.2,
+        0.22,
+        0.25
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Vegetation / Lawns / Palms",
+      "rgbMask": [
+        0.2,
+        0.68,
+        0.28
+      ]
+    },
+    {
+      "id": 4,
+      "label": "Water / Pools / Waterfall",
+      "rgbMask": [
+        0.1,
+        0.74,
+        0.86
+      ]
+    },
+    {
+      "id": 5,
+      "label": "Architectural Plaster / Walls / Ceilings",
+      "rgbMask": [
+        0.94,
+        0.92,
+        0.88
+      ]
+    },
+    {
+      "id": 6,
+      "label": "Natural Stone / Travertine / Marble",
+      "rgbMask": [
+        0.85,
+        0.73,
+        0.48
+      ]
+    },
+    {
+      "id": 7,
+      "label": "Architectural Glazing / Mirrors",
+      "rgbMask": [
+        0.32,
+        0.56,
+        0.92
+      ]
+    },
+    {
+      "id": 8,
+      "label": "Timber / Walnut / Oak / GRC Fins",
+      "rgbMask": [
+        0.58,
+        0.32,
+        0.16
+      ]
+    },
+    {
+      "id": 9,
+      "label": "Upholstery / Rugs / Bedding / Drapery",
+      "rgbMask": [
+        0.76,
+        0.52,
+        0.86
+      ]
+    },
+    {
+      "id": 10,
+      "label": "Metals / Fixtures / Luminaires",
+      "rgbMask": [
+        0.95,
+        0.42,
+        0.3
+      ]
+    },
+    {
+      "id": 11,
+      "label": "Surrounding Sector 59 / City Massing",
+      "rgbMask": [
+        0.52,
+        0.54,
+        0.58
+      ]
+    }
+  ],
+  "activeMaterialPassIndicesCount": 35,
+  "references": [
+    "cinematic-production/references/ref_hrera_site_plan.png",
+    "cinematic-production/references/ref_brochure_p06_aerial.png"
+  ],
+  "provenance": {
+    "verifiedFacts": "Verified property geometry & context: 7.782-acre parcel boundary (HRERA A-01), 5 towers (E/A/D/B/C) floor counts (S+31/S+31/S+30/S+33/S+30) per DTCP OCs, Copernicus DEM GLO-90 site datum (244.0 m AMSL), OpenStreetMap Sector 59 arterials & 1,568 building footprints, and Type 3C room dimensions from HRERA A-32/A-40 & Brochure p.29 (2,595 sq ft super / 1,432 sq ft carpet / 303 sq ft balcony).",
+    "approximateElements": "Approximate / procedural demonstration elements: facade window mullions, courtyard paver tiling, landscaped foliage species placement, surrounding OSM uniform extrusions without facade photos, and Phase I Towers A/B typical wing arrangement derived from Brochure p.27 (2018 CAD pending)."
+  },
+  "outputs": {
+    "desktop": {
+      "keyframe": "cinematic-production/keyframes/01_gurugram_wide_aerial_desktop.png",
+      "bytes": 1622310,
+      "depthMap": "cinematic-production/depth-maps/01_gurugram_wide_aerial_desktop_depth.png",
+      "materialMask": "cinematic-production/depth-maps/01_gurugram_wide_aerial_desktop_mask.png"
+    },
+    "portrait": {
+      "keyframe": "cinematic-production/keyframes/01_gurugram_wide_aerial_portrait.png",
+      "bytes": 1608967,
+      "depthMap": "cinematic-production/depth-maps/01_gurugram_wide_aerial_portrait_depth.png",
+      "materialMask": "cinematic-production/depth-maps/01_gurugram_wide_aerial_portrait_mask.png"
+    }
+  },
+  "prompts": {
+    "enhancementPrompt": "cinematic-production/enhancement-prompts/01_gurugram_wide_aerial.txt",
+    "videoPrompt": "cinematic-production/video-prompts/01_gurugram_wide_aerial.txt"
+  }
+}

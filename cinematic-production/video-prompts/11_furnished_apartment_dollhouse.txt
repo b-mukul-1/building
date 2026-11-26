@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 11: FULLY FURNISHED APARTMENT DOLLHOUSE
+==============================================================================
+Incoming Continuity: 10_extracted_apartment_architectural_model locked match-cut after assembly.
+Outgoing Continuity: 12_living_room_entry descending smoothly down through cutaway ceiling into the marble Foyer entrance.
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Smooth descending crane camera diving down from the isometric dollhouse overview directly into the marble Foyer doorway as ceiling coves restore overhead.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

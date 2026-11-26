@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 08: SELECTED TOWER EXTERIOR
+==============================================================================
+Incoming Continuity: 07_tower_facade_from_ground_level climbing into dedicated mid-air inspection orbit around Tower A.
+Outgoing Continuity: 09_selected_floor_perspective vertically separating floors around Tower A Level 18.
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Smooth focus lock around Tower A transitioning straight into architectural floor disassembly as Level 18 separates horizontally.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

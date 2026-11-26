@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 09: SELECTED FLOOR PERSPECTIVE
+==============================================================================
+Incoming Continuity: 08_selected_tower_exterior as Tower A floors separate vertically and Level 18 slides forward.
+Outgoing Continuity: 10_extracted_apartment_architectural_model isolating the corner Type 3C wing floorplate.
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Precision architectural disassembly zoom closing into the extracted SE wing of Floor 18, fading adjacent floors into the isolated Type 3C architectural shell.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

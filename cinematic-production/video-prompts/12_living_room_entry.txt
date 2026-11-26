@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 12: LIVING ROOM ENTRY
+==============================================================================
+Incoming Continuity: 11_furnished_apartment_dollhouse arriving cleanly at human eye height in Foyer.
+Outgoing Continuity: 13_living_and_dining_area gliding forward past the dining gallery into full living perspective.
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Gentle eye-level steadicam glide moving from the Foyer doorway across the marble dining area into the open living space.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

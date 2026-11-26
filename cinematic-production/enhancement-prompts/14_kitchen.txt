@@ -1,0 +1,17 @@
+ELEVATE CINEMATIC PRODUCTION — AI ENHANCEMENT PROMPT · SCENE 14: KITCHEN
+==============================================================================
+Hero Validation Frame: No
+Locked Geometries: Apt3C_Ceiling, Apt3C_Fittings, Apt3C_Flooring, Apt3C_Openings, Room:kitchen, Room:utility_balcony
+Desktop Ref: cinematic-production/keyframes/14_kitchen_desktop.png
+Portrait Ref: cinematic-production/keyframes/14_kitchen_portrait.png
+Depth Map Guidance: cinematic-production/depth-maps/14_kitchen_desktop_depth.png
+Segmentation Mask: cinematic-production/depth-maps/14_kitchen_desktop_mask.png
+Primary References: ref_brochure_p24_kitchen.png, ref_brochure_p29_type3c_plan.png
+
+PROMPT:
+Photorealistic luxury architectural photograph inside Elevate Type 3C modular kitchen (14'1" x 8'4") with parallel Calacatta gold marble countertops, matte taupe upper & lower lacquer cabinetry with continuous under-cabinet warm LED grazing, brushed steel hood, refrigerator column, slate flooring, and glazed door to Utility Balcony. Strictly preserve cabinet proportions and perspective.
+
+STRICT ARCHITECTURAL GUARDRAILS:
+- Verified property geometry & context: 7.782-acre parcel boundary (HRERA A-01), 5 towers (E/A/D/B/C) floor counts (S+31/S+31/S+30/S+33/S+30) per DTCP OCs, Copernicus DEM GLO-90 site datum (244.0 m AMSL), OpenStreetMap Sector 59 arterials & 1,568 building footprints, and Type 3C room dimensions from HRERA A-32/A-40 & Brochure p.29 (2,595 sq ft super / 1,432 sq ft carpet / 303 sq ft balcony).
+- Approximate / procedural demonstration elements: indicative designer furniture silhouettes, fluted walnut millwork & cove lighting, stone/oak/linen surface finishes, non-structural accessories, and extrapolated exterior window horizon at +64 m floor height.
+- Maintain locked perspective, camera lens (19.0mm desktop / 18.0mm portrait), sun azimuth 228.0 deg / elevation 29.0 deg (afternoon), and edge fidelity matching depth & segmentation maps.

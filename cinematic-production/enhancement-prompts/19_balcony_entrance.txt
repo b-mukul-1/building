@@ -1,0 +1,17 @@
+ELEVATE CINEMATIC PRODUCTION — AI ENHANCEMENT PROMPT · SCENE 19: BALCONY ENTRANCE
+==============================================================================
+Hero Validation Frame: No
+Locked Geometries: Apt3C_Openings, Apt3C_Decor, Apt3C_Flooring, Room:living_dining, Room:balcony_main
+Desktop Ref: cinematic-production/keyframes/19_balcony_entrance_desktop.png
+Portrait Ref: cinematic-production/keyframes/19_balcony_entrance_portrait.png
+Depth Map Guidance: cinematic-production/depth-maps/19_balcony_entrance_desktop_depth.png
+Segmentation Mask: cinematic-production/depth-maps/19_balcony_entrance_desktop_mask.png
+Primary References: ref_brochure_p10_balcony.png, ref_brochure_p23_living_dining.png
+
+PROMPT:
+Architectural indoor-outdoor threshold photograph looking straight through the bronze-framed sliding doors onto Elevate Type 3C's 1.8m wide timber-decked L-balcony, pleated ecru draperies, terrazzo palm planter, and clear laminated glass balustrade opening to sky & courtyard below.
+
+STRICT ARCHITECTURAL GUARDRAILS:
+- Verified property geometry & context: 7.782-acre parcel boundary (HRERA A-01), 5 towers (E/A/D/B/C) floor counts (S+31/S+31/S+30/S+33/S+30) per DTCP OCs, Copernicus DEM GLO-90 site datum (244.0 m AMSL), OpenStreetMap Sector 59 arterials & 1,568 building footprints, and Type 3C room dimensions from HRERA A-32/A-40 & Brochure p.29 (2,595 sq ft super / 1,432 sq ft carpet / 303 sq ft balcony).
+- Approximate / procedural demonstration elements: indicative designer furniture silhouettes, fluted walnut millwork & cove lighting, stone/oak/linen surface finishes, non-structural accessories, and extrapolated exterior window horizon at +64 m floor height.
+- Maintain locked perspective, camera lens (20.0mm desktop / 18.0mm portrait), sun azimuth 228.0 deg / elevation 29.0 deg (afternoon), and edge fidelity matching depth & segmentation maps.

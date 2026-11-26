@@ -23,7 +23,7 @@ export function scrollWindowToProgress(journeyProgress: number, spreadOverride?:
     return;
   }
 
-  const track = Math.max(1, section.offsetHeight - window.innerHeight + 58);
+  const track = Math.max(1, section.offsetHeight - window.innerHeight + 50);
   const targetFrac =
     clampedJourney < 1
       ? clampedJourney * DESCENT_END_SCROLL_FRAC

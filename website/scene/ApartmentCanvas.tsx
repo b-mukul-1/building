@@ -25,19 +25,22 @@ export function ApartmentCanvas() {
   const shellRef = useRef<HTMLDivElement | null>(null);
   const pinContainerRef = useRef<HTMLDivElement | null>(null);
   const webglOk = React.useMemo(() => detectWebGLSupport(), []);
-  const [nearViewport, setNearViewport] = useState(false);
+  const [hasMountedOnce, setHasMountedOnce] = useState(false);
 
   useEffect(() => {
     const el = shellRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
-      setNearViewport(true);
+      setHasMountedOnce(true);
       return;
     }
     const obs = new IntersectionObserver(
       (entries) => {
-        if (entries[0]) setNearViewport(entries[0].isIntersecting);
+        if (entries[0]?.isIntersecting) {
+          setHasMountedOnce(true);
+          obs.disconnect();
+        }
       },
-      { rootMargin: '120px 0px' },
+      { rootMargin: '40px 0px' },
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -70,22 +73,24 @@ export function ApartmentCanvas() {
 
   return (
     <div ref={shellRef} className="apt3c-canvas-shell">
-      <Canvas
-        aria-label="Interactive 3D Type 3C blueprint-to-reality apartment showcase"
-        frameloop={nearViewport ? 'always' : 'demand'}
-        dpr={[1, 1.5]}
-        shadows
-        camera={{ fov: 36, near: 0.25, far: 160, position: [-11.5, 11.2, 12.6] }}
-        gl={{ antialias: true, powerPreference: 'high-performance', localClippingEnabled: true }}
-      >
-        <Suspense fallback={null}>
-          <StudioEnvironment
-            mood={lightingPreset === 'evening' ? 'evening' : 'daylight'}
-            intensity={lightingPreset === 'evening' ? 0.55 : 0.72}
-          />
-          <ApartmentInteriorScene pinContainerRef={pinContainerRef} />
-        </Suspense>
-      </Canvas>
+      {hasMountedOnce ? (
+        <Canvas
+          aria-label="Interactive 3D Type 3C blueprint-to-reality apartment showcase"
+          frameloop="demand"
+          dpr={[1, 1.5]}
+          shadows
+          camera={{ fov: 36, near: 0.25, far: 160, position: [-11.5, 11.2, 12.6] }}
+          gl={{ antialias: true, powerPreference: 'high-performance', localClippingEnabled: true }}
+        >
+          <Suspense fallback={null}>
+            <StudioEnvironment
+              mood={lightingPreset === 'evening' ? 'evening' : 'daylight'}
+              intensity={lightingPreset === 'evening' ? 0.55 : 0.72}
+            />
+            <ApartmentInteriorScene pinContainerRef={pinContainerRef} />
+          </Suspense>
+        </Canvas>
+      ) : null}
 
       {/* Screen-space projected Room Name & Verified Dimension Pins (Zero Drei Html Portals) */}
       <div id="apt-room-pins" ref={pinContainerRef} className="apt-room-pins-layer" aria-hidden="true">

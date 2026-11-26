@@ -1,0 +1,17 @@
+ELEVATE CINEMATIC PRODUCTION — AI ENHANCEMENT PROMPT · SCENE 01: GURUGRAM WIDE AERIAL
+==============================================================================
+Hero Validation Frame: No
+Locked Geometries: City_Terrain_DEM, City_Arterial_Roads, City_Rapid_Metro, City_Green_Parks, Sector59_Buildings, Tower_A, Tower_B, Tower_C, Tower_D, Tower_E
+Desktop Ref: cinematic-production/keyframes/01_gurugram_wide_aerial_desktop.png
+Portrait Ref: cinematic-production/keyframes/01_gurugram_wide_aerial_portrait.png
+Depth Map Guidance: cinematic-production/depth-maps/01_gurugram_wide_aerial_desktop_depth.png
+Segmentation Mask: cinematic-production/depth-maps/01_gurugram_wide_aerial_desktop_mask.png
+Primary References: ref_hrera_site_plan.png, ref_brochure_p06_aerial.png
+
+PROMPT:
+Photorealistic high-altitude architectural drone photography of Gurugram Sector 59 across Aravalli foothills at golden afternoon light. Strictly preserve exact Copernicus DEM terrain contours, Rapid Metro corridor ribbon, OpenStreetMap road layout, and the five-tower Conscient Hines Elevate cluster rising from its 7.782-acre parcel. Crisp natural atmospheric haze gradient, realistic Indo-Gangetic foliage textures, zero invented skyscrapers or landmarks.
+
+STRICT ARCHITECTURAL GUARDRAILS:
+- Verified property geometry & context: 7.782-acre parcel boundary (HRERA A-01), 5 towers (E/A/D/B/C) floor counts (S+31/S+31/S+30/S+33/S+30) per DTCP OCs, Copernicus DEM GLO-90 site datum (244.0 m AMSL), OpenStreetMap Sector 59 arterials & 1,568 building footprints, and Type 3C room dimensions from HRERA A-32/A-40 & Brochure p.29 (2,595 sq ft super / 1,432 sq ft carpet / 303 sq ft balcony).
+- Approximate / procedural demonstration elements: facade window mullions, courtyard paver tiling, landscaped foliage species placement, surrounding OSM uniform extrusions without facade photos, and Phase I Towers A/B typical wing arrangement derived from Brochure p.27 (2018 CAD pending).
+- Maintain locked perspective, camera lens (24.0mm desktop / 22.0mm portrait), sun azimuth 228.0 deg / elevation 29.0 deg (afternoon), and edge fidelity matching depth & segmentation maps.

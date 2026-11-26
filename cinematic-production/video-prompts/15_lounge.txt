@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 15: LOUNGE
+==============================================================================
+Incoming Continuity: 14_kitchen traversing the main hall toward the east alcove.
+Outgoing Continuity: 16_master_bedroom transitioning quietly across to the western Master Suite.
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Soft architectural turn from the corner-glazed Family Lounge pivoting west toward the Master Bedroom suite.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

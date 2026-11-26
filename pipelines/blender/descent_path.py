@@ -29,7 +29,7 @@ from common import (
     ensure_clean_scene,
 )
 from geometry_utils import add_box_to_bmesh, finalize_bmesh_to_mesh, link_object
-from materials import _get_or_create_material
+from materials import _get_or_create_material, setup_hdri_world_and_compositor
 
 
 DESCENT_STORYBOARD = [
@@ -104,9 +104,9 @@ DESCENT_STORYBOARD = [
         "slug": "courtyard-amenities",
         "eyebrow": "06 / VEHICLE-FREE HEART",
         "title": "Water spine, arcade & sanctuary.",
-        "caption": "Gliding above the Social Club past the 47.95 m Central Water Spine, Cascading Waterfall, Active Club pool, and stone-clad pedestrian arcade.",
-        "camThree": [8.0, 28.0, -54.0],
-        "targetThree": [0.0, 9.0, 24.0],
+        "caption": "Gliding above the 47.95 m Central Water Spine, Cascading Waterfall, Active Club pool, palms, and travertine arcade framing Tower C.",
+        "camThree": [3.0, 18.5, -24.0],
+        "targetThree": [0.0, 12.0, 46.0],
         "fov": 42,
         "visibleScales": ["city", "sector59", "elevate"],
         "renderFile": "descent_06_amenities_courtyard.png",
@@ -134,7 +134,7 @@ CURVE_WAYPOINTS = [
     {"t": 0.34, "camThree": [195.0, 268.0, 425.0], "targetThree": [0.0, 42.0, 0.0]},
     {"t": 0.50, "camThree": [196.0, 236.0, -276.0], "targetThree": [0.0, 34.0, 0.0]},
     {"t": 0.67, "camThree": [-174.0, 146.0, -238.0], "targetThree": [0.0, 52.0, 8.0]},
-    {"t": 0.84, "camThree": [8.0, 28.0, -54.0], "targetThree": [0.0, 9.0, 24.0]},
+    {"t": 0.84, "camThree": [3.0, 18.5, -24.0], "targetThree": [0.0, 12.0, 46.0]},
     {"t": 0.92, "camThree": [92.0, 96.0, 86.0], "targetThree": [0.0, 34.0, 0.0]},
     {"t": 1.00, "camThree": [175.0, 155.0, 210.0], "targetThree": [0.0, 44.0, 0.0]},
 ]
@@ -161,39 +161,9 @@ def three_to_blender(pos: list[float]) -> tuple[float, float, float]:
 
 
 def setup_world_sky_city(elevation_deg: float = 26.0, azimuth_deg: float = 135.0) -> None:
-    scene = bpy.context.scene
-    world = bpy.data.worlds.new("ElevateCitySky")
-    scene.world = world
-    if not world.use_nodes:
-        world.use_nodes = True
-    nt = world.node_tree
-    nt.nodes.clear()
-
-    bg = nt.nodes.new("ShaderNodeBackground")
-    bg.inputs["Strength"].default_value = 0.25
-    sky = nt.nodes.new("ShaderNodeTexSky")
-    available_sky_types = [i.identifier for i in sky.bl_rna.properties["sky_type"].enum_items]
-    if "MULTIPLE_SCATTERING" in available_sky_types:
-        sky.sky_type = "MULTIPLE_SCATTERING"
-    elif "SINGLE_SCATTERING" in available_sky_types:
-        sky.sky_type = "SINGLE_SCATTERING"
-    else:
-        sky.sky_type = "PREETHAM"
-
-    if hasattr(sky, "sun_elevation"):
-        sky.sun_elevation = math.radians(elevation_deg)
-    if hasattr(sky, "sun_rotation"):
-        sky.sun_rotation = math.radians(azimuth_deg)
-    if hasattr(sky, "altitude"):
-        sky.altitude = 244.0
-    if hasattr(sky, "air_density"):
-        sky.air_density = 1.2
-    if hasattr(sky, "dust_density"):
-        sky.dust_density = 1.4
-
-    out = nt.nodes.new("ShaderNodeOutputWorld")
-    nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
-    nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
+    setup_hdri_world_and_compositor(
+        bpy.context.scene, mood="daylight", sun_elev_deg=elevation_deg, sun_az_deg=azimuth_deg, exposure=-0.95
+    )
 
 
 def point_camera_at(cam_obj: bpy.types.Object, eye: tuple[float, float, float], target: tuple[float, float, float]) -> None:

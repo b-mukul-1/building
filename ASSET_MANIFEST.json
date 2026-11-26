@@ -1,7 +1,7 @@
 {
   "project": "Conscient × Hines Elevate, Sector 59, Gurugram (Independent Visualization Study)",
   "schemaVersion": "1.6.0",
-  "generatedAt": "2026-11-26T15:43:21.492Z",
+  "generatedAt": "2026-11-26T20:10:29.482Z",
   "provenanceNotice": "All spatial geometry generated in this session is procedural demonstration massing calibrated to HRERA A-01, A-32..A-45, OCs, historical brochure plates, OpenStreetMap Overpass, and Open-Meteo Copernicus DEM 90m. No official developer CAD/BIM, live inventory, or unverified flat numbers are included.",
   "generatedAssets": [
     {
@@ -20,8 +20,8 @@
       "category": "model_source",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 174922,
-      "sha256": "d49523120670b4a2a6a82369ac4d5e6e1354e6098af3e58c9ec9eeaf613cf5fb",
+      "bytes": 475384,
+      "sha256": "17b5dd0e39ab29cc2331f1d9462b43593c498d2c7653e79c49be7b6e598b0e45",
       "notes": "Procedural Blender 5.3.0 detailed master plan & 5-tower RBTA/Arcop demonstration scene"
     },
     {
@@ -30,8 +30,8 @@
       "category": "model_raw",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 654384,
-      "sha256": "548b44dea42b4eafb43b311c4971ef697cda23c2d46968d99a797fa110e4e457",
+      "bytes": 2370424,
+      "sha256": "f9b090b5792fe4cdbaa741e85040699702ca2e076cbe0366f4738a775b0bd918",
       "notes": "Raw Y-up GLB exported from Blender (detailed LOD, 163 floor nodes)"
     },
     {
@@ -40,8 +40,8 @@
       "category": "model_optimized",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 126812,
-      "sha256": "b7fb12567010c3a0fdd3b0ea7e2fb72b9efa09fdeafd13994ff6e5467f0f2d7d",
+      "bytes": 193012,
+      "sha256": "ecfc0650d73734642c83046bdf021a9488c732dcf73c39a07060abcef706819e",
       "notes": "Deduplicated, pruned, Draco-compressed detailed GLB via gltf-transform"
     },
     {
@@ -50,8 +50,8 @@
       "category": "web_model",
       "status": "active_web_asset",
       "exists": true,
-      "bytes": 126812,
-      "sha256": "b7fb12567010c3a0fdd3b0ea7e2fb72b9efa09fdeafd13994ff6e5467f0f2d7d",
+      "bytes": 193012,
+      "sha256": "ecfc0650d73734642c83046bdf021a9488c732dcf73c39a07060abcef706819e",
       "notes": "Runtime detailed GLB served to React Three Fiber Canvas"
     },
     {
@@ -60,8 +60,8 @@
       "category": "model_source",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 167501,
-      "sha256": "17a7bbf98bff26798bbe156d1a4901976f03c1e71bf7050ec0feb90e305eb4d9",
+      "bytes": 250358,
+      "sha256": "1b1e9e1d40c9cafeeb756b8ed08f795eeee8f153ae6d398de92acaa0ebe2111d",
       "notes": "Procedural Blender 5.3.0 medium master plan & 5-tower RBTA/Arcop demonstration scene"
     },
     {
@@ -70,8 +70,8 @@
       "category": "model_raw",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 512356,
-      "sha256": "bcca93fff7b1db7f7f86799cddc7241ffab24b6cc7a446c072c9db4fe5941b7f",
+      "bytes": 818828,
+      "sha256": "d6c3cb69114b495c31453ce46bf83c08d4fec58f68d791dee68678092f102200",
       "notes": "Raw Y-up GLB exported from Blender (medium LOD, 163 floor nodes)"
     },
     {
@@ -80,8 +80,8 @@
       "category": "model_optimized",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 110844,
-      "sha256": "319063723d7e2d9c588ef730933dd72f55417a1a2d6ade9b6cbf73a2a47a4258",
+      "bytes": 127400,
+      "sha256": "2eb985422c94e19e5cb0f4c914640557ed5f02af712509bf496a3c8e9187f5da",
       "notes": "Deduplicated, pruned, Draco-compressed medium GLB via gltf-transform"
     },
     {
@@ -90,8 +90,8 @@
       "category": "web_model",
       "status": "active_web_asset",
       "exists": true,
-      "bytes": 110844,
-      "sha256": "319063723d7e2d9c588ef730933dd72f55417a1a2d6ade9b6cbf73a2a47a4258",
+      "bytes": 127400,
+      "sha256": "2eb985422c94e19e5cb0f4c914640557ed5f02af712509bf496a3c8e9187f5da",
       "notes": "Runtime medium GLB served to React Three Fiber Canvas"
     },
     {
@@ -100,8 +100,8 @@
       "category": "model_source",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 159038,
-      "sha256": "37aad76a091fb4ae8cd1da678f56ad281409316cde3745a4bf91bc7f25b8ec7a",
+      "bytes": 204893,
+      "sha256": "c311dcab6c9b764a449bfc1e1aa8280d44cb4d5a7f387403de4c754aeeb77a14",
       "notes": "Procedural Blender 5.3.0 lightweight master plan & 5-tower RBTA/Arcop demonstration scene"
     },
     {
@@ -110,8 +110,8 @@
       "category": "model_raw",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 380848,
-      "sha256": "44b79579b7e9edf7f828392c95de0e1bb5cf5db317710daef12500feb55932c8",
+      "bytes": 561340,
+      "sha256": "cd81c1b02f4cc505f7b2b42a54acb77b914a602e578baffe5a5723938cf3edb8",
       "notes": "Raw Y-up GLB exported from Blender (lightweight LOD, 163 floor nodes)"
     },
     {
@@ -120,8 +120,8 @@
       "category": "model_optimized",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 94264,
-      "sha256": "5fa362e55fff3e5c47c7477d1b75348cbf14c53ab96d74e62ce9f402792acc18",
+      "bytes": 103692,
+      "sha256": "e829eb55269968d3eba2bef20e9be5100cb12bd1251ed0c614dba96c60fed638",
       "notes": "Deduplicated, pruned, Draco-compressed lightweight GLB via gltf-transform"
     },
     {
@@ -130,8 +130,8 @@
       "category": "web_model",
       "status": "active_web_asset",
       "exists": true,
-      "bytes": 94264,
-      "sha256": "5fa362e55fff3e5c47c7477d1b75348cbf14c53ab96d74e62ce9f402792acc18",
+      "bytes": 103692,
+      "sha256": "e829eb55269968d3eba2bef20e9be5100cb12bd1251ed0c614dba96c60fed638",
       "notes": "Runtime lightweight GLB served to React Three Fiber Canvas"
     },
     {
@@ -140,8 +140,8 @@
       "category": "model_source",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 441292,
-      "sha256": "cd78bb7a2d0d4434df884ec1f906c4eb2f099774ebbd8db4155273cd14b61433",
+      "bytes": 648859,
+      "sha256": "3ed4ce56ba307aead6e9ccaf26a1470b2bef460a6c0bb417123228b983b53f2a",
       "notes": "Procedural Blender Gurugram Copernicus DEM + OSM arterials/metro/parks scene"
     },
     {
@@ -150,8 +150,8 @@
       "category": "web_model",
       "status": "active_web_asset",
       "exists": true,
-      "bytes": 59536,
-      "sha256": "94029e3f5a3c6044265be59d45a4519e1a8f4d7dfaf90c5b5684e6d62b434022",
+      "bytes": 63748,
+      "sha256": "9751b2e2735f7160094195e953303fb704bd61e3a125dc92a5c8cc7b963d0623",
       "notes": "Draco-compressed city-scale Gurugram GLB served to R3F"
     },
     {
@@ -160,8 +160,8 @@
       "category": "model_source",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 809577,
-      "sha256": "dcd0c4d789877a346a6c7c88666edfde3b76eb934b9903d4ab51f0dc2b31d5bd",
+      "bytes": 1198536,
+      "sha256": "858a0a013d032ad34391bf65cb5a61d5d0d9ea817fc5ea31e50598fccc6667b6",
       "notes": "Procedural Blender Sector 59 neighborhood (1,568 OSM buildings, 943 roads)"
     },
     {
@@ -170,8 +170,8 @@
       "category": "web_model",
       "status": "active_web_asset",
       "exists": true,
-      "bytes": 142796,
-      "sha256": "eccc253db1caa3130ed7ac6fe5ab542d0d5465acd00f5267262acb28379b785f",
+      "bytes": 147744,
+      "sha256": "fb72cac9df5caaf0ea2104a6831ebc4be9035cdeb33c347b2b52ddcc5feba6b2",
       "notes": "Draco-compressed Sector 59 neighborhood GLB served to R3F"
     },
     {
@@ -190,8 +190,8 @@
       "category": "data",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 6072,
-      "sha256": "2b757b874162accb4b07d9a4fa5b483a2a7e5682760970275b056d6dc120d0b9",
+      "bytes": 6065,
+      "sha256": "53883d5c3b96c40da51dcd0ecb6b69f5ba8743658f7c86b2d4ecd65dc640f844",
       "notes": "7-stage continuous camera curve waypoints and editorial copy"
     },
     {
@@ -200,8 +200,8 @@
       "category": "render_still",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1324659,
-      "sha256": "dc1a1935a3619cf60f8c2c8fa672762ab00512f77685215b86112e621629b20e",
+      "bytes": 1540181,
+      "sha256": "459d578dda7659a79ea18a9b6872d8cd4e6f36621fefd8709428bf313bb77977",
       "notes": "Cycles CPU aerial architectural hero still render"
     },
     {
@@ -210,8 +210,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1324659,
-      "sha256": "dc1a1935a3619cf60f8c2c8fa672762ab00512f77685215b86112e621629b20e",
+      "bytes": 1540181,
+      "sha256": "459d578dda7659a79ea18a9b6872d8cd4e6f36621fefd8709428bf313bb77977",
       "notes": "Cycles CPU aerial master plan view (Brochure p.06 reference)"
     },
     {
@@ -220,8 +220,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1486422,
-      "sha256": "4cb71492907206892e641d78346d75a72048899ac7b19cdc2d7752145499ba12",
+      "bytes": 1336162,
+      "sha256": "cf2daf4f6bfbbab210c3e7044a7abca07ae763c06ef20effceac83f211a11aae",
       "notes": "Cycles CPU Central Water Spine looking south to Tower C (Brochure p.09 reference)"
     },
     {
@@ -230,8 +230,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1193530,
-      "sha256": "3a30a9bf13ad8423186fad6a0702572a23f2b4fe5b9cde54f937239c54e7d24b",
+      "bytes": 1147748,
+      "sha256": "076208aaf8e28b31a824c4cf99cf33abe27233f2bacbf2fce9bf36d39ec85d64",
       "notes": "Cycles CPU Tower A 7th floor balcony view overlooking central pool & courtyard (Brochure p.10 reference)"
     },
     {
@@ -240,8 +240,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1262622,
-      "sha256": "fafe7f4a75b5a7cfc7443b857688bccc60e1a9306f0823d9db639f2ab8a7a1e0",
+      "bytes": 1143961,
+      "sha256": "75e036b44d04e5167e60b1d001bad94488ab063a8a85564a9869709b0b32d700",
       "notes": "Cycles CPU stone-clad colonnaded arcade perspective (Brochure p.11 reference)"
     },
     {
@@ -250,8 +250,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1453605,
-      "sha256": "9c17e5fe07ef74d10709cb2138a71027f24c337e7523e05911904fb55c21ddb9",
+      "bytes": 1213204,
+      "sha256": "30f83664f03d01fa41e2f33750fcc8c3f2366d43c9364f65cae36a75442ff35b",
       "notes": "Cycles CPU Active Club pool, waterfall & glazed gym (Brochure p.19 reference)"
     },
     {
@@ -260,8 +260,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1531376,
-      "sha256": "7216e81ebc923210233caf25ed06e5bfa2c1bd8381c81d98cb48edd8d7579c45",
+      "bytes": 1516306,
+      "sha256": "cb0095cfafbef5d3866cb42f700a58260aa18657ba733dd0eccbb37a91e9dcb2",
       "notes": "Cycles CPU Sector 59 60m road arrival, rotonda & stepped crowns"
     },
     {
@@ -270,8 +270,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1165600,
-      "sha256": "a304e300f0b58e2d25ffb3cf948ad44b6ab5bd1342f87ec7d2aa721e8ae64ac9",
+      "bytes": 1107362,
+      "sha256": "a76ce878fdbd5ec9ad574483dca67ea5eb33213dc4159e4081b2c4a3cd8bba6b",
       "notes": "Cycles CPU Stage 1 Wide Aerial City View"
     },
     {
@@ -280,8 +280,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1201188,
-      "sha256": "cf33c9581e7ace67734f2e5ad32259c5137fa0800e81fd268d618d8870c1c32d",
+      "bytes": 1146430,
+      "sha256": "d760539c29963ec85625a9b572907be75eca65c2649988b5c2d86c0070644348",
       "notes": "Cycles CPU Stage 2 Neighbourhood Infrastructure Reveal"
     },
     {
@@ -290,8 +290,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1212632,
-      "sha256": "3a1a974508d13d0fa6272aac6378b16aab67c175475d4aa7e6a5096cb259dad5",
+      "bytes": 1188322,
+      "sha256": "ad648c960342e7941febd3273fe7b6915dbf08a6fdecf6e83cddce132c39ce09",
       "notes": "Cycles CPU Stage 3 Approach Towards Elevate"
     },
     {
@@ -300,8 +300,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1433263,
-      "sha256": "d861686b54af99a80b20093088b569418dfa4a61d054c32963762fc0b2316ecc",
+      "bytes": 1417591,
+      "sha256": "2007093e569c1056b5527caf081578cd7a3f3a6b3f140f87b4ae897b261d895e",
       "notes": "Cycles CPU Stage 4 Project Boundary Reveal (7.782 acres)"
     },
     {
@@ -310,8 +310,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1521701,
-      "sha256": "b956448e8bc3d9358dd19d6e73efab9f7d54e8a7313a0ba05465efbe55e37f05",
+      "bytes": 1446569,
+      "sha256": "8ae7abb27c65b92fe3452cf043189d57d5e3dbde16aedc4edfadc13abfd73cbf",
       "notes": "Cycles CPU Stage 5 Five-Tower Architectural Reveal"
     },
     {
@@ -320,8 +320,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1409295,
-      "sha256": "06e8b532e8dd7e4e707ba0b3fd4fc43eabe1a5f43d2199d11d7109bd235c514e",
+      "bytes": 1263396,
+      "sha256": "eee85a71bfcaf138b3cae7b030dc011542377d1cb2a8190ac2a18908f80c8346",
       "notes": "Cycles CPU Stage 6 Central Landscaping & Amenity Discovery"
     },
     {
@@ -330,8 +330,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1496122,
-      "sha256": "13db32ca68d956f0f01b62fabcdc39c1abfc4470e4274223b87293b2705f2155",
+      "bytes": 1514919,
+      "sha256": "4f639f964c840b2d9bc29fc6c65e8801d6bdb428ea2257cf5559a81b74814a16",
       "notes": "Cycles CPU Stage 7 Transition Into Interactive Explore"
     },
     {
@@ -350,8 +350,8 @@
       "category": "model_source",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 207767,
-      "sha256": "5814eb400b4bc32dd06c7a905fb16cdfad8bc250eee20259689be13d52947905",
+      "bytes": 571151,
+      "sha256": "b47eafba65eaf0b428944451016e101b7fb289dd008f012edb01ef14b172c9c6",
       "notes": "Procedural Blender Type 3C residence source file (9 animatable node groups)"
     },
     {
@@ -360,8 +360,8 @@
       "category": "model_raw",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 525208,
-      "sha256": "39a548fc3b0dd0e10dc3378aa7e1bd9c69e1af230c40483b23946c03078c73c4",
+      "bytes": 1426200,
+      "sha256": "ea07d68d893a8d24a41ffac125ea00138965ee56f655a44a7f72c5370d49bbfe",
       "notes": "Raw Y-up GLB exported from apartment_builder.py"
     },
     {
@@ -370,8 +370,8 @@
       "category": "model_optimized",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 63904,
-      "sha256": "e829b343c9ff4bde2fad896d03b439d53a52cafdc746b0b33d77ee0df009f7c0",
+      "bytes": 113444,
+      "sha256": "a101285a138ca8facf3ffb12384be3f2d5baa667fd25a8664343475d2ebe10fa",
       "notes": "Draco-compressed Type 3C interior GLB"
     },
     {
@@ -380,8 +380,8 @@
       "category": "web_model",
       "status": "active_web_asset",
       "exists": true,
-      "bytes": 63904,
-      "sha256": "e829b343c9ff4bde2fad896d03b439d53a52cafdc746b0b33d77ee0df009f7c0",
+      "bytes": 113444,
+      "sha256": "a101285a138ca8facf3ffb12384be3f2d5baa667fd25a8664343475d2ebe10fa",
       "notes": "Runtime Type 3C apartment GLB served to R3F interior transformation engine"
     },
     {
@@ -390,8 +390,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1083593,
-      "sha256": "eade2939134c4c395da00c38ce3b019e5f313a81a07ff7b194630b13b7028b0b",
+      "bytes": 1300778,
+      "sha256": "f0c41f48e5a866b5d1c86d3d1feb429c58fc84f8fbff7adbde77742894139421",
       "notes": "Cycles CPU Type 3C full top-down architectural plan verification"
     },
     {
@@ -400,8 +400,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1004977,
-      "sha256": "eb5479d7e9c781a058d6f0aa6982d330558a2bf32c3bdeb3d902fd14107f26e3",
+      "bytes": 1100867,
+      "sha256": "bea376de090486e325bc4fd8b26cae4c63917d4fa39dcf1fcd750a3cfd251443",
       "notes": "Cycles CPU Type 3C Living Room looking out to North L-balcony"
     },
     {
@@ -410,8 +410,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1039441,
-      "sha256": "93af7b5926178bd71ae45a2e57c8a56e810132ed677931a24f39180f06a14a94",
+      "bytes": 1100900,
+      "sha256": "653e99710baa0e52ebe22c86019dcb8c3bccc67ab537956895c178c60a7e1c70",
       "notes": "Cycles CPU Type 3C Master Bedroom suite with corner windows & bedside brass lamps"
     },
     {
@@ -420,8 +420,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 924462,
-      "sha256": "d8fc2e4f4a086b9aa813dc69f6c6ba46e93c406363a53851023de46751f7b393",
+      "bytes": 1022712,
+      "sha256": "b1a0927a9c6d271ca654fb312174e9f15a64ca3991464ce794d904a87ec1c430",
       "notes": "Cycles CPU Type 3C Dining and Kitchen portal perspective"
     },
     {
@@ -430,8 +430,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1176829,
-      "sha256": "f3fdf3fa972d10ad3dec4d01be653997dc18bc367c7cf0d4615c29ebefdd1500",
+      "bytes": 1483217,
+      "sha256": "c0556b0c47577f813a3bfcdd02b3be4450f0ad2d444f8810b1f0d406a86a33d5",
       "notes": "Cycles CPU exterior dollhouse cutaway overview (morning sun, ceiling open)"
     },
     {
@@ -440,8 +440,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1045736,
-      "sha256": "cf07ef71570a3031760d4cdf3a80bf55be368c7980a7f4a0549f5db7161c6bdf",
+      "bytes": 1106910,
+      "sha256": "a9066ba2af026881f58410469610ebdd3d8f34e9b46ec1bdea72b450ee91e39f",
       "notes": "Cycles CPU cutaway descent entering Living Room as ceiling coves & downlights restore"
     },
     {
@@ -450,8 +450,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1051794,
-      "sha256": "36c70ae0440497e1e93c051978bd2c7844c3da780f4acfe331ce34e2884f680c",
+      "bytes": 1146513,
+      "sha256": "8e6aa9bb925e8c94f376822641a2301fa33c7a1ba175433a6e6a4b5e4b2ddac4",
       "notes": "Cycles CPU eye-level (1.58 m) Living & Dining at 17:40 IST Sunset"
     },
     {
@@ -460,8 +460,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 994581,
-      "sha256": "e7d7cfca0f7482ff7a5b4a37c0fe927ea49db5444c9f7caa385fc41ec9190fef",
+      "bytes": 1046721,
+      "sha256": "934a03f7fa5895f8aef5f23da977eaed25705087e277f1a2716552f7c916d8f6",
       "notes": "Cycles CPU eye-level Kitchen prep & hob galley at 07:30 IST Morning"
     },
     {
@@ -470,8 +470,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 988428,
-      "sha256": "238f3eddefa0059bd5835e5900da5b9dbcbb288a94f68b324281fc1f02a74fcb",
+      "bytes": 1075669,
+      "sha256": "a53bbe5380d0078f0e155375f3bdd9c5bba6770b29b3fad54c9ad433139b1302",
       "notes": "Cycles CPU eye-level Master Suite enclosed night lighting (21:00 IST)"
     },
     {
@@ -480,8 +480,8 @@
       "category": "render_cycles",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 1560987,
-      "sha256": "e5c57e43f747994fe589d9c07bfb609966c516341f0568612261f4c47c53e12f",
+      "bytes": 1649629,
+      "sha256": "e211ab2d5ac11dc33e5861de5e571446ab710388de5a680a380338522cff7116",
       "notes": "Cycles CPU Tower A Level 18 Balcony vista over Central Water Spine & Sector 59 OSM context at Sunset"
     },
     {
@@ -490,8 +490,8 @@
       "category": "data",
       "status": "verified_source_ledger",
       "exists": true,
-      "bytes": 33866,
-      "sha256": "ac0c2c31a51eb6305dbb3cef68f84b87884863124cde73364e0be03e6fb88e49",
+      "bytes": 33878,
+      "sha256": "48925eafc078d97b2fb8d2f6b3223a60a7f6033f117bd30d183ff556dfed678c",
       "notes": "Complete 13-scene cinematic sequence manifest tracking keyframes, Flow prompts, inspection & FFmpeg outputs"
     },
     {
@@ -500,8 +500,8 @@
       "category": "data",
       "status": "generated_demonstration",
       "exists": true,
-      "bytes": 22556,
-      "sha256": "1b3844dacc43c73e3fbf3e82c725ed8908175acc48bfea84743c18f17c4a4c48",
+      "bytes": 22574,
+      "sha256": "c737f552c44640852d70e1c84614bc596681de5ec14b2eefa4dc3a916058bb03",
       "notes": "Structured Google Flow Frames-to-Video prompts & camera vectors for Scenes 01-13"
     },
     {
@@ -550,8 +550,8 @@
       "category": "render_cycles",
       "status": "active_web_asset",
       "exists": true,
-      "bytes": 583510,
-      "sha256": "4e3ad3cc55941841df2d420e331fcabc3e8dca96566c2a2f23dfcca92f518b7c",
+      "bytes": 617846,
+      "sha256": "1f4b8c7185e900f136b18fe68c31a6dea6a0f7abb6904716f071a2e728e1823a",
       "notes": "Cycles interior render for Modern Reserve theme"
     },
     {
@@ -560,8 +560,8 @@
       "category": "render_cycles",
       "status": "active_web_asset",
       "exists": true,
-      "bytes": 588538,
-      "sha256": "a713fbd139371632154f3b2d3be4db46d161bd04969d6007cf6a68aa6b1e580e",
+      "bytes": 637002,
+      "sha256": "f86a01bd7b8769f6a2199907400a84d5bc55eb34ed938248cead0de59756e201",
       "notes": "Cycles interior render for Timeless Luxury theme"
     },
     {
@@ -570,8 +570,8 @@
       "category": "render_cycles",
       "status": "active_web_asset",
       "exists": true,
-      "bytes": 578565,
-      "sha256": "234df60892a15ae2c07e05e30223e84c4bcac53ddbf41de5b513b4cd7071d7a4",
+      "bytes": 602618,
+      "sha256": "655005c715af27bbfa23876c36e0e78269fbef8a3e107668594a87737c55532e",
       "notes": "Cycles interior render for Nordic Serenity theme"
     },
     {
@@ -580,9 +580,189 @@
       "category": "render_cycles",
       "status": "active_web_asset",
       "exists": true,
-      "bytes": 592536,
-      "sha256": "b1eadffa808f0d3145a3a185703372dda572a1dd3b4428c15eaf260cd3718fa3",
+      "bytes": 635118,
+      "sha256": "4f2398060bafdd32772ca9522a7b8b4d1d9677df98d8086159811073462882fa",
       "notes": "Cycles interior render for Midnight Residence theme"
+    },
+    {
+      "id": "PBR-PROVENANCE",
+      "path": "textures/TEXTURE_PROVENANCE.json",
+      "category": "data",
+      "status": "verified_source_ledger",
+      "exists": true,
+      "bytes": 5373,
+      "sha256": "42a1437191cfc8c0d8734841a19813920b7e75c711b6b0b996120cb1fdc8ae9b",
+      "notes": "CC0 Poly Haven & ambientCG PBR/HDRI texture provenance and license registry"
+    },
+    {
+      "id": "ENV-DAYLIGHT",
+      "path": "public/assets/textures/env/daylight.webp",
+      "category": "web_environment",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 6302,
+      "sha256": "63570757bc2159268e581df8b45193ea497d44adeda4d5ff555d98547b2530d0",
+      "notes": "Local Poly Haven CC0 equirectangular HDRI sky map (daylight)"
+    },
+    {
+      "id": "ENV-SUNSET",
+      "path": "public/assets/textures/env/sunset.webp",
+      "category": "web_environment",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 5488,
+      "sha256": "a687402ac9e6a58da7a6bfab2ca420b2c0ee20726e8b049ce0d16f58c6f4864d",
+      "notes": "Local Poly Haven CC0 equirectangular HDRI sky map (sunset)"
+    },
+    {
+      "id": "ENV-TWILIGHT",
+      "path": "public/assets/textures/env/twilight.webp",
+      "category": "web_environment",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 21428,
+      "sha256": "c5f2b351ef43ebd4eb830eb8ac4baca066bcff77842881c66880a069ee1c1920",
+      "notes": "Local Poly Haven CC0 equirectangular HDRI sky map (twilight)"
+    },
+    {
+      "id": "PBR-BOTTICINO_MARBLE",
+      "path": "public/assets/textures/pbr/botticino_marble/color.webp",
+      "category": "web_texture_pbr",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 8830,
+      "sha256": "a84245baa742b67ae2d3d23924f2ea481bb0e5bb86d68c8c4ba82067a52bc78e",
+      "notes": "Shared 512px CC0 PBR texture set (botticino_marble: color/normal/roughness)"
+    },
+    {
+      "id": "PBR-CALACATTA_MARBLE",
+      "path": "public/assets/textures/pbr/calacatta_marble/color.webp",
+      "category": "web_texture_pbr",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 35562,
+      "sha256": "417b05551dcb6249f2b681fd414a7910cbceddff8094d6c9b6ad66dd7cd7dd2c",
+      "notes": "Shared 512px CC0 PBR texture set (calacatta_marble: color/normal/roughness)"
+    },
+    {
+      "id": "PBR-EUROPEAN_OAK",
+      "path": "public/assets/textures/pbr/european_oak/color.webp",
+      "category": "web_texture_pbr",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 3552,
+      "sha256": "19cc324ccd390e13038587752643b316a14da57515af2e9a0b88dfc87f2213bd",
+      "notes": "Shared 512px CC0 PBR texture set (european_oak: color/normal/roughness)"
+    },
+    {
+      "id": "PBR-AMERICAN_WALNUT",
+      "path": "public/assets/textures/pbr/american_walnut/color.webp",
+      "category": "web_texture_pbr",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 12718,
+      "sha256": "3a41f483c579ce05cb3c1ebebd9ad971d5e4a3f177d5c63717f730e171bbf5f8",
+      "notes": "Shared 512px CC0 PBR texture set (american_walnut: color/normal/roughness)"
+    },
+    {
+      "id": "PBR-BOUCLE_LINEN",
+      "path": "public/assets/textures/pbr/boucle_linen/color.webp",
+      "category": "web_texture_pbr",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 1004,
+      "sha256": "63139ef1ea01b69e91acff9b4c779ca5472e97069ef6927e68ebc889d2a0dd9e",
+      "notes": "Shared 512px CC0 PBR texture set (boucle_linen: color/normal/roughness)"
+    },
+    {
+      "id": "PBR-WHITE_PLASTER",
+      "path": "public/assets/textures/pbr/white_plaster/color.webp",
+      "category": "web_texture_pbr",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 5092,
+      "sha256": "97ccdb83fd340c0bade87ff3a3ce5baa0778ee570070d16bca34ae680898fc25",
+      "notes": "Shared 512px CC0 PBR texture set (white_plaster: color/normal/roughness)"
+    },
+    {
+      "id": "PBR-SLATE_TILE",
+      "path": "public/assets/textures/pbr/slate_tile/color.webp",
+      "category": "web_texture_pbr",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 82944,
+      "sha256": "908a1beb983d5d63f5735f970aca903fbce31ad09a97db6c205a87ee026042bd",
+      "notes": "Shared 512px CC0 PBR texture set (slate_tile: color/normal/roughness)"
+    },
+    {
+      "id": "PBR-TRAVERTINE",
+      "path": "public/assets/textures/pbr/travertine/color.webp",
+      "category": "web_texture_pbr",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 18782,
+      "sha256": "07a6aced3841fee24d4553d4662e76c1734c7b019d72c7e7a219d25bf4a5acea",
+      "notes": "Shared 512px CC0 PBR texture set (travertine: color/normal/roughness)"
+    },
+    {
+      "id": "PBR-COURTYARD_PAVERS",
+      "path": "public/assets/textures/pbr/courtyard_pavers/color.webp",
+      "category": "web_texture_pbr",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 33966,
+      "sha256": "f66ce9e45b065ad6a90dec203762e770f5166bb9f64fab11efc8419514c76fee",
+      "notes": "Shared 512px CC0 PBR texture set (courtyard_pavers: color/normal/roughness)"
+    },
+    {
+      "id": "PBR-POOL_MOSAIC",
+      "path": "public/assets/textures/pbr/pool_mosaic/color.webp",
+      "category": "web_texture_pbr",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 18624,
+      "sha256": "8a89bf1cb83d45ef5e31f1d5c1d3de52113539602aed8261b3fc7cf5d5edce50",
+      "notes": "Shared 512px CC0 PBR texture set (pool_mosaic: color/normal/roughness)"
+    },
+    {
+      "id": "PBR-GRASS_TURF",
+      "path": "public/assets/textures/pbr/grass_turf/color.webp",
+      "category": "web_texture_pbr",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 12540,
+      "sha256": "87343367e411d1e0cbb73a6d9b716dc383b0fa7b296daf277266e961b75ecf7c",
+      "notes": "Shared 512px CC0 PBR texture set (grass_turf: color/normal/roughness)"
+    },
+    {
+      "id": "PBR-ASPHALT",
+      "path": "public/assets/textures/pbr/asphalt/color.webp",
+      "category": "web_texture_pbr",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 48350,
+      "sha256": "957d530c47bad5ce33dbae3eccb587272a6317f20171b6c36e47812b96f52b35",
+      "notes": "Shared 512px CC0 PBR texture set (asphalt: color/normal/roughness)"
+    },
+    {
+      "id": "PBR-FACADE-WINDOWS",
+      "path": "public/assets/textures/pbr/facade_windows/emissive.webp",
+      "category": "web_texture_pbr",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 3308,
+      "sha256": "de0145c8f410a150d83121be0ead170eb3f16145f2a3c80ed750059ad7e5edea",
+      "notes": "Procedural varied apartment twilight window illumination mask"
+    },
+    {
+      "id": "PBR-UNIT-FLOORPLATE",
+      "path": "public/assets/textures/pbr/unit_floorplate/color.webp",
+      "category": "web_texture_pbr",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 3546,
+      "sha256": "220a3fe5b9f0754fec8569bf980403f8ab2c16e0f870497933666cc02c5ac16b",
+      "notes": "Procedural architectural floorplate wing bay plan overlay"
     },
     {
       "id": "DB-SCHEMA",

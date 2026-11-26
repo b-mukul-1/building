@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 03: ELEVATE DEVELOPMENT APPROACH
+==============================================================================
+Incoming Continuity: 02_sector59_neighbourhood sweeping around the 60m North Sector Road frontage.
+Outgoing Continuity: 04_complete_five_tower_reveal orbiting gently into the iconic 3/4 five-tower reveal.
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Fluid orbital aerial dolly sweeping gracefully from the North Sector Road approach around Towers E and A into the iconic five-tower hero composition.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

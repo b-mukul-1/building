@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 02: SECTOR 59 NEIGHBOURHOOD
+==============================================================================
+Incoming Continuity: 01_gurugram_wide_aerial continuous descending path.
+Outgoing Continuity: 03_elevate_development_approach approaching the 60m North Sector Road frontage.
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Smooth forward descending drone flight bridging Sector 59 neighbourhood streets into Elevate's 60m northern approach corridor.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

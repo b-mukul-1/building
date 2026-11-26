@@ -1,0 +1,295 @@
+{
+  "sceneNumber": "08",
+  "slug": "selected_tower_exterior",
+  "title": "Selected Tower Exterior",
+  "isHeroValidation": false,
+  "heroLabel": null,
+  "blendMode": "exterior_full",
+  "continuity": {
+    "transitionFrom": "07_tower_facade_from_ground_level climbing into dedicated mid-air inspection orbit around Tower A.",
+    "transitionTo": "09_selected_floor_perspective vertically separating floors around Tower A Level 18."
+  },
+  "cameras": {
+    "desktop": {
+      "orientation": "desktop",
+      "resolution": [
+        1600,
+        900
+      ],
+      "aspectRatio": "16:9",
+      "positionThreeYUp": [
+        146.0,
+        56.0,
+        -146.0
+      ],
+      "positionBlenderZUp": [
+        146.0,
+        146.0,
+        56.0
+      ],
+      "targetThreeYUp": [
+        34.0,
+        52.0,
+        -40.0
+      ],
+      "targetBlenderZUp": [
+        34.0,
+        40.0,
+        52.0
+      ],
+      "rotationEulerRad": [
+        1.544863,
+        -0.0,
+        2.328679
+      ],
+      "rotationEulerDeg": [
+        88.514,
+        -0.0,
+        133.423
+      ],
+      "quaternionWXYZ": [
+        0.283161,
+        0.275912,
+        0.641021,
+        0.657864
+      ],
+      "focalLengthMm": 20.0,
+      "sensorFit": "HORIZONTAL",
+      "sensorSizeMm": [
+        36.0,
+        20.25
+      ],
+      "fovDeg": {
+        "horizontal": 83.974,
+        "vertical": 53.702,
+        "diagonal": 91.838
+      }
+    },
+    "portrait": {
+      "orientation": "portrait",
+      "resolution": [
+        900,
+        1600
+      ],
+      "aspectRatio": "9:16",
+      "positionThreeYUp": [
+        116.0,
+        52.0,
+        -128.0
+      ],
+      "positionBlenderZUp": [
+        116.0,
+        128.0,
+        52.0
+      ],
+      "targetThreeYUp": [
+        34.0,
+        52.0,
+        -40.0
+      ],
+      "targetBlenderZUp": [
+        34.0,
+        40.0,
+        52.0
+      ],
+      "rotationEulerRad": [
+        1.570796,
+        -0.0,
+        2.391474
+      ],
+      "rotationEulerDeg": [
+        90.0,
+        -0.0,
+        137.021
+      ],
+      "quaternionWXYZ": [
+        0.259033,
+        0.259033,
+        0.657953,
+        0.657953
+      ],
+      "focalLengthMm": 18.5,
+      "sensorFit": "VERTICAL",
+      "sensorSizeMm": [
+        20.25,
+        36.0
+      ],
+      "fovDeg": {
+        "horizontal": 57.384,
+        "vertical": 88.43,
+        "diagonal": 96.293
+      }
+    }
+  },
+  "lighting": {
+    "preset": "afternoon",
+    "mood": "daylight",
+    "hdriFile": "kloofendal_43d_clear_puresky_1k.hdr",
+    "worldStrength": 0.92,
+    "exposure": -0.78,
+    "sunElevationDeg": 29.0,
+    "sunAzimuthDeg": 228.0,
+    "sunEnergy": 4.2,
+    "sunColor": [
+      1.0,
+      0.94,
+      0.86
+    ],
+    "sunDirectionBlenderZUp": [
+      -0.64997,
+      -0.58523,
+      0.48481
+    ],
+    "sunDirectionThreeYUp": [
+      -0.64997,
+      0.48481,
+      0.58523
+    ]
+  },
+  "mistRangeMeters": [
+    22.0,
+    260.0
+  ],
+  "architecturalGeometryIdentifiers": [
+    "Tower_A",
+    "TW_A_F00..F31",
+    "Site_Ground_And_Roads"
+  ],
+  "semanticMaterialSegmentationClasses": [
+    {
+      "id": 0,
+      "label": "Sky / Background",
+      "rgbMask": [
+        0.02,
+        0.02,
+        0.03
+      ]
+    },
+    {
+      "id": 1,
+      "label": "Terrain / Earth",
+      "rgbMask": [
+        0.36,
+        0.34,
+        0.24
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Asphalt / Roads",
+      "rgbMask": [
+        0.2,
+        0.22,
+        0.25
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Vegetation / Lawns / Palms",
+      "rgbMask": [
+        0.2,
+        0.68,
+        0.28
+      ]
+    },
+    {
+      "id": 4,
+      "label": "Water / Pools / Waterfall",
+      "rgbMask": [
+        0.1,
+        0.74,
+        0.86
+      ]
+    },
+    {
+      "id": 5,
+      "label": "Architectural Plaster / Walls / Ceilings",
+      "rgbMask": [
+        0.94,
+        0.92,
+        0.88
+      ]
+    },
+    {
+      "id": 6,
+      "label": "Natural Stone / Travertine / Marble",
+      "rgbMask": [
+        0.85,
+        0.73,
+        0.48
+      ]
+    },
+    {
+      "id": 7,
+      "label": "Architectural Glazing / Mirrors",
+      "rgbMask": [
+        0.32,
+        0.56,
+        0.92
+      ]
+    },
+    {
+      "id": 8,
+      "label": "Timber / Walnut / Oak / GRC Fins",
+      "rgbMask": [
+        0.58,
+        0.32,
+        0.16
+      ]
+    },
+    {
+      "id": 9,
+      "label": "Upholstery / Rugs / Bedding / Drapery",
+      "rgbMask": [
+        0.76,
+        0.52,
+        0.86
+      ]
+    },
+    {
+      "id": 10,
+      "label": "Metals / Fixtures / Luminaires",
+      "rgbMask": [
+        0.95,
+        0.42,
+        0.3
+      ]
+    },
+    {
+      "id": 11,
+      "label": "Surrounding Sector 59 / City Massing",
+      "rgbMask": [
+        0.52,
+        0.54,
+        0.58
+      ]
+    }
+  ],
+  "activeMaterialPassIndicesCount": 35,
+  "references": [
+    "cinematic-production/references/ref_brochure_p06_aerial.png",
+    "cinematic-production/references/ref_hrera_tower_d_plan.png"
+  ],
+  "provenance": {
+    "verifiedFacts": "Verified property geometry & context: 7.782-acre parcel boundary (HRERA A-01), 5 towers (E/A/D/B/C) floor counts (S+31/S+31/S+30/S+33/S+30) per DTCP OCs, Copernicus DEM GLO-90 site datum (244.0 m AMSL), OpenStreetMap Sector 59 arterials & 1,568 building footprints, and Type 3C room dimensions from HRERA A-32/A-40 & Brochure p.29 (2,595 sq ft super / 1,432 sq ft carpet / 303 sq ft balcony).",
+    "approximateElements": "Approximate / procedural demonstration elements: facade window mullions, courtyard paver tiling, landscaped foliage species placement, surrounding OSM uniform extrusions without facade photos, and Phase I Towers A/B typical wing arrangement derived from Brochure p.27 (2018 CAD pending)."
+  },
+  "outputs": {
+    "desktop": {
+      "keyframe": "cinematic-production/keyframes/08_selected_tower_exterior_desktop.png",
+      "bytes": 1810606,
+      "depthMap": "cinematic-production/depth-maps/08_selected_tower_exterior_desktop_depth.png",
+      "materialMask": "cinematic-production/depth-maps/08_selected_tower_exterior_desktop_mask.png"
+    },
+    "portrait": {
+      "keyframe": "cinematic-production/keyframes/08_selected_tower_exterior_portrait.png",
+      "bytes": 1881442,
+      "depthMap": "cinematic-production/depth-maps/08_selected_tower_exterior_portrait_depth.png",
+      "materialMask": "cinematic-production/depth-maps/08_selected_tower_exterior_portrait_mask.png"
+    }
+  },
+  "prompts": {
+    "enhancementPrompt": "cinematic-production/enhancement-prompts/08_selected_tower_exterior.txt",
+    "videoPrompt": "cinematic-production/video-prompts/08_selected_tower_exterior.txt"
+  }
+}

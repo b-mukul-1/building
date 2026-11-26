@@ -1,0 +1,500 @@
+{
+  "schemaVersion": "1.0.0",
+  "phase": "final-all",
+  "qualityProfile": "final",
+  "samplesPerPixel": 24,
+  "aiCreditsSpent": 0,
+  "totalScenesPrepared": 21,
+  "totalScenesRenderedThisRun": 21,
+  "heroValidationScenes": [
+    "04",
+    "11",
+    "13"
+  ],
+  "referencesCopied": 14,
+  "scenes": [
+    {
+      "sceneNumber": "01",
+      "slug": "gurugram_wide_aerial",
+      "title": "Gurugram Wide Aerial",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/01_gurugram_wide_aerial.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/01_gurugram_wide_aerial_desktop.png",
+          "bytes": 1622310,
+          "depthMap": "cinematic-production/depth-maps/01_gurugram_wide_aerial_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/01_gurugram_wide_aerial_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/01_gurugram_wide_aerial_portrait.png",
+          "bytes": 1608967,
+          "depthMap": "cinematic-production/depth-maps/01_gurugram_wide_aerial_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/01_gurugram_wide_aerial_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "02",
+      "slug": "sector59_neighbourhood",
+      "title": "Sector 59 Neighbourhood",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/02_sector59_neighbourhood.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/02_sector59_neighbourhood_desktop.png",
+          "bytes": 1675385,
+          "depthMap": "cinematic-production/depth-maps/02_sector59_neighbourhood_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/02_sector59_neighbourhood_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/02_sector59_neighbourhood_portrait.png",
+          "bytes": 1644902,
+          "depthMap": "cinematic-production/depth-maps/02_sector59_neighbourhood_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/02_sector59_neighbourhood_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "03",
+      "slug": "elevate_development_approach",
+      "title": "Elevate Development Approach",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/03_elevate_development_approach.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/03_elevate_development_approach_desktop.png",
+          "bytes": 1671931,
+          "depthMap": "cinematic-production/depth-maps/03_elevate_development_approach_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/03_elevate_development_approach_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/03_elevate_development_approach_portrait.png",
+          "bytes": 1469705,
+          "depthMap": "cinematic-production/depth-maps/03_elevate_development_approach_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/03_elevate_development_approach_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "04",
+      "slug": "complete_five_tower_reveal",
+      "title": "Complete Five-Tower Reveal",
+      "isHeroValidation": true,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/04_complete_five_tower_reveal.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/04_complete_five_tower_reveal_desktop.png",
+          "bytes": 1890898,
+          "depthMap": "cinematic-production/depth-maps/04_complete_five_tower_reveal_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/04_complete_five_tower_reveal_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/04_complete_five_tower_reveal_portrait.png",
+          "bytes": 1925470,
+          "depthMap": "cinematic-production/depth-maps/04_complete_five_tower_reveal_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/04_complete_five_tower_reveal_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "05",
+      "slug": "main_entrance",
+      "title": "Main Entrance",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/05_main_entrance.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/05_main_entrance_desktop.png",
+          "bytes": 1773660,
+          "depthMap": "cinematic-production/depth-maps/05_main_entrance_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/05_main_entrance_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/05_main_entrance_portrait.png",
+          "bytes": 1869500,
+          "depthMap": "cinematic-production/depth-maps/05_main_entrance_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/05_main_entrance_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "06",
+      "slug": "central_landscaped_water_spine",
+      "title": "Central Landscaped Water Spine",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/06_central_landscaped_water_spine.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/06_central_landscaped_water_spine_desktop.png",
+          "bytes": 1777030,
+          "depthMap": "cinematic-production/depth-maps/06_central_landscaped_water_spine_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/06_central_landscaped_water_spine_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/06_central_landscaped_water_spine_portrait.png",
+          "bytes": 1817532,
+          "depthMap": "cinematic-production/depth-maps/06_central_landscaped_water_spine_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/06_central_landscaped_water_spine_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "07",
+      "slug": "tower_facade_from_ground_level",
+      "title": "Tower Facade From Ground Level",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/07_tower_facade_from_ground_level.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/07_tower_facade_from_ground_level_desktop.png",
+          "bytes": 1865041,
+          "depthMap": "cinematic-production/depth-maps/07_tower_facade_from_ground_level_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/07_tower_facade_from_ground_level_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/07_tower_facade_from_ground_level_portrait.png",
+          "bytes": 1919041,
+          "depthMap": "cinematic-production/depth-maps/07_tower_facade_from_ground_level_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/07_tower_facade_from_ground_level_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "08",
+      "slug": "selected_tower_exterior",
+      "title": "Selected Tower Exterior",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/08_selected_tower_exterior.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/08_selected_tower_exterior_desktop.png",
+          "bytes": 1810606,
+          "depthMap": "cinematic-production/depth-maps/08_selected_tower_exterior_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/08_selected_tower_exterior_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/08_selected_tower_exterior_portrait.png",
+          "bytes": 1881442,
+          "depthMap": "cinematic-production/depth-maps/08_selected_tower_exterior_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/08_selected_tower_exterior_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "09",
+      "slug": "selected_floor_perspective",
+      "title": "Selected Floor Perspective",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/09_selected_floor_perspective.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/09_selected_floor_perspective_desktop.png",
+          "bytes": 2037708,
+          "depthMap": "cinematic-production/depth-maps/09_selected_floor_perspective_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/09_selected_floor_perspective_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/09_selected_floor_perspective_portrait.png",
+          "bytes": 2024136,
+          "depthMap": "cinematic-production/depth-maps/09_selected_floor_perspective_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/09_selected_floor_perspective_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "10",
+      "slug": "extracted_apartment_architectural_model",
+      "title": "Extracted Apartment Architectural Model",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/10_extracted_apartment_architectural_model.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/10_extracted_apartment_architectural_model_desktop.png",
+          "bytes": 1482731,
+          "depthMap": "cinematic-production/depth-maps/10_extracted_apartment_architectural_model_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/10_extracted_apartment_architectural_model_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/10_extracted_apartment_architectural_model_portrait.png",
+          "bytes": 1412832,
+          "depthMap": "cinematic-production/depth-maps/10_extracted_apartment_architectural_model_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/10_extracted_apartment_architectural_model_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "11",
+      "slug": "furnished_apartment_dollhouse",
+      "title": "Fully Furnished Apartment Dollhouse",
+      "isHeroValidation": true,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/11_furnished_apartment_dollhouse.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/11_furnished_apartment_dollhouse_desktop.png",
+          "bytes": 1517656,
+          "depthMap": "cinematic-production/depth-maps/11_furnished_apartment_dollhouse_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/11_furnished_apartment_dollhouse_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/11_furnished_apartment_dollhouse_portrait.png",
+          "bytes": 1442450,
+          "depthMap": "cinematic-production/depth-maps/11_furnished_apartment_dollhouse_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/11_furnished_apartment_dollhouse_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "12",
+      "slug": "living_room_entry",
+      "title": "Living Room Entry",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/12_living_room_entry.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/12_living_room_entry_desktop.png",
+          "bytes": 1337177,
+          "depthMap": "cinematic-production/depth-maps/12_living_room_entry_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/12_living_room_entry_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/12_living_room_entry_portrait.png",
+          "bytes": 1313936,
+          "depthMap": "cinematic-production/depth-maps/12_living_room_entry_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/12_living_room_entry_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "13",
+      "slug": "living_and_dining_area",
+      "title": "Living And Dining Area",
+      "isHeroValidation": true,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/13_living_and_dining_area.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/13_living_and_dining_area_desktop.png",
+          "bytes": 1370886,
+          "depthMap": "cinematic-production/depth-maps/13_living_and_dining_area_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/13_living_and_dining_area_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/13_living_and_dining_area_portrait.png",
+          "bytes": 1358349,
+          "depthMap": "cinematic-production/depth-maps/13_living_and_dining_area_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/13_living_and_dining_area_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "14",
+      "slug": "kitchen",
+      "title": "Kitchen",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/14_kitchen.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/14_kitchen_desktop.png",
+          "bytes": 1325661,
+          "depthMap": "cinematic-production/depth-maps/14_kitchen_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/14_kitchen_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/14_kitchen_portrait.png",
+          "bytes": 1305612,
+          "depthMap": "cinematic-production/depth-maps/14_kitchen_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/14_kitchen_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "15",
+      "slug": "lounge",
+      "title": "Lounge",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/15_lounge.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/15_lounge_desktop.png",
+          "bytes": 1413698,
+          "depthMap": "cinematic-production/depth-maps/15_lounge_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/15_lounge_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/15_lounge_portrait.png",
+          "bytes": 1361861,
+          "depthMap": "cinematic-production/depth-maps/15_lounge_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/15_lounge_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "16",
+      "slug": "master_bedroom",
+      "title": "Master Bedroom",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/16_master_bedroom.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/16_master_bedroom_desktop.png",
+          "bytes": 1405550,
+          "depthMap": "cinematic-production/depth-maps/16_master_bedroom_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/16_master_bedroom_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/16_master_bedroom_portrait.png",
+          "bytes": 1382939,
+          "depthMap": "cinematic-production/depth-maps/16_master_bedroom_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/16_master_bedroom_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "17",
+      "slug": "additional_bedrooms",
+      "title": "Additional Bedrooms",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/17_additional_bedrooms.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/17_additional_bedrooms_desktop.png",
+          "bytes": 1274921,
+          "depthMap": "cinematic-production/depth-maps/17_additional_bedrooms_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/17_additional_bedrooms_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/17_additional_bedrooms_portrait.png",
+          "bytes": 1288096,
+          "depthMap": "cinematic-production/depth-maps/17_additional_bedrooms_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/17_additional_bedrooms_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "18",
+      "slug": "bathroom",
+      "title": "Bathroom",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/18_bathroom.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/18_bathroom_desktop.png",
+          "bytes": 1210340,
+          "depthMap": "cinematic-production/depth-maps/18_bathroom_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/18_bathroom_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/18_bathroom_portrait.png",
+          "bytes": 1231470,
+          "depthMap": "cinematic-production/depth-maps/18_bathroom_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/18_bathroom_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "19",
+      "slug": "balcony_entrance",
+      "title": "Balcony Entrance",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/19_balcony_entrance.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/19_balcony_entrance_desktop.png",
+          "bytes": 1385076,
+          "depthMap": "cinematic-production/depth-maps/19_balcony_entrance_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/19_balcony_entrance_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/19_balcony_entrance_portrait.png",
+          "bytes": 1387941,
+          "depthMap": "cinematic-production/depth-maps/19_balcony_entrance_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/19_balcony_entrance_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "20",
+      "slug": "panoramic_balcony_view",
+      "title": "Panoramic Balcony View",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/20_panoramic_balcony_view.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/20_panoramic_balcony_view_desktop.png",
+          "bytes": 1709739,
+          "depthMap": "cinematic-production/depth-maps/20_panoramic_balcony_view_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/20_panoramic_balcony_view_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/20_panoramic_balcony_view_portrait.png",
+          "bytes": 1713991,
+          "depthMap": "cinematic-production/depth-maps/20_panoramic_balcony_view_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/20_panoramic_balcony_view_portrait_mask.png"
+        }
+      }
+    },
+    {
+      "sceneNumber": "21",
+      "slug": "evening_residence",
+      "title": "Evening Residence",
+      "isHeroValidation": false,
+      "rendered": true,
+      "quality": "final",
+      "cameraData": "cinematic-production/camera-data/21_evening_residence.json",
+      "outputs": {
+        "desktop": {
+          "keyframe": "cinematic-production/keyframes/21_evening_residence_desktop.png",
+          "bytes": 1839000,
+          "depthMap": "cinematic-production/depth-maps/21_evening_residence_desktop_depth.png",
+          "materialMask": "cinematic-production/depth-maps/21_evening_residence_desktop_mask.png"
+        },
+        "portrait": {
+          "keyframe": "cinematic-production/keyframes/21_evening_residence_portrait.png",
+          "bytes": 1688424,
+          "depthMap": "cinematic-production/depth-maps/21_evening_residence_portrait_depth.png",
+          "materialMask": "cinematic-production/depth-maps/21_evening_residence_portrait_mask.png"
+        }
+      }
+    }
+  ]
+}

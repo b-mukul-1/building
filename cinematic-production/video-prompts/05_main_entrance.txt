@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 05: MAIN ENTRANCE
+==============================================================================
+Incoming Continuity: 04_complete_five_tower_reveal arrival descent into North gateway.
+Outgoing Continuity: 06_central_landscaped_water_spine gliding south past the Social Club portico into the courtyard sanctuary.
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Smooth vehicular-free arrival glide passing the Rotonda entrance stone court under the Social Club colonnade into the central water spine sanctuary.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

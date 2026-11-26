@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 21: EVENING RESIDENCE
+==============================================================================
+Incoming Continuity: 20_panoramic_balcony_view exterior pull-back into dusk establishing finale.
+Outgoing Continuity: Loops gracefully or hands back to interactive 3D Dusk Exploration Mode.
+Sun Direction (Three Y-up): [-0.91925, 0.13053, 0.3714] (twilight)
+
+VIDEO MOTION PROMPT:
+Slow stately twilight architectural orbit circling the softly glowing five-tower sanctuary beneath deep cobalt evening skies.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.

@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import type { ThreeEvent } from '@react-three/fiber';
 import { Edges } from '@react-three/drei';
@@ -9,11 +9,25 @@ import {
   getFloorUnitSlots,
 } from '../data/towerSlots';
 import { getTowerRecord, useElevateStore } from '../store/useElevateStore';
+import { getSharedPbrTexture } from './masterMaterialEngine';
 
 export function FloorUnitOverlays() {
+  const [floorplateColor, setFloorplateColor] = useState<THREE.Texture | null>(null);
+  const [floorplateBump, setFloorplateBump] = useState<THREE.Texture | null>(null);
+  const { camera, size, invalidate } = useThree();
+
+  useEffect(() => {
+    getSharedPbrTexture('/assets/textures/pbr/unit_floorplate/color.webp', { isColor: true, repeat: 1 }, (tex) => {
+      setFloorplateColor(tex);
+      invalidate();
+    });
+    getSharedPbrTexture('/assets/textures/pbr/unit_floorplate/bump.webp', { isColor: false, repeat: 1 }, (tex) => {
+      setFloorplateBump(tex);
+      invalidate();
+    });
+  }, [invalidate]);
   const groupRef = useRef<THREE.Group | null>(null);
   const pointerDownPos = useRef<[number, number] | null>(null);
-  const { camera, size } = useThree();
 
   const tower = useElevateStore((s) => s.tower);
   const floor = useElevateStore((s) => s.floor);
@@ -30,7 +44,7 @@ export function FloorUnitOverlays() {
   const towerRecord = getTowerRecord(tower);
   const scratchWorld = useMemo(() => new THREE.Vector3(), []);
 
-  useFrame((_, delta) => {
+  useFrame((frameState, delta) => {
     const dt = Math.min(delta, 0.05);
     const grp = groupRef.current;
     const state = useElevateStore.getState();
@@ -59,6 +73,13 @@ export function FloorUnitOverlays() {
         grp.position.x = THREE.MathUtils.damp(grp.position.x, worldX, 9, dt);
         grp.position.y = THREE.MathUtils.damp(grp.position.y, targetY, 9, dt);
         grp.position.z = THREE.MathUtils.damp(grp.position.z, worldZ, 9, dt);
+        if (
+          Math.abs(grp.position.x - worldX) > 0.01 ||
+          Math.abs(grp.position.y - targetY) > 0.01 ||
+          Math.abs(grp.position.z - worldZ) > 0.01
+        ) {
+          frameState.invalidate();
+        }
       }
     }
 
@@ -109,8 +130,8 @@ export function FloorUnitOverlays() {
         const isSelected = slotIndex === slot.slotIndex;
         const isHovered = hoveredUnitIndex === slot.slotIndex;
         const verifiedColor =
-          slot.provenanceLevel === 'brochure_indicative' ? '#a6966b' : '#4f9c88';
-        const fill = isSelected ? '#cbb68e' : isHovered ? '#dfd0ad' : verifiedColor;
+          slot.provenanceLevel === 'brochure_indicative' ? '#d1c29b' : '#8fc2b2';
+        const fill = isSelected ? '#f2dfb6' : isHovered ? '#e8dcc0' : verifiedColor;
         const yPop = isSelected ? 0.55 : isHovered ? 0.25 : 0;
 
         return (
@@ -147,14 +168,20 @@ export function FloorUnitOverlays() {
             <boxGeometry args={[slot.wingSize[0], 0.95, slot.wingSize[1]]} />
             <meshStandardMaterial
               color={fill}
-              emissive={isSelected ? '#80642c' : isHovered ? '#473c22' : '#1b352e'}
-              emissiveIntensity={isSelected ? 0.55 : isHovered ? 0.42 : 0.28}
-              roughness={0.38}
-              metalness={0.22}
+              map={floorplateColor ?? undefined}
+              bumpMap={floorplateBump ?? undefined}
+              bumpScale={0.08}
+              emissive={isSelected ? '#8a6c30' : isHovered ? '#5c4c2a' : '#264239'}
+              emissiveIntensity={isSelected ? 0.45 : isHovered ? 0.34 : 0.2}
+              roughness={0.55}
+              metalness={0.04}
               transparent
-              opacity={(isSelected ? 0.88 : isHovered ? 0.78 : 0.58) * revealFactor}
+              opacity={(isSelected ? 0.96 : isHovered ? 0.90 : 0.86) * revealFactor}
+              onUpdate={(self) => {
+                self.needsUpdate = true;
+              }}
             />
-            <Edges color={isSelected ? '#ffffff' : '#e8e5d9'} threshold={15} />
+            <Edges color={isSelected ? '#fff4d6' : '#e8e5d9'} threshold={15} />
           </mesh>
         );
       })}

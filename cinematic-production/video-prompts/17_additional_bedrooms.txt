@@ -1,0 +1,12 @@
+ELEVATE CINEMATIC PRODUCTION — VIDEO TRANSITION PROMPT · SCENE 17: ADDITIONAL BEDROOMS
+==============================================================================
+Incoming Continuity: 16_master_bedroom showing secondary guest bedroom comfort (Bedroom 2, 15'1" x 11'2").
+Outgoing Continuity: 18_bathroom stepping into the Master Dressing & Stone Bathroom.
+Sun Direction (Three Y-up): [-0.64997, 0.48481, 0.58523] (afternoon)
+
+VIDEO MOTION PROMPT:
+Gentle lateral camera glide framing Bedroom 2 before cutting smoothly into the stone-clad Master Bathroom.
+
+CONSTRAINTS:
+- Keep identical sun shadow angles, architectural proportions, glazing tint, and room boundaries across entire clip.
+- Do not invent furniture, billboards, coastal waterlines, or unverified tower crowns.
