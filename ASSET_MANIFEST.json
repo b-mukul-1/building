@@ -1,7 +1,7 @@
 {
   "project": "Conscient × Hines Elevate, Sector 59, Gurugram (Independent Visualization Study)",
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-26T12:07:56.593Z",
+  "generatedAt": "2026-11-26T12:08:19.991Z",
   "provenanceNotice": "All spatial geometry generated in this session is strictly schematic concept massing derived from project.json. No official CAD/BIM, live inventory, or unverified unit plans are included.",
   "generatedAssets": [
     {
@@ -62,7 +62,7 @@
       "exists": true,
       "bytes": 1395213,
       "sha256": "1ea969163279ad4913a5223a3dd6f3310a90ad0493b3b9da6ecc02bd286f8c98",
-      "notes": "Cycles Metal GPU schematic still render from Blender"
+      "notes": "BLENDER_EEVEE schematic still render from Blender 5.3.0"
     },
     {
       "id": "SEQ-01-MP4",

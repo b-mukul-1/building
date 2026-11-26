@@ -75,7 +75,7 @@ const manifest = {
       'cinematic/renders/elevate_master_hero.png',
       'render_still',
       'generated_schematic',
-      'Cycles Metal GPU schematic still render from Blender',
+      'BLENDER_EEVEE schematic still render from Blender 5.3.0',
     ),
     fileRecord(
       'SEQ-01-MP4',
