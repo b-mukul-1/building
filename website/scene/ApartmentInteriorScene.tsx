@@ -5,8 +5,11 @@ import gsap from 'gsap';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import blueprintRaw from '../data/apartment-3c-blueprint.json';
+import { resolveFinishOption } from '../data/interiorThemes';
 import type { ApartmentBlueprintData, BlueprintRoom } from '../data/types';
 import { rangeProgress, useApartmentStore } from '../store/useApartmentStore';
+import { useInteriorCustomizerStore } from '../store/useInteriorCustomizerStore';
+import { applyFinishesToApartmentScene } from './themeMaterialEngine';
 
 const BLUEPRINT_DATA = blueprintRaw as unknown as ApartmentBlueprintData;
 const APARTMENT_GLB = '/assets/models/elevate_apartment_3c.glb';
@@ -55,6 +58,7 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
   const smoothProgressRef = useRef(useApartmentStore.getState().buildProgress);
   const projVecRef = useRef(new THREE.Vector3());
   const clipPlaneRef = useRef(new THREE.Plane(new THREE.Vector3(0, -1, 0), 999));
+  const emptySplitPlaneRef = useRef(new THREE.Plane(new THREE.Vector3(-1, 0, 0), 999));
 
   const warmLivLightRef = useRef<THREE.PointLight>(null);
   const warmDinLightRef = useRef<THREE.PointLight>(null);
@@ -72,11 +76,18 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
   const revision = useApartmentStore((s) => s.revision);
   const buildProgress = useApartmentStore((s) => s.buildProgress);
 
+  const finishes = useInteriorCustomizerStore((s) => s.finishes);
+  const emptyCompareMode = useInteriorCustomizerStore((s) => s.emptyCompareMode);
+  const compareSplitPct = useInteriorCustomizerStore((s) => s.compareSplitPct);
+  const measureActive = useInteriorCustomizerStore((s) => s.measureActive);
+  const measurePointsXZ = useInteriorCustomizerStore((s) => s.measurePointsXZ);
+  const addMeasurePointXZ = useInteriorCustomizerStore((s) => s.addMeasurePointXZ);
+
   const setSelectedRoomId = useApartmentStore((s) => s.setSelectedRoomId);
   const setHoveredRoomId = useApartmentStore((s) => s.setHoveredRoomId);
   const setUserInteracting = useApartmentStore((s) => s.setUserInteracting);
 
-  // Clone GLB once so we own isolated clipping & opacity states without mutating cache
+  // Clone GLB once so we own isolated clipping, custom finishes & opacity states without mutating cache
   const { clonedScene, nodesByName, clonedMaterials } = useMemo(() => {
     const root = gltf.scene.clone(true);
     const map: Record<string, THREE.Object3D> = {};
@@ -86,6 +97,11 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
       if (obj.name.startsWith('Apt3C_')) {
         map[obj.name] = obj;
       }
+      const isFurnishedGroup =
+        obj.name === 'Apt3C_Furniture' ||
+        obj.name === 'Apt3C_Decor_Lighting' ||
+        obj.parent?.name === 'Apt3C_Furniture' ||
+        obj.parent?.name === 'Apt3C_Decor_Lighting';
       const mesh = obj as THREE.Mesh;
       if (!mesh.isMesh) return;
       mesh.castShadow = true;
@@ -94,7 +110,9 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
         const c = m.clone();
         const std = c as THREE.MeshStandardMaterial;
         std.userData.baseOpacity = std.opacity ?? 1;
-        std.clippingPlanes = [clipPlaneRef.current];
+        std.clippingPlanes = isFurnishedGroup
+          ? [clipPlaneRef.current, emptySplitPlaneRef.current]
+          : [clipPlaneRef.current];
         std.clipShadows = true;
         matsToDispose.push(c);
         return c;
@@ -110,6 +128,10 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
       clonedMaterials: matsToDispose,
     };
   }, [gltf.scene]);
+
+  useEffect(() => {
+    applyFinishesToApartmentScene(clonedScene, finishes);
+  }, [clonedScene, finishes]);
 
   useEffect(() => {
     return () => {
@@ -175,19 +197,28 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
     };
   }, [cadGeo, cadMat]);
 
-  // Synchronize live WebGL section plane
+  // Synchronize live WebGL section plane & split Empty-Home comparison plane
   useEffect(() => {
     const plane = clipPlaneRef.current;
     if (!sectionEnabled) {
       plane.set(new THREE.Vector3(0, -1, 0), 999);
-      return;
-    }
-    if (sectionAxis === 'y') {
+    } else if (sectionAxis === 'y') {
       plane.set(new THREE.Vector3(0, -1, 0), sectionCutValue);
     } else {
       plane.set(new THREE.Vector3(-1, 0, 0), sectionCutValue);
     }
   }, [sectionEnabled, sectionAxis, sectionCutValue]);
+
+  useEffect(() => {
+    const splitPlane = emptySplitPlaneRef.current;
+    if (emptyCompareMode !== 'split') {
+      splitPlane.set(new THREE.Vector3(-1, 0, 0), 999);
+      return;
+    }
+    const { minX, maxX } = BLUEPRINT_DATA.meta.boundsM;
+    const cutX = minX + (maxX - minX) * (compareSplitPct / 100);
+    splitPlane.set(new THREE.Vector3(-1, 0, 0), cutX);
+  }, [emptyCompareMode, compareSplitPct]);
 
   // GSAP Smooth Camera Framing when Preset or Room Selection changes
   useEffect(() => {
@@ -391,22 +422,27 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
   });
 
   const isOrbitStage = buildProgress >= 0.94 && cameraPreset === 'cinematic' && !selectedRoomId;
-  const isEvening = lightingPreset === 'evening';
+  const activeLightSpec = resolveFinishOption('lighting', finishes.lighting);
+  const isEvening =
+    lightingPreset === 'evening' || activeLightSpec.lightPreset === 'evening';
+  const splitCutX =
+    BLUEPRINT_DATA.meta.boundsM.minX +
+    (BLUEPRINT_DATA.meta.boundsM.maxX - BLUEPRINT_DATA.meta.boundsM.minX) * (compareSplitPct / 100);
 
   return (
     <>
-      <color attach="background" args={[isEvening ? '#070a10' : '#0b0e12']} />
+      <color attach="background" args={[activeLightSpec.id === 'midnight_spots' ? '#05070b' : isEvening ? '#070a10' : '#0b0e12']} />
       <fog attach="fog" args={[isEvening ? '#070a10' : '#0b0e12', 30, 85]} />
 
       <hemisphereLight
-        intensity={isEvening ? 0.42 : 0.95}
-        color={isEvening ? '#9db6df' : '#fff5e4'}
+        intensity={activeLightSpec.ambientIntensity ?? (isEvening ? 0.42 : 0.95)}
+        color={activeLightSpec.ambientColor ?? (isEvening ? '#9db6df' : '#fff5e4')}
         groundColor={isEvening ? '#1a1510' : '#2c261f'}
       />
       <directionalLight
         position={[14, 24, -12]}
-        intensity={isEvening ? 0.65 : 2.15}
-        color={isEvening ? '#b4c9ef' : '#fff0d6'}
+        intensity={activeLightSpec.keyIntensity ?? (isEvening ? 0.65 : 2.15)}
+        color={activeLightSpec.keyColor ?? (isEvening ? '#b4c9ef' : '#fff0d6')}
         castShadow
         shadow-mapSize={[512, 512]}
         shadow-bias={-0.0008}
@@ -485,12 +521,16 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
                 rotation={[-Math.PI / 2, 0, 0]}
                 onClick={(e) => {
                   e.stopPropagation();
+                  if (measureActive) {
+                    addMeasurePointXZ([e.point.x, e.point.z]);
+                    return;
+                  }
                   setSelectedRoomId(isSel ? null : rm.id, true);
                 }}
                 onPointerOver={(e) => {
                   e.stopPropagation();
                   setHoveredRoomId(rm.id);
-                  document.body.style.cursor = 'pointer';
+                  document.body.style.cursor = measureActive ? 'crosshair' : 'pointer';
                 }}
                 onPointerOut={() => {
                   setHoveredRoomId(null);
@@ -508,6 +548,57 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
             );
           })}
         </group>
+
+        {/* Full-Floor Measure Tool Surface & Laser Line Pins */}
+        {measureActive && (
+          <mesh
+            position={[0, 0.04, 0]}
+            rotation={[-Math.PI / 2, 0, 0]}
+            onClick={(e) => {
+              e.stopPropagation();
+              addMeasurePointXZ([e.point.x, e.point.z]);
+            }}
+          >
+            <planeGeometry args={[18, 16]} />
+            <meshBasicMaterial transparent opacity={0.0} depthWrite={false} />
+          </mesh>
+        )}
+
+        {measurePointsXZ.length > 0 && (
+          <group position={[0, 0.09, 0]}>
+            {measurePointsXZ.map(([px, pz], idx) => (
+              <mesh key={`mp-${idx}`} position={[px, 0.18, pz]}>
+                <cylinderGeometry args={[0.075, 0.075, 0.36, 12]} />
+                <meshStandardMaterial color="#f0c878" emissive="#d8bd8a" emissiveIntensity={0.65} />
+              </mesh>
+            ))}
+            {measurePointsXZ.length === 2 && (() => {
+              const [x1, z1] = measurePointsXZ[0];
+              const [x2, z2] = measurePointsXZ[1];
+              const dx = x2 - x1;
+              const dz = z2 - z1;
+              const len = Math.max(0.05, Math.hypot(dx, dz));
+              const angle = Math.atan2(dx, dz);
+              return (
+                <mesh
+                  position={[(x1 + x2) * 0.5, 0.05, (z1 + z2) * 0.5]}
+                  rotation={[0, angle, 0]}
+                >
+                  <boxGeometry args={[0.06, 0.03, len]} />
+                  <meshStandardMaterial color="#f5cf82" emissive="#d8bd8a" emissiveIntensity={0.85} />
+                </mesh>
+              );
+            })()}
+          </group>
+        )}
+
+        {/* Empty-Home Split Curtain Line Indicator */}
+        {emptyCompareMode === 'split' && (
+          <mesh position={[splitCutX, 0.9, 0]}>
+            <boxGeometry args={[0.035, 1.8, BLUEPRINT_DATA.meta.boundsM.depthM + 0.6]} />
+            <meshBasicMaterial color="#d8bd8a" transparent opacity={0.55} />
+          </mesh>
+        )}
       </group>
     </>
   );

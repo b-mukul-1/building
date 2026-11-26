@@ -9,7 +9,9 @@ import {
   useApartmentStore,
 } from '../store/useApartmentStore';
 import { useElevateStore } from '../store/useElevateStore';
+import { useInteriorCustomizerStore } from '../store/useInteriorCustomizerStore';
 import { BlueprintSvg3C } from './BlueprintSvg3C';
+import { InteriorCustomizerControls } from './InteriorCustomizerControls';
 
 const BLUEPRINT_DATA = blueprintRaw as unknown as ApartmentBlueprintData;
 
@@ -27,7 +29,6 @@ const SELECTABLE_ROOM_ORDER = [
 ];
 
 export function scrollToInteriorStage(progressOrStage: number, isStageId = false) {
-  const section = document.getElementById('interior-3c');
   const reduced = useElevateStore.getState().reducedMotion;
 
   let targetProg = progressOrStage;
@@ -40,6 +41,8 @@ export function scrollToInteriorStage(progressOrStage: number, isStageId = false
 
   useApartmentStore.getState().setBuildProgress(targetProg, true);
 
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+  const section = document.getElementById('interior-3c');
   if (!section) return;
   if (reduced || section.offsetHeight <= window.innerHeight + 120) {
     section.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
@@ -266,19 +269,27 @@ export function Interior3CStage() {
               <button
                 type="button"
                 aria-pressed={!emptyMode}
-                onClick={() => setEmptyMode(false)}
+                onClick={() => {
+                  setEmptyMode(false);
+                  useInteriorCustomizerStore.getState().setEmptyCompareMode('off');
+                }}
               >
                 Furnished
               </button>
               <button
                 type="button"
                 aria-pressed={emptyMode}
-                onClick={() => setEmptyMode(true)}
+                onClick={() => {
+                  setEmptyMode(true);
+                  useInteriorCustomizerStore.getState().setEmptyCompareMode('empty');
+                }}
               >
                 Empty Apt
               </button>
             </div>
           </div>
+
+          <InteriorCustomizerControls />
 
           <div className="apt3c-control-group">
             <span className="group-label">Camera & Atmosphere</span>

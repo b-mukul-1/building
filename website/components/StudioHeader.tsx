@@ -1,5 +1,6 @@
 import { descentPathData, useElevateStore } from '../store/useElevateStore';
 import { useCinemaStore } from '../store/useCinemaStore';
+import { usePlatformStore } from '../store/usePlatformStore';
 import { cancelDisassemblyAnimation } from '../scene/disassemblyController';
 
 export const DESCENT_END_SCROLL_FRAC = 0.74;
@@ -39,6 +40,8 @@ export function StudioHeader() {
   const activeStage = useElevateStore((s) => s.activeStage);
   const drawerOpen = useCinemaStore((s) => s.drawerOpen);
   const setDrawerOpen = useCinemaStore((s) => s.setDrawerOpen);
+  const openPresentationMode = usePlatformStore((s) => s.openPresentationMode);
+  const setAdminMode = usePlatformStore((s) => s.setAdminMode);
   const stages = descentPathData.stages;
 
   return (
@@ -74,6 +77,7 @@ export function StudioHeader() {
         <a href="#plans">Layouts</a>
         <a href="#interior-3c">3C Residence</a>
         <a href="#walkthrough">Walkthrough</a>
+        <a href="#advisory">Advisory</a>
         <button
           type="button"
           id="cinema-drawer-btn"
@@ -82,6 +86,22 @@ export function StudioHeader() {
           onClick={() => setDrawerOpen(!drawerOpen)}
         >
           Cinematics ▸
+        </button>
+        <button
+          type="button"
+          id="presentation-mode-btn"
+          className="header-jump"
+          onClick={openPresentationMode}
+        >
+          Gallery Mode ⛶
+        </button>
+        <button
+          type="button"
+          id="admin-mode-btn"
+          className="header-admin-pill"
+          onClick={() => setAdminMode(true)}
+        >
+          Sales Admin
         </button>
       </nav>
     </header>

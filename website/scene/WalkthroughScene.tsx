@@ -14,6 +14,8 @@ import {
   sampleWalkthroughPath,
 } from '../data/walkthroughNavigation';
 import { useWalkthroughStore } from '../store/useWalkthroughStore';
+import { useInteriorCustomizerStore } from '../store/useInteriorCustomizerStore';
+import { applyFinishesToApartmentScene } from './themeMaterialEngine';
 
 const BLUEPRINT_DATA = blueprintRaw as unknown as ApartmentBlueprintData;
 const APARTMENT_GLB = '/assets/models/elevate_apartment_3c.glb';
@@ -205,6 +207,8 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
   const balconyWing = useWalkthroughStore((s) => s.balconyWing);
   const currentRoomId = useWalkthroughStore((s) => s.currentRoomId);
   const navigateToRoom = useWalkthroughStore((s) => s.navigateToRoom);
+  const finishes = useInteriorCustomizerStore((s) => s.finishes);
+  const emptyCompareMode = useInteriorCustomizerStore((s) => s.emptyCompareMode);
 
   const solar = useMemo(() => computeGurugramSolarProfile(timeOfDay), [timeOfDay]);
   const balconyCtx = useMemo(
@@ -253,6 +257,16 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
       clonedMats: disposables,
     };
   }, [gltf.scene]);
+
+  useEffect(() => {
+    applyFinishesToApartmentScene(clonedApt, finishes);
+  }, [clonedApt, finishes]);
+
+  useEffect(() => {
+    const empty = emptyCompareMode === 'empty';
+    if (nodes.Apt3C_Furniture) nodes.Apt3C_Furniture.visible = !empty;
+    if (nodes.Apt3C_Decor_Lighting) nodes.Apt3C_Decor_Lighting.visible = !empty;
+  }, [nodes, emptyCompareMode]);
 
   useEffect(() => {
     return () => {

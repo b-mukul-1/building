@@ -21,6 +21,20 @@ import {
 } from '../data/walkthroughNavigation';
 import { useWalkthroughStore } from '../store/useWalkthroughStore';
 import { cinematicManifest, useCinemaStore } from '../store/useCinemaStore';
+import {
+  computeEmiEstimate,
+  FINISH_OPTIONS,
+  INTERIOR_THEMES,
+  resolveFinishOption,
+} from '../data/interiorThemes';
+import {
+  formatDistanceImperialMetric,
+  useInteriorCustomizerStore,
+} from '../store/useInteriorCustomizerStore';
+import { getActiveProjectPack, usePlatformStore } from '../store/usePlatformStore';
+import { ELEVATE_PROJECT_PACK } from '../platform/developerAdapters';
+import { validateDeveloperPack } from '../platform/platformSchema';
+import { generatePersonalizedBrochureHtml } from '../utils/brochureGenerator';
 import type { ApartmentBlueprintData } from '../data/types';
 import {
   computeFloorLateralExtraction,
@@ -329,5 +343,97 @@ describe('Elevate Zustand state store', () => {
     cStore.cancelToLive3D();
     expect(useCinemaStore.getState().phase).toBe('idle');
     expect(useCinemaStore.getState().activeSceneId).toBeNull();
+  });
+
+  it('validates 4 interior themes, 7 customizable channels, measurement, saved presets & tour URLs', () => {
+    expect(INTERIOR_THEMES).toHaveLength(4);
+    for (const th of INTERIOR_THEMES) {
+      expect(Object.keys(th.finishes)).toHaveLength(7);
+      for (const [ch, optId] of Object.entries(th.finishes)) {
+        const resolved = resolveFinishOption(ch as keyof typeof FINISH_OPTIONS, optId);
+        expect(resolved.id).toBe(optId);
+      }
+    }
+
+    const cust = useInteriorCustomizerStore.getState();
+    cust.applyTheme('midnight_residence');
+    expect(useInteriorCustomizerStore.getState().themeId).toBe('midnight_residence');
+    expect(useInteriorCustomizerStore.getState().finishes.flooring).toBe('charcoal_slate');
+
+    cust.setFinish('cabinetry', 'chestnut_veneer');
+    expect(useInteriorCustomizerStore.getState().finishes.cabinetry).toBe('chestnut_veneer');
+
+    cust.setEmptyCompareMode('split');
+    expect(useInteriorCustomizerStore.getState().emptyCompareMode).toBe('split');
+    cust.setEmptyCompareMode('empty');
+    expect(useApartmentStore.getState().emptyMode).toBe(true);
+
+    // 3D tape measure math & formatting
+    cust.setPresetMeasurement([-1.56, -5.0], [-1.56, 2.25], 'Living Span');
+    expect(formatDistanceImperialMetric(7.25)).toContain('7.25 m');
+
+    const saved = cust.saveCurrentConfiguration('Midnight Spec');
+    expect(saved.name).toBe('Midnight Spec');
+    const urlSearch = cust.encodeShareableTourSearch();
+    expect(urlSearch).toContain('theme=midnight_residence');
+    expect(urlSearch).toContain('tour=1');
+
+    cust.applyTheme('modern_reserve');
+    expect(cust.hydrateTourFromSearch(urlSearch)).toBe(true);
+    expect(useInteriorCustomizerStore.getState().themeId).toBe('midnight_residence');
+    expect(useInteriorCustomizerStore.getState().finishes.cabinetry).toBe('chestnut_veneer');
+  });
+
+  it('validates non-fabricated platform state, configurable EMI, brochures, leads & reusable schema', () => {
+    const plat = usePlatformStore.getState();
+    expect(getActiveProjectPack(plat).whatsappE164).toBeNull();
+    expect(Object.keys(plat.unitOverrides)).toHaveLength(0);
+
+    // Zero price returns 0 EMI without fabricating developer quote
+    expect(computeEmiEstimate({ principalPriceInr: 0, downPaymentPct: 20, tenureYears: 20, annualInterestPct: 8.5 }).monthlyEmiInr).toBe(0);
+    const emiSample = computeEmiEstimate({
+      principalPriceInr: 50_000_000,
+      downPaymentPct: 20,
+      tenureYears: 20,
+      annualInterestPct: 8.5,
+    });
+    expect(emiSample.loanPrincipalInr).toBe(40_000_000);
+    expect(emiSample.monthlyEmiInr).toBeGreaterThan(340_000);
+
+    // Personalized brochure escapes HTML safely & includes provenance disclosure
+    const brochure = generatePersonalizedBrochureHtml({
+      clientName: 'Rohan <Test>',
+      advisorNote: 'NE corner inquiry',
+      pack: ELEVATE_PROJECT_PACK,
+      tower: 'A',
+      floor: 18,
+      layout: ELEVATE_PROJECT_PACK.layouts[2],
+      themeId: 'timeless_luxury',
+      finishes: INTERIOR_THEMES[1].finishes,
+      adminPriceLabel: 'Not Published',
+      availabilityLabel: 'Unverified Public Archive',
+    });
+    expect(brochure).toContain('Rohan &lt;Test&gt;');
+    expect(brochure).toContain('Timeless Luxury');
+    expect(brochure).toContain('Not Published');
+
+    // Site visit enquiry records honest pending status (never fabricated booking confirmation)
+    const lead = plat.submitSiteVisitEnquiry({
+      visitorName: 'Aarav',
+      visitorPhone: '+919800000001',
+      visitorEmail: 'aarav@example.com',
+      preferredDate: '2026-12-01',
+      interestedTower: 'A',
+      interestedFloor: 18,
+      interestedLayout: '3C',
+      savedConfigSummary: 'Timeless Luxury',
+    });
+    expect(lead.status).toBe('pending_developer_contact');
+    plat.updateLeadStatus(lead.id, 'contacted', 'Called visitor');
+    expect(usePlatformStore.getState().leads.find((l) => l.id === lead.id)?.status).toBe('contacted');
+
+    // Reusable developer pack validator
+    expect(validateDeveloperPack(ELEVATE_PROJECT_PACK).valid).toBe(true);
+    expect(validateDeveloperPack({ id: 'bad' }).valid).toBe(false);
   });
 });

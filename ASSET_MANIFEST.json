@@ -1,7 +1,7 @@
 {
   "project": "Conscient × Hines Elevate, Sector 59, Gurugram (Independent Visualization Study)",
   "schemaVersion": "1.6.0",
-  "generatedAt": "2026-11-26T14:40:15.727Z",
+  "generatedAt": "2026-11-26T15:01:29.237Z",
   "provenanceNotice": "All spatial geometry generated in this session is procedural demonstration massing calibrated to HRERA A-01, A-32..A-45, OCs, historical brochure plates, OpenStreetMap Overpass, and Open-Meteo Copernicus DEM 90m. No official developer CAD/BIM, live inventory, or unverified flat numbers are included.",
   "generatedAssets": [
     {
@@ -543,6 +543,76 @@
       "bytes": 73534,
       "sha256": "3572025b1841aa41a9c79fac58f60151aa53aecb3ce2ed4c1a16fecf82096776",
       "notes": "WebP poster image derived from Cycles render via FFmpeg"
+    },
+    {
+      "id": "THEME-01",
+      "path": "public/assets/renders/themes/theme_01_modern_reserve.png",
+      "category": "render_cycles",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 583510,
+      "sha256": "4e3ad3cc55941841df2d420e331fcabc3e8dca96566c2a2f23dfcca92f518b7c",
+      "notes": "Cycles interior render for Modern Reserve theme"
+    },
+    {
+      "id": "THEME-02",
+      "path": "public/assets/renders/themes/theme_02_timeless_luxury.png",
+      "category": "render_cycles",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 588538,
+      "sha256": "a713fbd139371632154f3b2d3be4db46d161bd04969d6007cf6a68aa6b1e580e",
+      "notes": "Cycles interior render for Timeless Luxury theme"
+    },
+    {
+      "id": "THEME-03",
+      "path": "public/assets/renders/themes/theme_03_nordic_serenity.png",
+      "category": "render_cycles",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 578565,
+      "sha256": "234df60892a15ae2c07e05e30223e84c4bcac53ddbf41de5b513b4cd7071d7a4",
+      "notes": "Cycles interior render for Nordic Serenity theme"
+    },
+    {
+      "id": "THEME-04",
+      "path": "public/assets/renders/themes/theme_04_midnight_residence.png",
+      "category": "render_cycles",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 592536,
+      "sha256": "b1eadffa808f0d3145a3a185703372dda572a1dd3b4428c15eaf260cd3718fa3",
+      "notes": "Cycles interior render for Midnight Residence theme"
+    },
+    {
+      "id": "DB-SCHEMA",
+      "path": "database/schema.sql",
+      "category": "schema",
+      "status": "verified_source_ledger",
+      "exists": true,
+      "bytes": 6056,
+      "sha256": "97c5ec4aafc53da5d2701ea131fedda2e458c8eb6340d341229b1d0b9dfa2ca3",
+      "notes": "PostgreSQL/SQLite compatible reusable multi-developer schema"
+    },
+    {
+      "id": "DB-SEED",
+      "path": "database/seed_elevate.sql",
+      "category": "schema",
+      "status": "verified_source_ledger",
+      "exists": true,
+      "bytes": 4466,
+      "sha256": "7a2889bc3c22781ad74b15045546a9ba20184dbbd23ceaf86f693dec6a6ebacc",
+      "notes": "Elevate Sector 59 public archive SQL seed"
+    },
+    {
+      "id": "PLATFORM-DOC",
+      "path": "docs/PLATFORM_ARCHITECTURE.md",
+      "category": "documentation",
+      "status": "verified_source_ledger",
+      "exists": true,
+      "bytes": 4038,
+      "sha256": "3bcca5b8e0d694b606098f2f2ce6a395c54ccbd9aaf8a4f044b12b574e0bcd0f",
+      "notes": "Multi-developer reusable property platform architecture guide"
     }
   ],
   "externalAcquisitionPipeline": [

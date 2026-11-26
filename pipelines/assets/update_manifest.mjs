@@ -167,6 +167,13 @@ const manifest = {
       'active_web_asset',
       'WebP poster image derived from Cycles render via FFmpeg',
     ),
+    fileRecord('THEME-01', 'public/assets/renders/themes/theme_01_modern_reserve.png', 'render_cycles', 'active_web_asset', 'Cycles interior render for Modern Reserve theme'),
+    fileRecord('THEME-02', 'public/assets/renders/themes/theme_02_timeless_luxury.png', 'render_cycles', 'active_web_asset', 'Cycles interior render for Timeless Luxury theme'),
+    fileRecord('THEME-03', 'public/assets/renders/themes/theme_03_nordic_serenity.png', 'render_cycles', 'active_web_asset', 'Cycles interior render for Nordic Serenity theme'),
+    fileRecord('THEME-04', 'public/assets/renders/themes/theme_04_midnight_residence.png', 'render_cycles', 'active_web_asset', 'Cycles interior render for Midnight Residence theme'),
+    fileRecord('DB-SCHEMA', 'database/schema.sql', 'schema', 'verified_source_ledger', 'PostgreSQL/SQLite compatible reusable multi-developer schema'),
+    fileRecord('DB-SEED', 'database/seed_elevate.sql', 'schema', 'verified_source_ledger', 'Elevate Sector 59 public archive SQL seed'),
+    fileRecord('PLATFORM-DOC', 'docs/PLATFORM_ARCHITECTURE.md', 'documentation', 'verified_source_ledger', 'Multi-developer reusable property platform architecture guide'),
   ],
   externalAcquisitionPipeline: [
     {

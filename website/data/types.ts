@@ -340,3 +340,134 @@ export interface CinematicManifestData {
   };
   scenes: CinematicSceneRecord[];
 }
+
+export type InteriorThemeId =
+  | 'modern_reserve'
+  | 'timeless_luxury'
+  | 'nordic_serenity'
+  | 'midnight_residence';
+
+export type FinishChannelId =
+  | 'flooring'
+  | 'furnitureStyle'
+  | 'wallColor'
+  | 'cabinetry'
+  | 'countertop'
+  | 'curtains'
+  | 'lighting';
+
+export interface FinishSelection {
+  flooring: string;
+  furnitureStyle: string;
+  wallColor: string;
+  cabinetry: string;
+  countertop: string;
+  curtains: string;
+  lighting: string;
+}
+
+export interface FinishOptionSpec {
+  id: string;
+  channel: FinishChannelId;
+  label: string;
+  shortLabel: string;
+  swatchHex: string;
+  albedoHex: string;
+  secondaryHex?: string;
+  trimHex?: string;
+  roughness: number;
+  metalness: number;
+  pattern?: 'marble' | 'wood' | 'stone' | 'weave';
+  opacity?: number;
+  lightPreset?: InteriorLightingPreset;
+  ambientColor?: string;
+  ambientIntensity?: number;
+  keyColor?: string;
+  keyIntensity?: number;
+  warmLampIntensity?: number;
+}
+
+export interface InteriorThemeSpec {
+  id: InteriorThemeId;
+  name: string;
+  tagline: string;
+  paletteSwatches: string[];
+  accentHex: string;
+  description: string;
+  finishes: FinishSelection;
+}
+
+export interface SavedInteriorConfig {
+  id: string;
+  name: string;
+  createdAt: string;
+  tower: TowerId;
+  floor: number;
+  slotIndex: number | null;
+  themeId: InteriorThemeId;
+  finishes: FinishSelection;
+  cameraPreset: InteriorCameraPreset;
+  selectedRoomId: string | null;
+}
+
+export type UnitAvailabilityStatus =
+  | 'unverified_public_archive'
+  | 'available'
+  | 'reserved'
+  | 'sold';
+
+export interface AdminUnitOverride {
+  unitKey: string; // e.g. "A-18-1"
+  tower: TowerId;
+  floor: number;
+  slotIndex: number;
+  layoutId: LayoutId;
+  wingCode: string;
+  officialFlatCode: string | null;
+  availability: UnitAvailabilityStatus;
+  adminPriceInr: number | null;
+  advisorNote?: string;
+  updatedAt: string;
+}
+
+export type LeadStatus =
+  | 'pending_developer_contact'
+  | 'contacted'
+  | 'scheduled_by_staff'
+  | 'closed';
+
+export interface LeadAppointment {
+  id: string;
+  projectId: string;
+  visitorName: string;
+  visitorPhone: string;
+  visitorEmail: string;
+  preferredDate: string;
+  interestedTower: TowerId;
+  interestedFloor: number;
+  interestedLayout: LayoutId | null;
+  savedConfigSummary: string;
+  channel: 'web_enquiry' | 'whatsapp_composer' | 'sales_gallery_kiosk';
+  status: LeadStatus;
+  advisorNote: string;
+  createdAt: string;
+}
+
+export interface DeveloperProjectPack {
+  schemaVersion: string;
+  id: string;
+  slug: string;
+  developerName: string;
+  projectName: string;
+  sectorLocality: string;
+  city: string;
+  country: string;
+  reraIds: string[];
+  occupationCertificates: { phase: number; date: string; summary: string }[];
+  whatsappE164: string | null;
+  salesDeskLabel: string;
+  provenanceDisclaimer: string;
+  project: ProjectData;
+  layouts: DetailedLayoutRecord[];
+  enabledThemes: InteriorThemeId[];
+}

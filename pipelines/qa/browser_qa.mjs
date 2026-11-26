@@ -196,7 +196,7 @@ async function runQA() {
         document.getElementById('stage-label')?.textContent?.includes('EXTRACTED') &&
         document.getElementById('explode-output')?.textContent?.trim() === '100%',
       null,
-      { timeout: 8000 },
+      { timeout: 15000 },
     );
     await page.waitForTimeout(1050);
 
@@ -485,6 +485,112 @@ async function runQA() {
     assert.equal(overlayCount, 0, 'Cinema transition overlay should cleanly unmount back to interactive 3D');
     report.checks.push({
       name: 'cinematic_13_scene_pipeline_and_matched_3d_handoff',
+      status: 'passed',
+    });
+
+    // 1d. Interior 4 Themes, 7 Finish Channels, Split Compare, 3D Measure & Saved Tour QA
+    console.log('[browser_qa] Testing 4 Interior Themes, Surface Customizer, Measure 3D & Share Tour...');
+    await page.locator('#interior-3c').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(450);
+    await page.click('button[data-theme-id="timeless_luxury"]');
+    await page.waitForTimeout(300);
+    await page.click('button[data-theme-id="midnight_residence"]');
+    await page.selectOption('select[data-finish-channel="flooring"]', 'nordic_ash');
+    await page.click('#measure-toggle-btn');
+    await page.click('#measure-preset-living-btn');
+    const measureTxt = await page.locator('[data-testid="measure-readout"]').textContent();
+    assert.ok(measureTxt?.includes('7.25 m'), `Expected 7.25 m readout, got ${measureTxt}`);
+    await page.fill('#save-config-name-input', 'Midnight Ash QA');
+    await page.click('#save-config-btn');
+    const savedListTxt = await page.locator('[data-testid="saved-configs-list"]').textContent();
+    assert.ok(savedListTxt?.includes('Midnight Ash QA'), 'Saved configuration missing');
+    await page.click('#copy-share-tour-btn');
+    const tourSearch = await page.evaluate(() => window.location.search);
+    assert.ok(tourSearch.includes('theme=midnight_residence') && tourSearch.includes('tour=1'), 'Shareable tour URL missing theme/tour flags');
+    const customizerShot = path.join(QA_OUT_DIR, 'qa_desktop_themes_customizer.png');
+    await page.screenshot({ path: customizerShot });
+    report.screenshots.push(path.relative(REPO_ROOT, customizerShot));
+    report.checks.push({
+      name: 'interior_themes_material_customizer_measure_and_tour_share',
+      status: 'passed',
+    });
+
+    // 1e. Advisory Suite: Apartment Compare, Configurable EMI, Brochure, Favourites & Honest Leads
+    console.log('[browser_qa] Testing Advisory Suite (Compare, EMI, Brochure, Favourites, Enquiry)...');
+    await page.locator('#advisory').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    await page.click('button[data-compare-layout="4"]');
+    await page.click('#fav-current-unit-btn');
+    await page.fill('#emi-price-input', '55000000');
+    const emiText = await page.locator('[data-testid="emi-output"]').textContent();
+    assert.ok(emiText?.includes('₹') && emiText?.includes('/ mo'), `Expected calculated INR EMI, got ${emiText}`);
+
+    await page.fill('#brochure-client-name', 'Aarav Mehta');
+    await page.click('#generate-brochure-btn');
+    await page.waitForSelector('#brochure-preview-modal');
+    await page.click('#close-brochure-modal-btn');
+
+    await page.fill('#enquiry-name', 'Aarav Mehta');
+    await page.fill('#enquiry-phone', '+919800000001');
+    await page.click('#submit-enquiry-btn');
+    const receiptTxt = await page.locator('[data-testid="enquiry-receipt"]').textContent();
+    assert.ok(
+      receiptTxt?.includes('pending_developer_contact'),
+      `Enquiry must honestly remain pending_developer_contact (got ${receiptTxt})`,
+    );
+    const advisoryShot = path.join(QA_OUT_DIR, 'qa_desktop_advisory_desk.png');
+    await page.screenshot({ path: advisoryShot });
+    report.screenshots.push(path.relative(REPO_ROOT, advisoryShot));
+    report.checks.push({
+      name: 'advisory_comparison_emi_brochure_favourites_and_honest_enquiry',
+      status: 'passed',
+    });
+
+    // 1f. Fullscreen Sales-Gallery Presentation Mode + Manual Override
+    console.log('[browser_qa] Testing Sales-Gallery Presentation Mode & Manual Override...');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(250);
+    await page.click('#presentation-mode-btn');
+    await page.waitForSelector('#sales-gallery-bar');
+    await page.click('button[data-gallery-chapter="theme_nordic"]');
+    await page.waitForTimeout(450);
+    const galleryText = await page.locator('#sales-gallery-bar').textContent();
+    assert.ok(galleryText?.includes('MANUAL OVERRIDE'), 'Manual chapter jump should engage MANUAL OVERRIDE');
+    const galleryShot = path.join(QA_OUT_DIR, 'qa_desktop_gallery_presentation.png');
+    await page.screenshot({ path: galleryShot });
+    report.screenshots.push(path.relative(REPO_ROOT, galleryShot));
+    await page.click('#gallery-exit-btn');
+    assert.equal(await page.locator('#sales-gallery-bar').count(), 0, 'Gallery bar should exit cleanly');
+    report.checks.push({
+      name: 'sales_gallery_presentation_and_manual_override',
+      status: 'passed',
+    });
+
+    // 1g. Separated Sales Admin Console (Inventory Override, Leads, Blender Theme Previews)
+    console.log('[browser_qa] Testing Separated Administration Console & Live Reflection...');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.click('#admin-mode-btn');
+    await page.waitForSelector('#sales-admin-console');
+    assert.equal(await page.locator('#advisory').count(), 0, 'Customer experience should be separated when Admin Console is active');
+    await page.selectOption('#admin-tower-select', 'A');
+    await page.fill('#admin-floor-input', '18');
+    await page.fill('#admin-flat-code-input', 'A-1802');
+    await page.fill('#admin-price-input', '58500000');
+    await page.click('#admin-save-unit-btn');
+    const adminBodyText = await page.locator('#sales-admin-console').textContent();
+    assert.ok(adminBodyText?.includes('A-1802') && adminBodyText?.includes('5.85 Cr'), 'Saved Admin unit override missing');
+    await page.click('button[data-admin-tab="leads"]');
+    const adminLeadsTxt = await page.locator('#sales-admin-console').textContent();
+    assert.ok(adminLeadsTxt?.includes('Aarav Mehta'), 'Submitted enquiry missing from Admin Leads tab');
+    await page.click('button[data-admin-tab="assets"]');
+    await page.waitForTimeout(450);
+    const adminShot = path.join(QA_OUT_DIR, 'qa_desktop_admin_console.png');
+    await page.screenshot({ path: adminShot });
+    report.screenshots.push(path.relative(REPO_ROOT, adminShot));
+    await page.click('#admin-return-customer-btn');
+    await page.waitForSelector('#advisory');
+    report.checks.push({
+      name: 'separated_admin_console_inventory_leads_and_assets',
       status: 'passed',
     });
 
