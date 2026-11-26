@@ -7,8 +7,7 @@ import * as THREE from 'three';
 import type { TowerId } from '../data/types';
 import { projectData, useElevateStore } from '../store/useElevateStore';
 import {
-  FLOOR_BASE_Y,
-  FLOOR_HEIGHT_STEP,
+  floorElevationMeters,
   LIGHTING_PROFILES,
   STUDIO_MATERIALS,
 } from './materials';
@@ -40,8 +39,8 @@ function useFloorAnimation(entries: FloorEntry[]) {
       const isSelectedFloor = isSelectedTower && entry.floor === selectedFloor;
 
       const targetY =
-        entry.baseY + (isSelectedTower ? (entry.floor - selectedFloor) * spread * 0.72 : 0);
-      const targetX = entry.baseX + (isSelectedFloor ? spread * 8 : 0);
+        entry.baseY + (isSelectedTower ? (entry.floor - selectedFloor) * spread * 2.1 : 0);
+      const targetX = entry.baseX + (isSelectedFloor ? spread * 18 : 0);
 
       if (reducedMotion) {
         entry.group.position.y = targetY;
@@ -150,7 +149,7 @@ function ProceduralMasterPlan() {
 
   const { proceduralRoot, floorEntries } = useMemo(() => {
     const root = new THREE.Group();
-    root.name = 'ProceduralSchematicRoot';
+    root.name = 'ProceduralDemonstrationRoot';
 
     const addBox = (
       parent: THREE.Object3D,
@@ -170,21 +169,22 @@ function ProceduralMasterPlan() {
       return mesh;
     };
 
-    addBox(root, 82, 1, 72, 0, -0.65, 0, STUDIO_MATERIALS.lawn, 'Site_Ground');
-    addBox(root, 9, 0.12, 72, 39, 0, 0, STUDIO_MATERIALS.road, 'Road_GolfCourseExt');
-    addBox(root, 82, 0.1, 5, 0, 0, -35, STUDIO_MATERIALS.road, 'Road_NorthSpine');
-    addBox(root, 24, 0.2, 6, -3, 0, 0, STUDIO_MATERIALS.water, 'Water_CentralSpine');
-    addBox(root, 9, 0.2, 10, -14, 0, 0, STUDIO_MATERIALS.water, 'Water_WestCourt');
-    addBox(root, 13, 3, 9, 13, 1.5, 0, STUDIO_MATERIALS.clubhouse, 'Clubhouse_Pavilion');
-    addBox(root, 15, 0.15, 9, -20, 0, 23, STUDIO_MATERIALS.deckSage, 'Landscape_Deck_West');
-    addBox(root, 6, 0.15, 9, -8, 0, 23, STUDIO_MATERIALS.plazaSand, 'Landscape_Plaza');
+    addBox(root, 190, 1.2, 185, 0, -0.6, 0, STUDIO_MATERIALS.lawn, 'Site_Ground');
+    addBox(root, 210, 0.16, 22, 0, 0.05, -96, STUDIO_MATERIALS.road, 'Road_Sector60m_North');
+    addBox(root, 190, 0.14, 10, 0, 0.04, -79, STUDIO_MATERIALS.road, 'Road_Service12m_North');
+    addBox(root, 6, 0.14, 180, -86, 0.04, 2, STUDIO_MATERIALS.road, 'Road_RevenueRasta_West');
+    addBox(root, 21.2, 8.2, 39.3, 0, 4.1, -44, STUDIO_MATERIALS.clubhouse, 'Clubhouse_Social_G1');
+    addBox(root, 14, 0.28, 48, 0, 0.14, -2, STUDIO_MATERIALS.water, 'Water_CentralSpine');
+    addBox(root, 15, 0.3, 25.4, 0, 0.15, 25, STUDIO_MATERIALS.water, 'Pool_ActiveClub');
+    addBox(root, 22, 8.0, 22, 62, 4.0, -60, STUDIO_MATERIALS.clubhouse, 'Commercial_Block_G1');
+    addBox(root, 16, 20.0, 32, -62, 10.0, 56, STUDIO_MATERIALS.stilt, 'EWS_Block_S6');
 
-    const treeGeo = new THREE.ConeGeometry(1.3, 3.8, 8);
-    for (let i = 0; i < 44; i++) {
-      const angle = (i / 44) * Math.PI * 2;
+    const treeGeo = new THREE.ConeGeometry(2.4, 7.2, 8);
+    for (let i = 0; i < 48; i++) {
+      const angle = (i / 48) * Math.PI * 2;
       const tree = new THREE.Mesh(treeGeo, STUDIO_MATERIALS.lawn);
       tree.name = `Tree_${String(i).padStart(2, '0')}`;
-      tree.position.set(33 * Math.cos(angle), 1.9, 29 * Math.sin(angle));
+      tree.position.set(72 * Math.cos(angle), 3.6, 70 * Math.sin(angle));
       root.add(tree);
     }
 
@@ -195,19 +195,28 @@ function ProceduralMasterPlan() {
       towerGroup.position.set(tower.schematicPosition[0], 0, tower.schematicPosition[1]);
       root.add(towerGroup);
 
-      const width = tower.id === 'C' ? 14 : 11;
+      const isWide = tower.id === 'C';
+      const setback = tower.steppedSetbackFloor ?? null;
+
       for (let n = 0; n <= tower.topRecordedFloor; n++) {
         const floorGroup = new THREE.Group();
-        const baseY = n * FLOOR_HEIGHT_STEP + FLOOR_BASE_Y;
+        const baseY = floorElevationMeters(n);
+        const isStepped = setback !== null && n > setback;
+        const baseX = isStepped ? (tower.id === 'A' || tower.id === 'B' ? 6.2 : -6.2) : 0;
+
         floorGroup.name = `TW_${tower.id}_F${String(n).padStart(2, '0')}`;
-        floorGroup.position.set(0, baseY, 0);
+        floorGroup.position.set(baseX, baseY, 0);
         towerGroup.add(floorGroup);
+
+        const width = isWide ? 38.8 : isStepped ? 13.5 : 26.0;
+        const depth = isWide ? 24.0 : 22.0;
+        const height = n === 0 ? 7.2 : 2.75;
 
         const core = addBox(
           floorGroup,
           width,
-          0.9,
-          8,
+          height,
+          depth,
           0,
           0,
           0,
@@ -216,32 +225,17 @@ function ProceduralMasterPlan() {
         );
         const slab = addBox(
           floorGroup,
-          width + 0.55,
-          0.18,
-          8.55,
+          width + 1.6,
+          0.45,
+          depth + 1.6,
           0,
-          -0.48,
+          n === 0 ? -3.7 : -1.55,
           0,
           STUDIO_MATERIALS.stone,
           `${floorGroup.name}_Slab`,
         );
 
         const meshes: THREE.Mesh[] = [core, slab];
-        for (const [idx, mx] of [-width / 2 + 0.5, 0, width / 2 - 0.5].entries()) {
-          const mullion = addBox(
-            floorGroup,
-            0.28,
-            0.94,
-            8.55,
-            mx,
-            0,
-            0,
-            STUDIO_MATERIALS.stone,
-            `${floorGroup.name}_Mullion_${idx}`,
-          );
-          meshes.push(mullion);
-        }
-
         for (const m of meshes) {
           m.userData = { towerId: tower.id, floor: n };
         }
@@ -252,7 +246,7 @@ function ProceduralMasterPlan() {
           group: floorGroup,
           meshes,
           baseY,
-          baseX: 0,
+          baseX,
         });
       }
     }
@@ -300,7 +294,7 @@ export function LightingRig() {
   return (
     <>
       <color attach="background" args={[profile.background]} />
-      <fog attach="fog" args={[profile.fogColor, 170, 380]} />
+      <fog attach="fog" args={[profile.fogColor, 380, 920]} />
       <hemisphereLight
         args={[profile.hemiSky, profile.hemiGround, profile.hemiIntensity]}
       />

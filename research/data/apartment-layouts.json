@@ -1,0 +1,431 @@
+{
+  "schemaVersion": "1.1.0",
+  "provenanceNote": "Areas & carpet sqm match HRERA Form REP-I & brochure; room-by-room millimeter dimensions for 3A/3B/3C are verified against HRERA Drawings A-32 & A-40; Type 4 room dimensions are sourced from brochure plate p.30 (indicative, not to scale).",
+  "layouts": [
+    {
+      "id": "3A",
+      "name": "3 BHK",
+      "provenance": "historical_brochure_and_hrera_cad",
+      "areas": {
+        "superSqft": 2095,
+        "superSqm": 194.63,
+        "carpetSqft": 1159,
+        "carpetSqm": 107.68,
+        "balconySqft": 222,
+        "balconySqm": 20.63
+      },
+      "exposureAndFeatures": [
+        "3 bedrooms + 3 attached/common toilets",
+        "Utility balcony (4'3\" wide) + domestic staff WC",
+        "Continuous living/dining balcony (5'11\" / 1800 mm wide)"
+      ],
+      "rooms": [
+        {
+          "name": "Living & Dining",
+          "imperial": "12'4\" x 21'0\"",
+          "metricMm": "3750 x 6400",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Master Bedroom",
+          "imperial": "11'2\" x 14'5\"",
+          "metricMm": "3400 x 4400",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Master Closet",
+          "imperial": "5'5\" x 8'4\"",
+          "metricMm": "1650 x 2550",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Master Toilet",
+          "imperial": "5'10\" x 8'0\"",
+          "metricMm": "1775 x 2450",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Bedroom 2",
+          "imperial": "14'10\" x 10'10\"",
+          "metricMm": "4525 x 3300",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Bedroom 2 Toilet",
+          "imperial": "5'0\" x 7'11\"",
+          "metricMm": "1525 x 2425",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Bedroom 3",
+          "imperial": "12'0\" x 10'3\"",
+          "metricMm": "3650 x 3125",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Bedroom 3 Toilet",
+          "imperial": "4'11\" x 7'11\"",
+          "metricMm": "1500 x 2425",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Kitchen",
+          "imperial": "13'1\" x 8'0\"",
+          "metricMm": "4000 x 2450",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Utility",
+          "imperial": "6'7\" x 6'3\"",
+          "metricMm": "2000 x 1900",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Utility WC",
+          "imperial": "2'11\" x 6'3\"",
+          "metricMm": "1000 x 1600",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Balcony",
+          "imperial": "5'11\" wide",
+          "metricMm": "1800 wide"
+        },
+        {
+          "name": "Utility Balcony",
+          "imperial": "4'3\" wide",
+          "metricMm": "1300 wide"
+        },
+        {
+          "name": "Foyer",
+          "imperial": "4'7\" wide",
+          "metricMm": "1400 wide"
+        }
+      ]
+    },
+    {
+      "id": "3B",
+      "name": "3 BHK + Powder",
+      "provenance": "historical_brochure_and_hrera_cad",
+      "areas": {
+        "superSqft": 2295,
+        "superSqm": 213.21,
+        "carpetSqft": 1274,
+        "carpetSqm": 118.33,
+        "balconySqft": 230,
+        "balconySqm": 21.32
+      },
+      "exposureAndFeatures": [
+        "Three-side open corner living room",
+        "Wrap-around L-shaped main balcony (5'11\" / 1800 mm wide)",
+        "Dedicated powder room + dual resident/service entrance"
+      ],
+      "rooms": [
+        {
+          "name": "Living & Dining",
+          "imperial": "12'8\" x 21'10\"",
+          "metricMm": "3850 x 6650",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Master Bedroom",
+          "imperial": "12'0\" x 15'9\"",
+          "metricMm": "3650 x 4800",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Master Closet",
+          "imperial": "5'7\" x 8'4\"",
+          "metricMm": "1710 x 2550",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Master Toilet",
+          "imperial": "6'6\" x 8'0\"",
+          "metricMm": "1990 x 2450",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Bedroom 2",
+          "imperial": "14'10\" x 10'10\"",
+          "metricMm": "4525 x 3300",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Bedroom 2 Toilet",
+          "imperial": "5'0\" x 8'1\"",
+          "metricMm": "1525 x 2475",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Bedroom 3",
+          "imperial": "12'4\" x 11'3\"",
+          "metricMm": "3750 x 3425",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Bedroom 3 Toilet",
+          "imperial": "4'11\" x 8'1\"",
+          "metricMm": "1500 x 2475",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Powder Room",
+          "imperial": "3'7\" x 6'11\"",
+          "metricMm": "1100 x 2100",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Kitchen",
+          "imperial": "14'1\" x 8'0\"",
+          "metricMm": "4300 x 2430",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Utility",
+          "imperial": "6'3\" x 6'11\"",
+          "metricMm": "1900 x 2100",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Utility WC",
+          "imperial": "3'3\" x 5'3\"",
+          "metricMm": "1000 x 1600",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Balcony (L-shaped)",
+          "imperial": "5'11\" wide",
+          "metricMm": "1800 wide"
+        },
+        {
+          "name": "Utility Balcony",
+          "imperial": "4'3\" wide",
+          "metricMm": "1300 wide"
+        },
+        {
+          "name": "Foyer",
+          "imperial": "4'7\" wide",
+          "metricMm": "1400 wide"
+        }
+      ]
+    },
+    {
+      "id": "3C",
+      "name": "3 BHK + Lounge",
+      "provenance": "historical_brochure_and_hrera_cad",
+      "areas": {
+        "superSqft": 2595,
+        "superSqm": 241.08,
+        "carpetSqft": 1432,
+        "carpetSqm": 133.03,
+        "balconySqft": 303,
+        "balconySqm": 28.13
+      },
+      "exposureAndFeatures": [
+        "Primary pilot apartment for Phase 1 interior visualization",
+        "Dedicated family lounge / study opening onto L-shaped balcony",
+        "Three-side open layout with dual resident & service lobby access"
+      ],
+      "rooms": [
+        {
+          "name": "Living & Dining",
+          "imperial": "13'3\" x 23'9\"",
+          "metricMm": "4030 x 7255",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Family Lounge / Study",
+          "imperial": "9'5\" x 8'0\"",
+          "metricMm": "2870 x 2450 (E) / 2670 x 2400 (D)",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Master Bedroom",
+          "imperial": "12'0\" x 16'5\"",
+          "metricMm": "3650 x 5000",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Master Closet",
+          "imperial": "5'7\" x 9'4\"",
+          "metricMm": "1710 x 2850 / 2650",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Master Toilet",
+          "imperial": "6'6\" x 9'0\"",
+          "metricMm": "1990 x 2750",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Bedroom 2",
+          "imperial": "15'1\" x 11'2\"",
+          "metricMm": "4595 x 3400",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Bedroom 2 Toilet",
+          "imperial": "5'0\" x 8'1\"",
+          "metricMm": "1525 x 2475",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Bedroom 3",
+          "imperial": "13'1\" x 11'3\"",
+          "metricMm": "4000 x 3425",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Bedroom 3 Toilet",
+          "imperial": "4'11\" x 8'1\"",
+          "metricMm": "1500 x 2475",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Powder Room",
+          "imperial": "3'7\" x 6'11\"",
+          "metricMm": "1100 x 2100",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Kitchen",
+          "imperial": "14'1\" x 8'4\"",
+          "metricMm": "4300 x 2525",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Utility",
+          "imperial": "6'3\" x 6'11\"",
+          "metricMm": "1900 x 2100",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Utility WC",
+          "imperial": "3'3\" x 5'3\"",
+          "metricMm": "1000 x 1600",
+          "metricSource": "HRERA A-32/A-40"
+        },
+        {
+          "name": "Balcony (L-shaped)",
+          "imperial": "5'11\" wide",
+          "metricMm": "1800 wide"
+        },
+        {
+          "name": "Utility Balcony",
+          "imperial": "4'3\" wide",
+          "metricMm": "1300 wide"
+        },
+        {
+          "name": "Foyer",
+          "imperial": "4'7\" wide",
+          "metricMm": "1400 wide"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 BHK",
+      "provenance": "historical_brochure",
+      "areas": {
+        "superSqft": 3395,
+        "superSqm": 315.4,
+        "carpetSqft": 1855,
+        "carpetSqm": 172.37,
+        "balconySqft": 392,
+        "balconySqm": 36.45
+      },
+      "exposureAndFeatures": [
+        "Exclusive to Tower C (2 apartments per floor)",
+        "Includes separate servant quarter + bath + WC (60 service units total in OC/A-01)",
+        "49'3\" front panoramic deck overlooking central water spine + rear 18'10\" balcony"
+      ],
+      "rooms": [
+        {
+          "name": "Living Room",
+          "imperial": "15'9\" x 19'10\""
+        },
+        {
+          "name": "Dining Room",
+          "imperial": "9'7\" x 12'9\""
+        },
+        {
+          "name": "Foyer",
+          "imperial": "12'11\" x 6'5\""
+        },
+        {
+          "name": "Master Bedroom",
+          "imperial": "12'8\" x 15'5\""
+        },
+        {
+          "name": "Master Closet",
+          "imperial": "7'0\" x 7'5\""
+        },
+        {
+          "name": "Master Toilet",
+          "imperial": "7'0\" x 12'2\""
+        },
+        {
+          "name": "Bedroom 2",
+          "imperial": "11'2\" x 12'9\""
+        },
+        {
+          "name": "Bedroom 2 Toilet",
+          "imperial": "5'7\" x 7'1\""
+        },
+        {
+          "name": "Bedroom 3",
+          "imperial": "11'2\" x 12'9\""
+        },
+        {
+          "name": "Bedroom 3 Toilet",
+          "imperial": "5'7\" x 7'1\""
+        },
+        {
+          "name": "Bedroom 4",
+          "imperial": "11'1\" x 13'1\""
+        },
+        {
+          "name": "Bedroom 4 Toilet",
+          "imperial": "6'1\" x 8'2\""
+        },
+        {
+          "name": "Powder Room",
+          "imperial": "5'9\" x 4'4\""
+        },
+        {
+          "name": "Kitchen",
+          "imperial": "8'6\" x 12'9\""
+        },
+        {
+          "name": "Servant Room",
+          "imperial": "10'8\" x 11'9\""
+        },
+        {
+          "name": "Servant Bath / WC",
+          "imperial": "3'11\" x 5'11\" + 2'11\" x 3'9\""
+        },
+        {
+          "name": "Main Balcony",
+          "imperial": "49'3\" x 5'11\""
+        },
+        {
+          "name": "Rear Balcony",
+          "imperial": "18'10\" x 5'5\""
+        }
+      ],
+      "unresolved": [
+        "Signed 2018-10-10 Tower C CAD millimeter drawing not uploaded individually on HRERA 307"
+      ]
+    }
+  ],
+  "brochureSpecifications": {
+    "provenance": "historical_brochure",
+    "note": "Brochure p.31 specifications upgrade base HRERA REP-I minimum tile/paint specs; subject to Agreement for Sale.",
+    "livingDining": "Imported marble floor, acrylic emulsion on POP/gypsum walls & false ceiling",
+    "bedrooms": "Laminated wooden flooring, acrylic emulsion walls & false ceiling",
+    "kitchen": "Marble/premium tile floor, marble/granite/synthetic stone counters, modular kitchen with hob & chimney",
+    "glazing": "Energy-efficient double glass (tinted/reflective/clear) with UPVC frames in habitable rooms",
+    "hvacAndMep": "VRV air-conditioning, FRLSH wiring, 2-chute segregated garbage system, 2.5 m/s high-speed lifts"
+  }
+}

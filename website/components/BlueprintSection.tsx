@@ -1,5 +1,8 @@
 import { getTowerRecord, projectData, useElevateStore } from '../store/useElevateStore';
-import type { LayoutRecord } from '../data/types';
+import layoutsJson from '../data/apartment-layouts.json';
+import type { DetailedLayoutRecord, LayoutId, LayoutRecord } from '../data/types';
+
+const detailedLayouts = layoutsJson.layouts as DetailedLayoutRecord[];
 
 function AreaProportionDiagram({ layout }: { layout: LayoutRecord }) {
   const remainderSqft = Math.max(0, layout.superSqft - layout.carpetSqft - layout.balconySqft);
@@ -17,13 +20,7 @@ function AreaProportionDiagram({ layout }: { layout: LayoutRecord }) {
         aria-label={`Proportional area breakdown for ${layout.id}: ${layout.carpetSqft} sq ft carpet, ${layout.balconySqft} sq ft balcony, ${layout.superSqft} sq ft super area`}
       >
         <rect x="0" y="14" width="420" height="32" fill="#20302a" stroke="#cbb68e44" />
-        <rect
-          x="0"
-          y="14"
-          width={(420 * carpetPct) / 100}
-          height="32"
-          fill="#cbb68e"
-        />
+        <rect x="0" y="14" width={(420 * carpetPct) / 100} height="32" fill="#cbb68e" />
         <rect
           x={(420 * carpetPct) / 100}
           y="14"
@@ -50,7 +47,7 @@ function AreaProportionDiagram({ layout }: { layout: LayoutRecord }) {
         </text>
       </svg>
       <figcaption>
-        PROPORTIONAL AREA SCHEMATIC ONLY — NO UNVERIFIED ROOM GEOMETRY INVENTED
+        PROPORTIONAL AREA SCHEMATIC — ROOM DIMENSIONS SOURCED TO BROCHURE &amp; HRERA A-32/A-40
       </figcaption>
     </figure>
   );
@@ -63,10 +60,28 @@ export function BlueprintSection() {
   const setSlotIndex = useElevateStore((s) => s.setSlotIndex);
 
   const towerRecord = getTowerRecord(selectedTower);
+  const inUpperSetback =
+    towerRecord.steppedSetbackFloor !== undefined &&
+    towerRecord.steppedSetbackFloor !== null &&
+    floor > towerRecord.steppedSetbackFloor;
+
+  const activeFloorSlots: LayoutId[] =
+    floor === 0
+      ? []
+      : inUpperSetback && towerRecord.upperWingSlots
+        ? towerRecord.upperWingSlots
+        : towerRecord.typicalSlots ?? [];
+
+  const clampedSlotIdx =
+    slotIndex !== null && slotIndex < activeFloorSlots.length ? slotIndex : null;
+
   const selectedLayoutId =
-    towerRecord.typicalSlots && slotIndex !== null ? towerRecord.typicalSlots[slotIndex] : null;
+    clampedSlotIdx !== null ? activeFloorSlots[clampedSlotIdx] : null;
   const selectedLayout = selectedLayoutId
     ? projectData.layouts.find((l) => l.id === selectedLayoutId) ?? null
+    : null;
+  const detailedRecord = selectedLayoutId
+    ? detailedLayouts.find((l) => l.id === selectedLayoutId) ?? null
     : null;
 
   return (
@@ -74,16 +89,16 @@ export function BlueprintSection() {
       <div className="eyebrow">02 / APARTMENT DISCOVERY</div>
       <h2 id="plans-heading">Inside the residence.</h2>
       <p>
-        Historical typical layouts in published drawing reading order, not a verified floor-specific
-        unit allocation.
+        {towerRecord.slotSource ??
+          'Typical layouts from published brochure and HRERA filings. Individual apartment flat numbers remain unresolved pending final as-built unit allocation schedules.'}
       </p>
 
-      <div className="slots" role="group" aria-label="Typical brochure slots">
-        {towerRecord.typicalSlots?.map((layoutId, index) => (
+      <div className="slots" role="group" aria-label="Floor slot configurations">
+        {activeFloorSlots.map((layoutId, index) => (
           <button
-            key={`${towerRecord.id}-${index}-${layoutId}`}
+            key={`${towerRecord.id}-${floor}-${index}-${layoutId}`}
             type="button"
-            aria-pressed={slotIndex === index}
+            aria-pressed={clampedSlotIdx === index}
             onClick={() => setSlotIndex(index)}
           >
             Typical slot {index + 1} · {layoutId}
@@ -92,26 +107,16 @@ export function BlueprintSection() {
       </div>
 
       <div className="detail" aria-live="polite">
-        {towerRecord.typicalSlots === null ? (
+        {floor === 0 ? (
           <div>
-            <strong>Tower {towerRecord.id} mapping unresolved</strong>
+            <strong>Tower {towerRecord.id} — Stilt / Ground Level</strong>
             <p>
-              Tower D/E detailed unit mapping requires signed HRERA plan review; no unit slots are
-              invented. Documented drawing groups:{' '}
-              {towerRecord.drawingGroups?.join(' · ') ?? 'unavailable'}.
-            </p>
-            <p>
-              <a
-                className="detail-link"
-                href={projectData.sources.phase2}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View Phase II HRERA index ↗
-              </a>
+              Non-residential podium level (+1.00 m datum, service transition at +5.65 m, first
+              residential level at +9.00 m). Select Level 01–{towerRecord.topRecordedFloor} to
+              inspect residential configurations.
             </p>
           </div>
-        ) : selectedLayout ? (
+        ) : selectedLayout && detailedRecord ? (
           <>
             <div>
               <strong>
@@ -120,30 +125,52 @@ export function BlueprintSection() {
               <p>
                 {selectedLayout.superSqft.toLocaleString()} sq ft super area ·{' '}
                 {selectedLayout.carpetSqft.toLocaleString()} sq ft carpet area ·{' '}
-                {selectedLayout.balconySqft.toLocaleString()} sq ft balcony
+                {selectedLayout.balconySqft} sq ft balcony
               </p>
-              <p>
-                Historical brochure figures for typical slot {(slotIndex ?? 0) + 1} in Tower{' '}
-                {towerRecord.id}, not verified for level{' '}
-                {floor === 0 ? 'Stilt / ground' : floor}.{' '}
+              <p className="notice">
+                Tower {towerRecord.id} · Level {String(floor).padStart(2, '0')} (
+                {inUpperSetback ? 'stepped upper wing' : 'typical floor plate'}). Official flat unit
+                numbers remain unresolved pending developer allocation schedule.{' '}
                 <a
                   className="detail-link"
-                  href={projectData.sources.brochure}
+                  href={towerRecord.phase === 2 ? projectData.sources.phase2 : projectData.sources.brochure}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  View source brochure ↗
+                  {towerRecord.phase === 2 ? 'View Phase II HRERA record ↗' : 'View source brochure ↗'}
                 </a>
               </p>
+
+              <div className="room-table-wrap">
+                <table className="room-table">
+                  <thead>
+                    <tr>
+                      <th>Space</th>
+                      <th>Brochure (ft/in)</th>
+                      <th>HRERA CAD (mm)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {detailedRecord.rooms.slice(0, 10).map((room) => (
+                      <tr key={room.name}>
+                        <td>{room.name}</td>
+                        <td>{room.imperial}</td>
+                        <td>{room.metricMm ?? 'Brochure only'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
             <AreaProportionDiagram layout={selectedLayout} />
           </>
         ) : (
           <div>
-            <strong>Select a typical slot</strong>
+            <strong>Select a typical slot on Tower {towerRecord.id}</strong>
             <p>
-              Choose one of Tower {towerRecord.id}&apos;s historical brochure slots above to inspect
-              its published super, carpet, and balcony figures.
+              Choose one of the {activeFloorSlots.length} floor slots above to inspect published
+              super, carpet, and balcony areas alongside extracted room dimensions. Individual unit
+              numbers remain unresolved pending developer allocation schedules.
             </p>
           </div>
         )}

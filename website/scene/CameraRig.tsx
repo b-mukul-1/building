@@ -4,7 +4,7 @@ import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import gsap from 'gsap';
 import { getTowerRecord, useElevateStore } from '../store/useElevateStore';
-import { FLOOR_BASE_Y, FLOOR_HEIGHT_STEP } from './materials';
+import { floorElevationMeters } from './materials';
 
 export function CameraRig() {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
@@ -31,7 +31,7 @@ export function CameraRig() {
     killActiveTween();
 
     const isCompactViewport = size.width < 680;
-    const distanceScale = isCompactViewport ? 1.24 : 1;
+    const distanceScale = isCompactViewport ? 1.25 : 1;
 
     let nextPos: [number, number, number];
     let nextTarget: [number, number, number];
@@ -39,16 +39,16 @@ export function CameraRig() {
     if (cameraMode === 'tower') {
       const record = getTowerRecord(tower);
       const [tx, tz] = record.schematicPosition;
-      const focusY = Math.max(8, floor * FLOOR_HEIGHT_STEP + FLOOR_BASE_Y);
-      nextTarget = [tx, focusY * 0.65, tz];
+      const focusY = Math.max(18, floorElevationMeters(floor));
+      nextTarget = [tx, focusY * 0.68, tz];
       nextPos = [
-        tx + 34 * distanceScale,
-        focusY * 0.8 + 18,
-        tz + 38 * distanceScale,
+        tx + 72 * distanceScale,
+        focusY * 0.78 + 42,
+        tz + 84 * distanceScale,
       ];
     } else {
-      nextTarget = [0, 16, 0];
-      nextPos = [88 * distanceScale, 86 * distanceScale, 110 * distanceScale];
+      nextTarget = [0, 44, 0];
+      nextPos = [175 * distanceScale, 155 * distanceScale, 210 * distanceScale];
     }
 
     if (reducedMotion) {

@@ -1,0 +1,443 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-11-26T12:22:22.491175+00:00",
+  "rightsNotice": "Public accessibility does not grant commercial republication rights. Government HRERA filings and OpenStreetMap (ODbL) data are attributed; copyrighted developer/brochure assets require owner permission before commercial use.",
+  "webAndRegulatorySources": [
+    {
+      "id": "SRC-CONSCIENT",
+      "url": "https://conscient.in/elevate/",
+      "httpStatus": 200,
+      "tier": "official_developer",
+      "localPath": "research/raw/conscient_elevate_text.txt",
+      "exists": true,
+      "bytes": 2492,
+      "sha256": "71060bd0514805829297c73e6ae962347eb976f99a79ff7e0e2c8a9efce58705"
+    },
+    {
+      "id": "SRC-ELEVATEHOMES",
+      "url": "https://elevatehomes.co.in/projects-elevate/",
+      "httpStatus": 200,
+      "tier": "official_property_manager",
+      "localPath": "research/raw/elevate_homes_text.txt",
+      "exists": true,
+      "bytes": 1806,
+      "sha256": "f3e0ac0ab7f1fda074b48db4556d7372f7eae1ad9d3201e0c3bf264660ab5527"
+    },
+    {
+      "id": "SRC-HINES",
+      "url": "https://www.hines.com/properties/elevate",
+      "httpStatus": 403,
+      "tier": "official_partner_blocked_waf",
+      "notes": "HTTP 403 returned to automated client; summary corroboration collected via web search without bypassing WAF"
+    },
+    {
+      "id": "SRC-HRERA-P1",
+      "url": "https://haryanarera.gov.in/view_project/project_preview_open/307",
+      "httpStatus": 200,
+      "tier": "regulatory_primary",
+      "uploadedDocumentCount": 13
+    },
+    {
+      "id": "SRC-HRERA-P2",
+      "url": "https://haryanarera.gov.in/view_project/project_preview_open/1395",
+      "httpStatus": 200,
+      "tier": "regulatory_primary",
+      "uploadedDocumentCount": 35
+    },
+    {
+      "id": "SRC-OC-1",
+      "url": "https://haryanarera.gov.in/assistancecontrol/view_corrigendum/MTMwNw==",
+      "httpStatus": 200,
+      "tier": "regulatory_oc",
+      "date": "2024-02-08",
+      "localPath": "research/raw/hrera_oc1.pdf",
+      "exists": true,
+      "bytes": 272744,
+      "sha256": "584176b557d07c6b1ac05965a615af1fe9de01957db192ec76cc9f14be9cbc53"
+    },
+    {
+      "id": "SRC-OC-2",
+      "url": "https://haryanarera.gov.in/assistancecontrol/view_corrigendum/MTU0Mw==",
+      "httpStatus": 200,
+      "tier": "regulatory_oc",
+      "date": "2025-05-08",
+      "localPath": "research/raw/hrera_oc2.pdf",
+      "exists": true,
+      "bytes": 2124107,
+      "sha256": "737a365a8c2fa851fb85d886f29623dfa569dc9c78487837441519fe3fdf8bcb"
+    },
+    {
+      "id": "SRC-OC-COMM",
+      "url": "https://haryanarera.gov.in/assistancecontrol/view_corrigendum/MTY5NA==",
+      "httpStatus": 200,
+      "tier": "regulatory_oc",
+      "date": "2025-12-09",
+      "localPath": "research/raw/hrera_oc_comm.pdf",
+      "exists": true,
+      "bytes": 1809016,
+      "sha256": "ffc8c45fbfad861d96dfe4157b3765625f4da65fd3aff29f9d9685b70ab77a37"
+    },
+    {
+      "id": "SRC-BROCHURE",
+      "url": "https://media.reratracker.com/hrera/UkVSQS1HUkctMTIwLTIwMTg%3D/1762939320917_Conscient-Hines-Elevate-Brochure.pdf",
+      "httpStatus": 200,
+      "tier": "historical_brochure_mirror",
+      "pages": 35,
+      "localPath": "research/raw/brochure_pdf.pdf",
+      "exists": true,
+      "bytes": 7388515,
+      "sha256": "e196e88bdae8ab3ce4a8eb8270ec8bf0852e05f3665bffb5f1c251bf6c044711"
+    },
+    {
+      "id": "SRC-SECONDARY-PLANS",
+      "url": "https://www.conscientelevategurgaon.com/floor-plan.html",
+      "httpStatus": 200,
+      "tier": "secondary_reference",
+      "notes": "Inspected HTML metadata only; third-party webp images not downloaded"
+    },
+    {
+      "id": "SRC-OSM-OVERPASS",
+      "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+      "httpStatus": 200,
+      "tier": "open_geospatial_odbl",
+      "notes": "Attribution: \u00a9 OpenStreetMap contributors (ODbL). Contains Sector 59 arterials; lacks 3D footprints for Elevate towers",
+      "localPath": "research/osm/sector59_context.geojson",
+      "exists": true,
+      "bytes": 180891,
+      "sha256": "13311c22d3b7452b08e4e10e85068e501052381b47c40163f895c522d7a9e041"
+    }
+  ],
+  "hreraUploadedDrawingsCollected": {
+    "phase1Index": [
+      {
+        "description": "1 | IN CASE OF PLOTTED COLONY, THE LATEST LAYOUT PLAN | 27-12-2018",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/c139994cc9MTczMQ=="
+      },
+      {
+        "description": "2 | IN CASE OF GROUP HOUSING/ COMMERCIAL SITES, A COPY OF THE APPROVED SITE PLAN | 27-12-2018",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/9be4e9d485MTczMg=="
+      },
+      {
+        "description": "3 | NON DEFAULT CERTIFICATE FROM A CHARTERED ACCOUNTANT | 27-12-2018",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/7a923468c0MTczMw=="
+      },
+      {
+        "description": "4 | DOCUMENTS RELATING TO THE ENTRY OF LICENSE AND COLLABORATION AGREEMENT IN THE REVENUE RECORD | 16-02-2019",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/25218d5980MjM5Ng=="
+      },
+      {
+        "description": "5 | SERVICE PLANS SHOWING THE SERVICES ON THE LAYOUT PLAN | 16-02-2019",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/0d45ba75e4MjQwMQ=="
+      },
+      {
+        "description": "6 | DEMARCATION PLAN | 16-02-2019",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/1929f6a3a5MjM5Nw=="
+      },
+      {
+        "description": "7 | COPY OF LICENSE ALONG WITH SCHEDULE OF LAND | 18-02-2019",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/dd2ada231bMjQyNA=="
+      },
+      {
+        "description": "8 | ZONING PLAN | 16-02-2019",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/eda3ccbc08MjM5OA=="
+      },
+      {
+        "description": "9 | A COMPLETE SET OF THE LAST APPROVED BUILDING PLANS | 16-02-2019",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/2d80452042MjM5OQ=="
+      },
+      {
+        "description": "10 | CERTIFICATE FROM A CHARTERED ACCOUNTANT CERTIFYING THAT THE INFORMSTION PROVIDED BY THE APPLICANT IN FORM REP-1-C-X IS CORRECT AS PER THE BOOKS OF ACCOUNTS/ BALANCE SHEET OF THE APPLICANT | 16-02-2019",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/d9836ea143MjQwMA=="
+      },
+      {
+        "description": "11 | CASH FLOW STATEMENT OF THE PROPOSED PROJECT | 16-02-2019",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/69a50a8a12MjQwMw=="
+      },
+      {
+        "description": "12 | DECLARATION SUPPORTED BY AFFIDAVIT DULY SIGNED BY THE PROMOTER TO BE ENCLOSED. | 16-02-2019",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/05561df0f9MjQwNA=="
+      },
+      {
+        "description": "1 | OC uploaded | 11-03-2025",
+        "url": "https://haryanarera.gov.in/assistancecontrol/view_corrigendum/MTMwNw=="
+      }
+    ],
+    "phase2Index": [
+      {
+        "description": "1 | DEMARCATION PLAN | 02-03-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/956a24fc1bMjA4MjU="
+      },
+      {
+        "description": "2 | SERVICE PLANS SHOWING THE SERVICES ON THE LAYOUT PLAN | 03-03-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/963762cfffMjA4NDI="
+      },
+      {
+        "description": "3 | IN CASE OF GROUP HOUSING/ COMMERCIAL SITES, A COPY OF THE APPROVED SITE PLAN | 03-03-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/9e31042e09MjA4NDY="
+      },
+      {
+        "description": "4 | A COMPLETE SET OF THE LAST APPROVED BUILDING PLANS | 03-03-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/fbad73ef7cMjA4NDc="
+      },
+      {
+        "description": "5 | COPY OF LICENSE ALONG WITH SCHEDULE OF LAND | 14-06-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/52a34a2552MjE5MTE="
+      },
+      {
+        "description": "6 | A-33-TOWER-D TYPICAL (22ND TO 31ST) FLOOR PLANS & AREA DIAGRAM | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/53624c2831MjI1OTE="
+      },
+      {
+        "description": "7 | A-35-TOWER-D MACHINE ROOM & WATER TANK FLOOR PLAN & AREA DIAGRAM | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/46d110d0f1MjI1OTM="
+      },
+      {
+        "description": "8 | A-43-TOWER-E ELEVATIONS E1 & E2 | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/f8bc68b7e6MjI2MDE="
+      },
+      {
+        "description": "9 | 1_KHASRA PLAN WITH PHASE DEMARCATION-MODEL | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/04c1091ffdMjI2MDY="
+      },
+      {
+        "description": "10 | A-41-TOWER-E TYPICAL (22ND TO 30TH) FLOOR PLANS & AREA DIAGRAM | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/484dbe4a29MjI1OTk="
+      },
+      {
+        "description": "11 | PAYMENT PLAN | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/b40d20f09bMjI1ODU="
+      },
+      {
+        "description": "12 | DOCUMENTS RELATING TO THE ENTRY OF LICENSE AND COLLABORATION AGREEMENT IN THE REVENUE RECORD | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/fd07eeda34MjI2MTA="
+      },
+      {
+        "description": "13 | SEWERAGE LAYOUT | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/675df2cbc6MjI1ODY="
+      },
+      {
+        "description": "14 | STORM WATER LAYOUT | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/0197e16251MjI1ODc="
+      },
+      {
+        "description": "15 | WATER SUPPLY LAYOUT | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/396cf242adMjI1ODg="
+      },
+      {
+        "description": "16 | A-31-TOWER-D GROUND FLOOR PLAN & AREA DIAGRAM & GROUND COVERAGE | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/ef9ab0a5c8MjI1ODk="
+      },
+      {
+        "description": "17 | A-32-TOWER-D TYPICAL (1ST TO 21ST) FLOOR PLANS & AREA DIAGRAM | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/5c8276ca67MjI1OTA="
+      },
+      {
+        "description": "18 | A-34-TOWER-D 32ND, 33RD. & TERRACE FLOOR PLANS & AREA DIAGRAM | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/a2d34fffeaMjI1OTI="
+      },
+      {
+        "description": "19 | A-36-TOWER-D ELEVATIONS E1 & E2 | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/8ba6be16deMjI1OTQ="
+      },
+      {
+        "description": "20 | A-37-TOWER-D ELEVATIONS E3 & E4 | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/b27e742374MjI1OTU="
+      },
+      {
+        "description": "21 | A-38-TOWER-D SECTIONS A-A & B-B | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/5023f60628MjI1OTY="
+      },
+      {
+        "description": "22 | A-39-TOWER-E GROUND FLOOR PLAN & AREA DIAGRAM & GROUND COVERAGE | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/56eb8c0d4cMjI1OTc="
+      },
+      {
+        "description": "23 | A-40-TOWER-E TYPICAL (1ST TO 21ST) FLOOR PLANS & AREA DIAGRAM | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/1d7504285eMjI1OTg="
+      },
+      {
+        "description": "24 | A-42-TOWER-E 31ST, TERRACE & MACHINE ROOM FLOOR PLANS & AREA DIAGRAM | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/90ee2d62bcMjI2MDA="
+      },
+      {
+        "description": "25 | A-44-TOWER-E ELEVATIONS E3 & E4 | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/8f6a7cfed4MjI2MDI="
+      },
+      {
+        "description": "26 | A-45-TOWER-E SECTIONS A-A & B-B | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/4ebd9ca320MjI2MDM="
+      },
+      {
+        "description": "27 | BR-III-25.04.2019 | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/cb434fedf5MjI2MDQ="
+      },
+      {
+        "description": "28 | C4 .SITE PLAN GREEN AREA & PARKING CALCULATION | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/c726efdbadMjI2MDU="
+      },
+      {
+        "description": "29 | DECLARATION SUPPORTED BY AFFIDAVIT DULY SIGNED BY THE PROMOTER TO BE ENCLOSED. | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/00b1181bf9MjI2MDc="
+      },
+      {
+        "description": "30 | NON DEFAULT CERTIFICATE FROM A CHARTERED ACCOUNTANT | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/6a7ff656abMjI2MDg="
+      },
+      {
+        "description": "31 | IN CASE OF PLOTTED COLONY, THE LATEST LAYOUT PLAN | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/cb06a3f327MjI2MDk="
+      },
+      {
+        "description": "32 | ZONING PLAN | 29-07-2021",
+        "url": "https://haryanarera.gov.in/project/view_uploaded_Document_open/bb72de3fc6MjI2MTE="
+      },
+      {
+        "description": "1 | Extension No. 06 of 2025 dated 20.02.2025 | 03-03-2025",
+        "url": "https://haryanarera.gov.in/assistancecontrol/view_corrigendum/MTI4NQ=="
+      },
+      {
+        "description": "2 | OC uploaded | 25-07-2025",
+        "url": "https://haryanarera.gov.in/assistancecontrol/view_corrigendum/MTU0Mw=="
+      },
+      {
+        "description": "3 | OC uploaded | 12-12-2025",
+        "url": "https://haryanarera.gov.in/assistancecontrol/view_corrigendum/MTY5NA=="
+      }
+    ],
+    "phase1And2CachedFiles": [
+      {
+        "key": "p1_approved_site_plan",
+        "localPath": "research/documents/hrera/p1_approved_site_plan.pdf",
+        "exists": true,
+        "bytes": 96527,
+        "sha256": "0058e04a358f5c2cfb7927d31e844a6b37ed3c05fdedaaa8cc2aec94a8e7c0eb"
+      },
+      {
+        "key": "p1_building_plans",
+        "localPath": "research/documents/hrera/p1_building_plans.pdf",
+        "exists": true,
+        "bytes": 3729011,
+        "sha256": "8b69574182a71717852527e5ecb6b541027e71a1a71733372d1b98e606e8cc8d"
+      },
+      {
+        "key": "p1_demarcation_plan",
+        "localPath": "research/documents/hrera/p1_demarcation_plan.pdf",
+        "exists": true,
+        "bytes": 4390860,
+        "sha256": "9f3d8d900b826ac423a08ce1f107249097895f5e3b8e0e031fa270195fa40aa2"
+      },
+      {
+        "key": "p1_zoning_plan",
+        "localPath": "research/documents/hrera/p1_zoning_plan.pdf",
+        "exists": true,
+        "bytes": 1690982,
+        "sha256": "050e2188050f7f3666fe9356a3f857455366a20fe1839981437d634c585da4ed"
+      },
+      {
+        "key": "p2_approved_site_plan",
+        "localPath": "research/documents/hrera/p2_approved_site_plan.pdf",
+        "exists": true,
+        "bytes": 1690982,
+        "sha256": "050e2188050f7f3666fe9356a3f857455366a20fe1839981437d634c585da4ed"
+      },
+      {
+        "key": "p2_demarcation_plan",
+        "localPath": "research/documents/hrera/p2_demarcation_plan.pdf",
+        "exists": true,
+        "bytes": 287678,
+        "sha256": "cca63e72495f5e323bba5e5245780bc7ecf3262ae422389431fee451def25e57"
+      },
+      {
+        "key": "p2_site_green_parking",
+        "localPath": "research/documents/hrera/p2_site_green_parking.pdf",
+        "exists": true,
+        "bytes": 4124747,
+        "sha256": "c3764ef19434ca5c524db33fea34899deb8f449bf60ca5939655ca46b910b823"
+      },
+      {
+        "key": "p2_tower_d_1_21",
+        "localPath": "research/documents/hrera/p2_tower_d_1_21.pdf",
+        "exists": true,
+        "bytes": 3884285,
+        "sha256": "744a5d890c0d3ab0586e84e19e53248aa00848be85138ce6e2c07aac80a1007e"
+      },
+      {
+        "key": "p2_tower_d_22_31",
+        "localPath": "research/documents/hrera/p2_tower_d_22_31.pdf",
+        "exists": true,
+        "bytes": 2874561,
+        "sha256": "d642c70bc9fa94357d6a2e602a9e23b955de1c6e0b39b7cd0c10669fac91a637"
+      },
+      {
+        "key": "p2_tower_d_32_33",
+        "localPath": "research/documents/hrera/p2_tower_d_32_33.pdf",
+        "exists": true,
+        "bytes": 2646806,
+        "sha256": "ca1c752c5e3b8cc603f77588e0ef050cc79fd204df456245456e064d763c5b1a"
+      },
+      {
+        "key": "p2_tower_d_elev_1_2",
+        "localPath": "research/documents/hrera/p2_tower_d_elev_1_2.pdf",
+        "exists": true,
+        "bytes": 2967912,
+        "sha256": "4a1e88f24baa204f5490cf7d08c8cfc23203c36c06aa69735058431748151414"
+      },
+      {
+        "key": "p2_tower_d_ground",
+        "localPath": "research/documents/hrera/p2_tower_d_ground.pdf",
+        "exists": true,
+        "bytes": 4701897,
+        "sha256": "8a79d3090a0f51f085c3cc79a430707b33469a2b13ce66ce453685fefd0e2ce1"
+      },
+      {
+        "key": "p2_tower_d_sec",
+        "localPath": "research/documents/hrera/p2_tower_d_sec.pdf",
+        "exists": true,
+        "bytes": 3371969,
+        "sha256": "8403b4a7460da4de276bbef8071e38e0110fb9eb9ab77d483fd4bc6e5be4dd18"
+      },
+      {
+        "key": "p2_tower_e_1_21",
+        "localPath": "research/documents/hrera/p2_tower_e_1_21.pdf",
+        "exists": true,
+        "bytes": 3841515,
+        "sha256": "7c2d7e5a82a143b21811c8ad461304da6c4d675a67e68fe133989827ca034cda"
+      },
+      {
+        "key": "p2_tower_e_22_30",
+        "localPath": "research/documents/hrera/p2_tower_e_22_30.pdf",
+        "exists": true,
+        "bytes": 3533945,
+        "sha256": "d6b9282fbec202224d6f0d35d53d24b543ce53358a81094a6931435d726e0793"
+      },
+      {
+        "key": "p2_tower_e_31_terrace",
+        "localPath": "research/documents/hrera/p2_tower_e_31_terrace.pdf",
+        "exists": true,
+        "bytes": 2570341,
+        "sha256": "08dc7e03c8569c352b469266fe11869e0bbcd841d2bd28858e84fea539e88c07"
+      },
+      {
+        "key": "p2_tower_e_elev_1_2",
+        "localPath": "research/documents/hrera/p2_tower_e_elev_1_2.pdf",
+        "exists": true,
+        "bytes": 2900869,
+        "sha256": "4d1ef5fdb01806e5aa6094d25ac5336cf0289f475b00f0739ecc9b3e5a158c8f"
+      },
+      {
+        "key": "p2_tower_e_ground",
+        "localPath": "research/documents/hrera/p2_tower_e_ground.pdf",
+        "exists": true,
+        "bytes": 4502260,
+        "sha256": "d187e7eb9b68eb4022690221be3082955040904103296e27873f2f7004d924d1"
+      },
+      {
+        "key": "p2_tower_e_sec",
+        "localPath": "research/documents/hrera/p2_tower_e_sec.pdf",
+        "exists": true,
+        "bytes": 3346935,
+        "sha256": "1a12c662687054b6dfd213fbdd19386e213ad4e7e6eb906a842371234a86be90"
+      }
+    ]
+  }
+}

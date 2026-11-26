@@ -16,6 +16,12 @@ __pycache__/
 *.py[cod]
 .venv/
 
+# Large downloaded third-party / raw research binaries (reproducible via pipelines/research/)
+research/rendered_pages/
+research/raw/*.pdf
+research/raw/*.html
+research/documents/hrera/*.pdf
+
 # Blender backups
 *.blend1
 *.blend2

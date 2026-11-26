@@ -173,19 +173,26 @@ async function runQA() {
     report.screenshots.push(path.relative(REPO_ROOT, desktopDuskShot));
 
     // Verify slot selection & D/E unresolved guardrail
-    await page.getByRole('button', { name: /Typical slot 3 · 3C/i }).click();
+    // On Tower A Floor 30 (stepped upper wing > 29), 2 upper slots exist: ["3C", "3A"]
+    await page.getByRole('button', { name: /Typical slot 1 · 3C/i }).click();
     const detailText = await page.locator('#plans .detail').textContent();
     assert.ok(detailText?.includes('2,595 sq ft super area'), 'Type 3C super area missing');
     assert.ok(detailText?.includes('1,432 sq ft carpet area'), 'Type 3C carpet area missing');
+    assert.ok(detailText?.includes('4030 x 7255'), 'HRERA A-32/A-40 room dimension missing');
     await page.locator('#plans').scrollIntoViewIfNeeded();
     await page.waitForTimeout(350);
     const desktopPlansShot = path.join(QA_OUT_DIR, 'qa_desktop_blueprint.png');
     await page.screenshot({ path: desktopPlansShot });
     report.screenshots.push(path.relative(REPO_ROOT, desktopPlansShot));
 
+    // Switch to Tower D (33 floors, typical plate at floor 30 has 4 slots)
     await page.click('button[data-tower="D"]');
+    await page.getByRole('button', { name: /Typical slot 1 · 3C/i }).click();
     const towerDDetail = await page.locator('#plans .detail').textContent();
-    assert.ok(towerDDetail?.includes('Tower D mapping unresolved'), 'Tower D unresolved notice missing');
+    assert.ok(
+      towerDDetail?.includes('Official flat unit numbers remain unresolved'),
+      'Tower D unresolved flat ID notice missing',
+    );
     report.checks.push({ name: 'layout_provenance_and_d_e_guardrail', status: 'passed' });
 
     await desktopCtx.close();

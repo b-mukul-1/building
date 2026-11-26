@@ -1,7 +1,7 @@
 {
   "project": "Conscient × Hines Elevate, Sector 59, Gurugram (Independent Visualization Study)",
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-26T12:08:19.991Z",
+  "generatedAt": "2026-11-26T12:22:28.536Z",
   "provenanceNotice": "All spatial geometry generated in this session is strictly schematic concept massing derived from project.json. No official CAD/BIM, live inventory, or unverified unit plans are included.",
   "generatedAssets": [
     {
@@ -10,8 +10,8 @@
       "category": "data",
       "status": "verified_source_ledger",
       "exists": true,
-      "bytes": 2961,
-      "sha256": "e71f433352dc7a7477d006d95525802cce05c1325adab4f4662dbe1ca7da5f6d",
+      "bytes": 6533,
+      "sha256": "84585de478dd2d569edec3ba0723020bded6174d31cbbb2a6d77563eeb9fd97c",
       "notes": "Canonical project source ledger preserved from starter and tested via Vitest"
     },
     {
@@ -20,8 +20,8 @@
       "category": "model_source",
       "status": "generated_schematic",
       "exists": true,
-      "bytes": 164731,
-      "sha256": "10d63347960cf20aa3cffe44a8e67054b13667a5d2ccfccde473c8026f40627a",
+      "bytes": 173847,
+      "sha256": "08373d8f3c964869d8455e1082dc2e11e65662cb74ab7d8513a694f41614d303",
       "notes": "Procedural Blender 5.3.0 master plan schematic scene with 5 towers and 163 floor nodes"
     },
     {
@@ -30,8 +30,8 @@
       "category": "model_raw",
       "status": "generated_schematic",
       "exists": true,
-      "bytes": 94768,
-      "sha256": "63cbf3e798aa5af712b8fd161e905964a36968f34a2605713797d4cc934f4eab",
+      "bytes": 119224,
+      "sha256": "c85ac6ad26bd2f7a4bede033afa36843f6c2e09fa96dc9d1f6457d975bd9cc5a",
       "notes": "Raw Y-up GLB exported directly from Blender with custom provenance extras"
     },
     {
@@ -40,8 +40,8 @@
       "category": "model_optimized",
       "status": "generated_schematic",
       "exists": true,
-      "bytes": 88500,
-      "sha256": "29ca2899f8e084da41131d6e9450a70515ce4121e93064799ff0ddeadd5d1084",
+      "bytes": 110764,
+      "sha256": "39945264a852f0a8066bdc8113568aa8345021174e2ee12bc96034ad33791a2a",
       "notes": "Deduplicated, pruned, Draco-compressed GLB via gltf-transform"
     },
     {
@@ -50,8 +50,8 @@
       "category": "web_model",
       "status": "active_web_asset",
       "exists": true,
-      "bytes": 88500,
-      "sha256": "29ca2899f8e084da41131d6e9450a70515ce4121e93064799ff0ddeadd5d1084",
+      "bytes": 110764,
+      "sha256": "39945264a852f0a8066bdc8113568aa8345021174e2ee12bc96034ad33791a2a",
       "notes": "Runtime GLB served to React Three Fiber Canvas with local /draco/ decoder"
     },
     {
@@ -60,8 +60,8 @@
       "category": "render_still",
       "status": "generated_schematic",
       "exists": true,
-      "bytes": 1395213,
-      "sha256": "1ea969163279ad4913a5223a3dd6f3310a90ad0493b3b9da6ecc02bd286f8c98",
+      "bytes": 1530808,
+      "sha256": "31fdd8d6781310761dc3bf3b193c84a1e412feb4299004794f60659635046a05",
       "notes": "BLENDER_EEVEE schematic still render from Blender 5.3.0"
     },
     {
@@ -70,8 +70,8 @@
       "category": "cinematic_video",
       "status": "generated_schematic",
       "exists": true,
-      "bytes": 332114,
-      "sha256": "f9aeb540370af88d62fb5d31d0ae36c660a51f13255d8f06489bc2c8e0e35a4a",
+      "bytes": 451326,
+      "sha256": "7283c6b5a63e0e60b0900fdae1737f0b558fb5ae014d9ecec1934d951ff59e31",
       "notes": "FFmpeg H.264 architectural push-in preview derived from Blender hero render"
     },
     {
@@ -80,8 +80,8 @@
       "category": "cinematic_video",
       "status": "generated_schematic",
       "exists": true,
-      "bytes": 110382,
-      "sha256": "d8d55e8d6536240dabcfa58e9fa35afad6ad9de269552c08f0b79e2e477ba0f3",
+      "bytes": 170270,
+      "sha256": "4e5783d030844ab71eae32604975eb703451683acf242ddfbcf307af56e13fe8",
       "notes": "FFmpeg VP9 architectural preview sequence"
     },
     {
@@ -90,8 +90,8 @@
       "category": "web_image",
       "status": "active_web_asset",
       "exists": true,
-      "bytes": 44560,
-      "sha256": "1ead050c5aab2e6e498fa7d38ea1991325d31e50ab911ed3a803b80ec52c7960",
+      "bytes": 68976,
+      "sha256": "ccea7912b6f5a991601aceb1533d6a4f24a85115fe992ccf6529b35e9f86bf16",
       "notes": "WebP poster image derived from Blender render via FFmpeg"
     }
   ],

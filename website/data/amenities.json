@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "1.0.0",
+  "siteMetrics": {
+    "provenance": "verified_fact",
+    "source": "HRERA Drawing A-01 Area Chart",
+    "approvedSiteAreaSqm": 31494.482,
+    "proposedGroundCoverageSqm": 6993.941,
+    "groundCoveragePct": 22.207,
+    "proposedGreenAreaSqm": 5537.929,
+    "greenAreaPct": 17.58,
+    "basementNonFarSqm": 34244.486,
+    "parkingRequiredEcs": 834,
+    "parkingProvidedEcs": 1118,
+    "parkingBreakdown": {
+      "openEcs": 34,
+      "stiltEcs": 14,
+      "basementTotalEcs": 1070,
+      "mechanicalSlotsIncluded": 669,
+      "ewsReservedEcs": 56
+    },
+    "sustainability": "4-Star GRIHA pre-certified (additional 12% FAR = 3,779.338 sqm); rainwater harvesting; solar power"
+  },
+  "masterPlanFeatures": [
+    {
+      "legendNo": 1,
+      "name": "Entry Gate & Access Control",
+      "zone": "North (60m/12m Sector Road)"
+    },
+    {
+      "legendNo": 2,
+      "name": "Exit Gate",
+      "zone": "North (60m/12m Sector Road)"
+    },
+    {
+      "legendNo": 3,
+      "name": "Basement Drop-Off Ramps",
+      "zone": "North-East & North-West flanks (1:10 slope)"
+    },
+    {
+      "legendNo": 4,
+      "name": "Service Ramp to B2 Loading Docks",
+      "zone": "North-East flank"
+    },
+    {
+      "legendNo": 5,
+      "name": "Rotonda Drop-Off & Arrival Court",
+      "zone": "North-Center"
+    },
+    {
+      "legendNo": 6,
+      "name": "Social Club (Community Building G+1)",
+      "zone": "North-Center",
+      "verifiedAreaSqm": 928.355,
+      "farSqm": 983.135
+    },
+    {
+      "legendNo": 7,
+      "name": "Central Water Spine",
+      "zone": "Center Courtyard",
+      "lengthMeters": 47.945
+    },
+    {
+      "legendNo": 8,
+      "name": "Cascading Waterfall",
+      "zone": "Center Courtyard"
+    },
+    {
+      "legendNo": 9,
+      "name": "Active Club & Swimming Pools (Resort, Lap & Kids)",
+      "zone": "South-Center Courtyard",
+      "poolWidthMeters": 15.0,
+      "poolLengthMeters": 25.4
+    },
+    {
+      "legendNo": 10,
+      "name": "Inward-Looking Stone-Clad Pedestrian Arcade",
+      "zone": "Continuous courtyard link",
+      "verifiedGroundSqm": 297.03
+    },
+    {
+      "legendNo": 11,
+      "name": "Perimeter Jogging / Walking Track",
+      "zone": "Outer landscape loop"
+    },
+    {
+      "legendNo": 12,
+      "name": "Flood-Lit Football Field",
+      "zone": "South-East corner"
+    },
+    {
+      "legendNo": 13,
+      "name": "Tennis Court",
+      "zone": "South-East corner"
+    },
+    {
+      "legendNo": 14,
+      "name": "Kid's Play Area",
+      "zone": "East of Tower A"
+    },
+    {
+      "legendNo": 15,
+      "name": "Pet Park",
+      "zone": "North-West of Tower E"
+    },
+    {
+      "legendNo": 16,
+      "name": "Winter Garden & Green Canopy",
+      "zone": "Central & perimeter landscape"
+    },
+    {
+      "legendNo": 17,
+      "name": "Amphitheatre",
+      "zone": "East of Swimming Pool"
+    },
+    {
+      "legendNo": 18,
+      "name": "Separate EWS Entry / Exit",
+      "zone": "West (6m revenue rasta)"
+    },
+    {
+      "legendNo": 19,
+      "name": "Social Housing (EWS S+6, 98 units)",
+      "zone": "South-West / West flank",
+      "verifiedFarSqm": 2642.119
+    },
+    {
+      "legendNo": 20,
+      "name": "Convenient Shopping / Commercial & Banquet (G+1)",
+      "zone": "North-East entrance",
+      "verifiedFarSqm": 443.075,
+      "ocDate": "2025-12-09"
+    }
+  ],
+  "clubhouseProgram": {
+    "provenance": "historical_brochure",
+    "zones": [
+      "Social Club: Double-height central lounge, library, dining overlooking water spine, cards room, snooker",
+      "Active / Health Club: Double-storey glass-walled gym overlooking pool, aerobics/dance/yoga studio, indoor AC squash court, badminton/half-basketball court, poolside juice bar",
+      "Basement Experience: Naturally lit lift lobbies with light cut-outs, indoor vertical landscaping, dedicated drop-offs, movement sensor lighting"
+    ]
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "name": "Conscient \u00d7 Hines Elevate",
+  "sector": "59, Gurugram",
+  "status": "Delivered per Elevate Homes & DTCP Occupation Certificates (2024\u20132025)",
+  "residences": 556,
+  "serviceUnits": 60,
+  "ewsUnits": 98,
+  "marketedAcres": 7.78,
+  "approvedSiteAcres": 7.782,
+  "approvedSiteSqm": 31494.482,
+  "farCalculationAcres": 13.118,
+  "parentColonyAcres": 34.175,
+  "licenses": [
+    {
+      "number": "16 of 2008",
+      "date": "2008-01-31",
+      "acres": 11.9
+    },
+    {
+      "number": "28 of 2008",
+      "date": "2008-02-17",
+      "acres": 4.725
+    },
+    {
+      "number": "44 of 2011",
+      "date": "2011-05-13"
+    }
+  ],
+  "architects": {
+    "designArchitect": "Ricardo Bofill Taller de Arquitectura (RBTA)",
+    "executiveArchitect": "Arcop Associates Pvt. Ltd. (Labib Alam, Harshit Parashar)",
+    "structureEngineerPhase1OC": "Ravi Shankar",
+    "supervisingEngineerPhase2OC": "Kafeel Ahmed"
+  },
+  "developers": {
+    "brandPartners": [
+      "Conscient Infrastructure Pvt. Ltd.",
+      "Hines (Investment Manager)"
+    ],
+    "propertyManager": "Elevate Homes",
+    "hreraApplicantAndLicensees": "Heritage Max Realtech Pvt. Ltd., Hi Energy Realtors/Realtech Pvt. Ltd. & others C/o Buzz Hotels Pvt. Ltd."
+  },
+  "location": {
+    "latitude": 28.409367,
+    "longitude": 77.10596,
+    "status": "third-party approximate pin; survey required",
+    "frontageMeters": 153.76,
+    "sectorRoadMeters": 60.0,
+    "serviceRoadMeters": 12.0,
+    "westBoundary": "2-karam wide revenue rasta (6.0 m road on north-west/west flank)",
+    "osmNamedArterialsNearby": [
+      "Golf Course Extension Road",
+      "Golf Course Road",
+      "Maidawas Road",
+      "Samrat Nagbhatt Gurjar Road"
+    ]
+  },
+  "siteOrientation": {
+    "provenance": "verified_fact",
+    "source": "HRERA Drawing A-01 (10.10.2018 / 15.01.2019) & Brochure Master Plan Compass",
+    "roadFrontageDirection": "North / North-North-West (-Z in Y-up site model)",
+    "courtyardAxis": "North-South between Community Building (North) and Tower C (South)",
+    "note": "Real-world site coordinates orient 60m Sector Road + 12m Service Road along North (-Z), Towers E & A on North flanks, Towers D & B on Mid flanks, and Tower C at South end."
+  },
+  "towers": [
+    {
+      "id": "A",
+      "phase": 1,
+      "topRecordedFloor": 31,
+      "units": 120,
+      "schematicPosition": [
+        32,
+        -42
+      ],
+      "typicalSlots": [
+        "3B",
+        "3C",
+        "3C",
+        "3A"
+      ],
+      "upperWingSlots": [
+        "3C",
+        "3A"
+      ],
+      "steppedSetbackFloor": 29,
+      "slotSource": "Historical brochure typical plan reading order; stepped S+29/S+31 wings match 29x4 + 2x2 = 120 units",
+      "oc": "2024-02-08"
+    },
+    {
+      "id": "B",
+      "phase": 1,
+      "topRecordedFloor": 33,
+      "units": 128,
+      "schematicPosition": [
+        32,
+        18
+      ],
+      "typicalSlots": [
+        "3A",
+        "3B",
+        "3B",
+        "3C"
+      ],
+      "upperWingSlots": [
+        "3B",
+        "3C"
+      ],
+      "steppedSetbackFloor": 31,
+      "slotSource": "Historical brochure typical plan reading order; stepped S+31/S+33 wings match 31x4 + 2x2 = 128 units",
+      "oc": "2024-02-08"
+    },
+    {
+      "id": "C",
+      "phase": 1,
+      "topRecordedFloor": 30,
+      "units": 60,
+      "schematicPosition": [
+        0,
+        56
+      ],
+      "typicalSlots": [
+        "4",
+        "4"
+      ],
+      "upperWingSlots": null,
+      "steppedSetbackFloor": null,
+      "slotSource": "Historical brochure typical plan reading order; 30x2 = 60 main units (+ 60 service units)",
+      "oc": "2024-02-08"
+    },
+    {
+      "id": "D",
+      "phase": 2,
+      "topRecordedFloor": 33,
+      "units": 128,
+      "schematicPosition": [
+        -32,
+        18
+      ],
+      "typicalSlots": [
+        "3C",
+        "3B",
+        "3B",
+        "3A"
+      ],
+      "upperWingSlots": [
+        "3C",
+        "3B"
+      ],
+      "steppedSetbackFloor": 31,
+      "slotSource": "HRERA Drawing A-32 (10.10.2018) & Phase II Form REP-I count (31x3A + 64x3B + 33x3C = 128); individual flat IDs unresolved",
+      "drawingGroups": [
+        "ground",
+        "1\u201321",
+        "22\u201331",
+        "32\u201333",
+        "terrace"
+      ],
+      "oc": "2025-05-08"
+    },
+    {
+      "id": "E",
+      "phase": 2,
+      "topRecordedFloor": 31,
+      "units": 120,
+      "schematicPosition": [
+        -32,
+        -42
+      ],
+      "typicalSlots": [
+        "3B",
+        "3C",
+        "3C",
+        "3A"
+      ],
+      "upperWingSlots": [
+        "3C",
+        "3A"
+      ],
+      "steppedSetbackFloor": 29,
+      "slotSource": "HRERA Drawings A-40/A-41 (10.10.2018) & Phase II Form REP-I count (31x3A + 29x3B + 60x3C = 120); individual flat IDs unresolved",
+      "drawingGroups": [
+        "ground",
+        "1\u201321",
+        "22\u201330",
+        "31",
+        "terrace"
+      ],
+      "oc": "2025-05-08"
+    }
+  ],
+  "layouts": [
+    {
+      "id": "3A",
+      "name": "3 BHK",
+      "superSqft": 2095,
+      "carpetSqft": 1159,
+      "balconySqft": 222
+    },
+    {
+      "id": "3B",
+      "name": "3 BHK + powder",
+      "superSqft": 2295,
+      "carpetSqft": 1274,
+      "balconySqft": 230
+    },
+    {
+      "id": "3C",
+      "name": "3 BHK + lounge",
+      "superSqft": 2595,
+      "carpetSqft": 1432,
+      "balconySqft": 303
+    },
+    {
+      "id": "4",
+      "name": "4 BHK",
+      "superSqft": 3395,
+      "carpetSqft": 1855,
+      "balconySqft": 392
+    }
+  ],
+  "layoutStatus": "Towers A/B/C from brochure mirror; Towers D/E layout mix reconciled from HRERA Drawings A-32/A-40/A-41 & Form REP-I. Individual flat numbers & final as-built alterations remain unresolved.",
+  "sources": {
+    "developer": "https://conscient.in/elevate/",
+    "manager": "https://elevatehomes.co.in/projects-elevate/",
+    "phase1": "https://haryanarera.gov.in/view_project/project_preview_open/307",
+    "phase2": "https://haryanarera.gov.in/view_project/project_preview_open/1395",
+    "oc1": "https://haryanarera.gov.in/assistancecontrol/view_corrigendum/MTMwNw==",
+    "oc2": "https://haryanarera.gov.in/assistancecontrol/view_corrigendum/MTU0Mw==",
+    "commercialOC": "https://haryanarera.gov.in/assistancecontrol/view_corrigendum/MTY5NA==",
+    "brochure": "https://media.reratracker.com/hrera/UkVSQS1HUkctMTIwLTIwMTg%3D/1762939320917_Conscient-Hines-Elevate-Brochure.pdf",
+    "approximatePin": "https://reratracker.com/conscient-elevate-hines-phase-2-in-sector-59-gurgaon-by-conscient-rtid3636"
+  }
+}

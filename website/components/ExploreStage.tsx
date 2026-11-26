@@ -172,7 +172,8 @@ export function ExploreStage() {
 
           <p className="info-line" id="tower-info">
             Tower {towerRecord.id} · Phase {towerRecord.phase} · {towerRecord.units} sanctioned
-            residences · top recorded floor {towerRecord.topRecordedFloor} · OC {towerRecord.oc}
+            residences · top recorded floor {towerRecord.topRecordedFloor} · OC {towerRecord.oc} ·
+            RBTA / Arcop
           </p>
           <p className="hint">Drag canvas to orbit · scroll page or drag slider to separate floors</p>
         </aside>

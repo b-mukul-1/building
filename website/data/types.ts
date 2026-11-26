@@ -10,6 +10,9 @@ export interface TowerRecord {
   units: number;
   schematicPosition: [number, number];
   typicalSlots: LayoutId[] | null;
+  upperWingSlots?: LayoutId[] | null;
+  steppedSetbackFloor?: number | null;
+  slotSource?: string;
   drawingGroups?: string[];
   oc: string;
 }
@@ -22,16 +25,49 @@ export interface LayoutRecord {
   balconySqft: number;
 }
 
+export interface RoomDimension {
+  name: string;
+  imperial: string;
+  metricMm?: string;
+  metricSource?: string;
+}
+
+export interface DetailedLayoutRecord {
+  id: LayoutId;
+  name: string;
+  provenance: string;
+  areas: {
+    superSqft: number;
+    superSqm: number;
+    carpetSqft: number;
+    carpetSqm: number;
+    balconySqft: number;
+    balconySqm: number;
+  };
+  exposureAndFeatures: string[];
+  rooms: RoomDimension[];
+  unresolved?: string[];
+}
+
 export interface ProjectData {
   name: string;
   sector: string;
   status: string;
   residences: number;
+  serviceUnits?: number;
+  ewsUnits?: number;
   marketedAcres: number;
+  approvedSiteAcres?: number;
+  approvedSiteSqm?: number;
+  architects?: {
+    designArchitect: string;
+    executiveArchitect: string;
+  };
   location: {
     latitude: number;
     longitude: number;
     status: string;
+    frontageMeters?: number;
   };
   towers: TowerRecord[];
   layouts: LayoutRecord[];

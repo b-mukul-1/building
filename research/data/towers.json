@@ -1,0 +1,2640 @@
+{
+  "schemaVersion": "1.1.0",
+  "provenanceSummary": {
+    "verified_fact": "OC dates, dwelling counts, FAR, ground coverage, vertical datum (+1.0m ground, +5.65m service, +9.0m 1st floor, +3.35m typical floor-to-floor, D/E CAD heights, D/E A-32/A-40/A-41 drawings).",
+    "historical_brochure": "Tower A/B/C typical unit arrangements and brochure finishes.",
+    "approximate_geometry": "Meter-scale schematic site positions & stepped wing footprints calibrated to HRERA A-01 proportions (not survey DWG coordinates).",
+    "unresolved": "Official flat numbering per floor, Phase I A/B/C 2018-10-10 individual CAD sheets (HRERA 307 uploaded only 2017 8-tower concept set), and as-built post-OC variation drawings."
+  },
+  "verticalDatumMeters": {
+    "provenance": "verified_fact",
+    "source": "HRERA Drawings A-38 (Tower D Sections) & A-43 (Tower E Elevations)",
+    "basement2": -8.25,
+    "basement1": -4.25,
+    "extRoad": 0.0,
+    "groundFloor": 1.0,
+    "beamLevel": 3.4,
+    "serviceFloor": 5.65,
+    "firstFloor": 9.0,
+    "typicalFloorHeight": 3.35
+  },
+  "facadeAndCoreSpecs": {
+    "provenance": "verified_fact",
+    "sources": [
+      "HRERA Form REP-I (307 & 1395)",
+      "HRERA A-32/A-40/A-43",
+      "Brochure p.31"
+    ],
+    "externalWalls": "200 mm AAC blocks",
+    "internalWalls": "100 mm AAC blocks",
+    "balconyWidthMm": 1800,
+    "railingHeightMm": 1200,
+    "glazing": "UPVC frames with energy-efficient double glazing in habitable areas; clear/tinted glass; 2600 mm (8'6\") opening height per brochure",
+    "screening": "Vertical GRC Jaali screens on utility & shaft recesses (min 0.5\u20133.5 sqm); stone cladding at stilt/arcade podium",
+    "elevatorsPerHighRiseTower": {
+      "passengerLifts": 4,
+      "serviceFiremanLifts": 1,
+      "speedMetersPerSec": 2.5,
+      "passengerShaftMm": "2200 x 2400 / 2400 x 2200",
+      "serviceShaftMm": "3100 x 2300",
+      "corridorWidthMm": 1300,
+      "liftLobbyWidthMm": 1850
+    }
+  },
+  "towers": [
+    {
+      "id": "A",
+      "phase": 1,
+      "ocMemo": "ZP-409-Vol-II/JD(RA)/2024/4825",
+      "ocDate": "2024-02-08",
+      "unitsSanctioned": 120,
+      "unitsAchieved": 120,
+      "configurationLabel": "S+31 (Stepped wings: S+29 & S+31)",
+      "groundCoverageSqm": 967.088,
+      "farSanctionedSqm": 19090.73,
+      "farAchievedSqm": 19093.075,
+      "stiltNonFarSqm": 785.999,
+      "courtyardSeparationMeters": {
+        "toTowerB": 28.8
+      },
+      "sitePlacement": {
+        "metersFromCenter": [
+          32.0,
+          -42.0
+        ],
+        "quadrant": "North-East",
+        "provenance": "approximate_geometry"
+      },
+      "unitMix": {
+        "provenance": "historical_brochure_and_A01_reconciled",
+        "counts": {
+          "3A": 31,
+          "3B": 29,
+          "3C": 60
+        }
+      },
+      "floorSchedule": [
+        {
+          "level": 0,
+          "label": "Stilt / Ground Floor",
+          "kind": "non_residential_stilt",
+          "elevationMeters": 1.0,
+          "unitsOnFloor": 0,
+          "slots": [],
+          "notes": "Service floor transition at +5.65 m; pedestrian arcade & stilt columns"
+        },
+        {
+          "level": 1,
+          "label": "Floor 01",
+          "kind": "residential",
+          "elevationMeters": 9.0,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 2,
+          "label": "Floor 02",
+          "kind": "residential",
+          "elevationMeters": 12.35,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 3,
+          "label": "Floor 03",
+          "kind": "residential",
+          "elevationMeters": 15.7,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 4,
+          "label": "Floor 04",
+          "kind": "residential",
+          "elevationMeters": 19.05,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 5,
+          "label": "Floor 05",
+          "kind": "residential",
+          "elevationMeters": 22.4,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 6,
+          "label": "Floor 06",
+          "kind": "residential",
+          "elevationMeters": 25.75,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 7,
+          "label": "Floor 07",
+          "kind": "residential",
+          "elevationMeters": 29.1,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 8,
+          "label": "Floor 08",
+          "kind": "residential",
+          "elevationMeters": 32.45,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 9,
+          "label": "Floor 09",
+          "kind": "residential",
+          "elevationMeters": 35.8,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 10,
+          "label": "Floor 10",
+          "kind": "residential",
+          "elevationMeters": 39.15,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 11,
+          "label": "Floor 11",
+          "kind": "residential",
+          "elevationMeters": 42.5,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 12,
+          "label": "Floor 12",
+          "kind": "residential",
+          "elevationMeters": 45.85,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 13,
+          "label": "Floor 13",
+          "kind": "residential",
+          "elevationMeters": 49.2,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 14,
+          "label": "Floor 14",
+          "kind": "residential",
+          "elevationMeters": 52.55,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 15,
+          "label": "Floor 15",
+          "kind": "residential",
+          "elevationMeters": 55.9,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 16,
+          "label": "Floor 16",
+          "kind": "residential",
+          "elevationMeters": 59.25,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 17,
+          "label": "Floor 17 (Refuge Terrace)",
+          "kind": "residential_refuge",
+          "elevationMeters": 62.6,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 18,
+          "label": "Floor 18",
+          "kind": "residential",
+          "elevationMeters": 65.95,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 19,
+          "label": "Floor 19",
+          "kind": "residential",
+          "elevationMeters": 69.3,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 20,
+          "label": "Floor 20",
+          "kind": "residential",
+          "elevationMeters": 72.65,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 21,
+          "label": "Floor 21",
+          "kind": "residential",
+          "elevationMeters": 76.0,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 22,
+          "label": "Floor 22",
+          "kind": "residential",
+          "elevationMeters": 79.35,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 23,
+          "label": "Floor 23",
+          "kind": "residential",
+          "elevationMeters": 82.7,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 24,
+          "label": "Floor 24",
+          "kind": "residential",
+          "elevationMeters": 86.05,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 25,
+          "label": "Floor 25",
+          "kind": "residential",
+          "elevationMeters": 89.4,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 26,
+          "label": "Floor 26",
+          "kind": "residential",
+          "elevationMeters": 92.75,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 27,
+          "label": "Floor 27",
+          "kind": "residential",
+          "elevationMeters": 96.1,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 28,
+          "label": "Floor 28",
+          "kind": "residential",
+          "elevationMeters": 99.45,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 29,
+          "label": "Floor 29",
+          "kind": "residential",
+          "elevationMeters": 102.8,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 30,
+          "label": "Floor 30",
+          "kind": "residential",
+          "elevationMeters": 106.15,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": true
+        },
+        {
+          "level": 31,
+          "label": "Floor 31",
+          "kind": "residential",
+          "elevationMeters": 109.5,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": true
+        }
+      ],
+      "unresolved": [
+        "Signed 2018-10-10 Tower A CAD sheets not uploaded individually on HRERA 307",
+        "Official flat unit numbers"
+      ]
+    },
+    {
+      "id": "B",
+      "phase": 1,
+      "ocMemo": "ZP-409-Vol-II/JD(RA)/2024/4825",
+      "ocDate": "2024-02-08",
+      "unitsSanctioned": 128,
+      "unitsAchieved": 128,
+      "configurationLabel": "S+33 (Stepped wings: S+31 & S+33)",
+      "groundCoverageSqm": 973.863,
+      "farSanctionedSqm": 19905.402,
+      "farAchievedSqm": 19907.742,
+      "stiltNonFarSqm": 793.201,
+      "courtyardSeparationMeters": {
+        "toTowerA": 28.8
+      },
+      "sitePlacement": {
+        "metersFromCenter": [
+          32.0,
+          18.0
+        ],
+        "quadrant": "South-East",
+        "provenance": "approximate_geometry"
+      },
+      "unitMix": {
+        "provenance": "historical_brochure_and_A01_reconciled",
+        "counts": {
+          "3A": 31,
+          "3B": 64,
+          "3C": 33
+        }
+      },
+      "floorSchedule": [
+        {
+          "level": 0,
+          "label": "Stilt / Ground Floor",
+          "kind": "non_residential_stilt",
+          "elevationMeters": 1.0,
+          "unitsOnFloor": 0,
+          "slots": [],
+          "notes": "Service floor transition at +5.65 m; pedestrian arcade & stilt columns"
+        },
+        {
+          "level": 1,
+          "label": "Floor 01",
+          "kind": "residential",
+          "elevationMeters": 9.0,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 2,
+          "label": "Floor 02",
+          "kind": "residential",
+          "elevationMeters": 12.35,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 3,
+          "label": "Floor 03",
+          "kind": "residential",
+          "elevationMeters": 15.7,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 4,
+          "label": "Floor 04",
+          "kind": "residential",
+          "elevationMeters": 19.05,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 5,
+          "label": "Floor 05",
+          "kind": "residential",
+          "elevationMeters": 22.4,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 6,
+          "label": "Floor 06",
+          "kind": "residential",
+          "elevationMeters": 25.75,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 7,
+          "label": "Floor 07",
+          "kind": "residential",
+          "elevationMeters": 29.1,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 8,
+          "label": "Floor 08",
+          "kind": "residential",
+          "elevationMeters": 32.45,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 9,
+          "label": "Floor 09",
+          "kind": "residential",
+          "elevationMeters": 35.8,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 10,
+          "label": "Floor 10",
+          "kind": "residential",
+          "elevationMeters": 39.15,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 11,
+          "label": "Floor 11",
+          "kind": "residential",
+          "elevationMeters": 42.5,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 12,
+          "label": "Floor 12",
+          "kind": "residential",
+          "elevationMeters": 45.85,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 13,
+          "label": "Floor 13",
+          "kind": "residential",
+          "elevationMeters": 49.2,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 14,
+          "label": "Floor 14",
+          "kind": "residential",
+          "elevationMeters": 52.55,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 15,
+          "label": "Floor 15",
+          "kind": "residential",
+          "elevationMeters": 55.9,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 16,
+          "label": "Floor 16",
+          "kind": "residential",
+          "elevationMeters": 59.25,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 17,
+          "label": "Floor 17 (Refuge Terrace)",
+          "kind": "residential_refuge",
+          "elevationMeters": 62.6,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 18,
+          "label": "Floor 18",
+          "kind": "residential",
+          "elevationMeters": 65.95,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 19,
+          "label": "Floor 19",
+          "kind": "residential",
+          "elevationMeters": 69.3,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 20,
+          "label": "Floor 20",
+          "kind": "residential",
+          "elevationMeters": 72.65,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 21,
+          "label": "Floor 21",
+          "kind": "residential",
+          "elevationMeters": 76.0,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 22,
+          "label": "Floor 22",
+          "kind": "residential",
+          "elevationMeters": 79.35,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 23,
+          "label": "Floor 23",
+          "kind": "residential",
+          "elevationMeters": 82.7,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 24,
+          "label": "Floor 24",
+          "kind": "residential",
+          "elevationMeters": 86.05,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 25,
+          "label": "Floor 25 (Refuge Terrace)",
+          "kind": "residential_refuge",
+          "elevationMeters": 89.4,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 26,
+          "label": "Floor 26",
+          "kind": "residential",
+          "elevationMeters": 92.75,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 27,
+          "label": "Floor 27",
+          "kind": "residential",
+          "elevationMeters": 96.1,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 28,
+          "label": "Floor 28",
+          "kind": "residential",
+          "elevationMeters": 99.45,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 29,
+          "label": "Floor 29",
+          "kind": "residential",
+          "elevationMeters": 102.8,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 30,
+          "label": "Floor 30",
+          "kind": "residential",
+          "elevationMeters": 106.15,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 31,
+          "label": "Floor 31",
+          "kind": "residential",
+          "elevationMeters": 109.5,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3A",
+            "3B",
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 32,
+          "label": "Floor 32",
+          "kind": "residential",
+          "elevationMeters": 112.85,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": true
+        },
+        {
+          "level": 33,
+          "label": "Floor 33",
+          "kind": "residential",
+          "elevationMeters": 116.2,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "3B",
+            "3C"
+          ],
+          "steppedSetback": true
+        }
+      ],
+      "unresolved": [
+        "Signed 2018-10-10 Tower B CAD sheets not uploaded individually on HRERA 307",
+        "Official flat unit numbers"
+      ]
+    },
+    {
+      "id": "C",
+      "phase": 1,
+      "ocMemo": "ZP-409-Vol-II/JD(RA)/2024/4825",
+      "ocDate": "2024-02-08",
+      "unitsSanctioned": 60,
+      "unitsAchieved": 60,
+      "serviceUnits": 60,
+      "configurationLabel": "S+30 (Twin-wing 4 BHK block)",
+      "groundCoverageSqm": 744.387,
+      "footprintMm": {
+        "width": 38850,
+        "depth": 27155
+      },
+      "farSanctionedSqm": 12796.72,
+      "farAchievedSqm": 12796.72,
+      "stiltNonFarSqm": 643.396,
+      "sitePlacement": {
+        "metersFromCenter": [
+          0.0,
+          56.0
+        ],
+        "quadrant": "South-Center",
+        "provenance": "approximate_geometry"
+      },
+      "unitMix": {
+        "provenance": "verified_fact",
+        "counts": {
+          "4": 60
+        }
+      },
+      "floorSchedule": [
+        {
+          "level": 0,
+          "label": "Stilt / Ground Floor",
+          "kind": "non_residential_stilt",
+          "elevationMeters": 1.0,
+          "unitsOnFloor": 0,
+          "slots": [],
+          "notes": "Service floor transition at +5.65 m; pedestrian arcade & stilt columns"
+        },
+        {
+          "level": 1,
+          "label": "Floor 01",
+          "kind": "residential",
+          "elevationMeters": 9.0,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 2,
+          "label": "Floor 02",
+          "kind": "residential",
+          "elevationMeters": 12.35,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 3,
+          "label": "Floor 03",
+          "kind": "residential",
+          "elevationMeters": 15.7,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 4,
+          "label": "Floor 04",
+          "kind": "residential",
+          "elevationMeters": 19.05,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 5,
+          "label": "Floor 05",
+          "kind": "residential",
+          "elevationMeters": 22.4,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 6,
+          "label": "Floor 06",
+          "kind": "residential",
+          "elevationMeters": 25.75,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 7,
+          "label": "Floor 07",
+          "kind": "residential",
+          "elevationMeters": 29.1,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 8,
+          "label": "Floor 08",
+          "kind": "residential",
+          "elevationMeters": 32.45,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 9,
+          "label": "Floor 09",
+          "kind": "residential",
+          "elevationMeters": 35.8,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 10,
+          "label": "Floor 10",
+          "kind": "residential",
+          "elevationMeters": 39.15,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 11,
+          "label": "Floor 11",
+          "kind": "residential",
+          "elevationMeters": 42.5,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 12,
+          "label": "Floor 12",
+          "kind": "residential",
+          "elevationMeters": 45.85,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 13,
+          "label": "Floor 13",
+          "kind": "residential",
+          "elevationMeters": 49.2,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 14,
+          "label": "Floor 14",
+          "kind": "residential",
+          "elevationMeters": 52.55,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 15,
+          "label": "Floor 15",
+          "kind": "residential",
+          "elevationMeters": 55.9,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 16,
+          "label": "Floor 16",
+          "kind": "residential",
+          "elevationMeters": 59.25,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 17,
+          "label": "Floor 17 (Refuge Terrace)",
+          "kind": "residential_refuge",
+          "elevationMeters": 62.6,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 18,
+          "label": "Floor 18",
+          "kind": "residential",
+          "elevationMeters": 65.95,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 19,
+          "label": "Floor 19",
+          "kind": "residential",
+          "elevationMeters": 69.3,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 20,
+          "label": "Floor 20",
+          "kind": "residential",
+          "elevationMeters": 72.65,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 21,
+          "label": "Floor 21",
+          "kind": "residential",
+          "elevationMeters": 76.0,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 22,
+          "label": "Floor 22",
+          "kind": "residential",
+          "elevationMeters": 79.35,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 23,
+          "label": "Floor 23",
+          "kind": "residential",
+          "elevationMeters": 82.7,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 24,
+          "label": "Floor 24",
+          "kind": "residential",
+          "elevationMeters": 86.05,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 25,
+          "label": "Floor 25 (Refuge Terrace)",
+          "kind": "residential_refuge",
+          "elevationMeters": 89.4,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 26,
+          "label": "Floor 26",
+          "kind": "residential",
+          "elevationMeters": 92.75,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 27,
+          "label": "Floor 27",
+          "kind": "residential",
+          "elevationMeters": 96.1,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 28,
+          "label": "Floor 28",
+          "kind": "residential",
+          "elevationMeters": 99.45,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 29,
+          "label": "Floor 29",
+          "kind": "residential",
+          "elevationMeters": 102.8,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 30,
+          "label": "Floor 30",
+          "kind": "residential",
+          "elevationMeters": 106.15,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "4",
+            "4"
+          ],
+          "steppedSetback": false
+        }
+      ],
+      "unresolved": [
+        "Signed 2018-10-10 Tower C CAD sheets not uploaded individually on HRERA 307",
+        "Official flat unit numbers"
+      ]
+    },
+    {
+      "id": "D",
+      "phase": 2,
+      "ocMemo": "ZP-409-II/PA(DK)/2025/17048",
+      "ocDate": "2025-05-08",
+      "unitsSanctioned": 128,
+      "unitsAchieved": 128,
+      "configurationLabel": "S+33 (Stepped wings: S+31 & S+33)",
+      "groundCoverageSqm": 973.863,
+      "farSanctionedSqm": 19905.402,
+      "farAchievedSqm": 19907.742,
+      "mumtyMachineNonFarSqm": 119.4,
+      "heightsMeters": {
+        "topResidentialFloor33": 116.2,
+        "terraceMumty": 119.55,
+        "machineRoom": 122.55,
+        "waterTank": 125.55,
+        "topOfWaterTank": 128.55
+      },
+      "refugeFloors": [
+        {
+          "floor": 17,
+          "areaSqm": 31.456,
+          "source": "HRERA A-32"
+        },
+        {
+          "floor": 25,
+          "source": "HRERA A-33"
+        }
+      ],
+      "courtyardSeparationMeters": {
+        "toTowerE": 28.8
+      },
+      "sitePlacement": {
+        "metersFromCenter": [
+          -32.0,
+          18.0
+        ],
+        "quadrant": "South-West",
+        "provenance": "approximate_geometry"
+      },
+      "unitMix": {
+        "provenance": "verified_fact",
+        "source": "HRERA 1395 Form REP-I & Drawings A-32/A-33/A-34",
+        "counts": {
+          "3A": 31,
+          "3B": 64,
+          "3C": 33
+        }
+      },
+      "floorSchedule": [
+        {
+          "level": 0,
+          "label": "Stilt / Ground Floor",
+          "kind": "non_residential_stilt",
+          "elevationMeters": 1.0,
+          "unitsOnFloor": 0,
+          "slots": [],
+          "notes": "Service floor transition at +5.65 m; pedestrian arcade & stilt columns"
+        },
+        {
+          "level": 1,
+          "label": "Floor 01",
+          "kind": "residential",
+          "elevationMeters": 9.0,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 2,
+          "label": "Floor 02",
+          "kind": "residential",
+          "elevationMeters": 12.35,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 3,
+          "label": "Floor 03",
+          "kind": "residential",
+          "elevationMeters": 15.7,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 4,
+          "label": "Floor 04",
+          "kind": "residential",
+          "elevationMeters": 19.05,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 5,
+          "label": "Floor 05",
+          "kind": "residential",
+          "elevationMeters": 22.4,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 6,
+          "label": "Floor 06",
+          "kind": "residential",
+          "elevationMeters": 25.75,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 7,
+          "label": "Floor 07",
+          "kind": "residential",
+          "elevationMeters": 29.1,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 8,
+          "label": "Floor 08",
+          "kind": "residential",
+          "elevationMeters": 32.45,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 9,
+          "label": "Floor 09",
+          "kind": "residential",
+          "elevationMeters": 35.8,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 10,
+          "label": "Floor 10",
+          "kind": "residential",
+          "elevationMeters": 39.15,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 11,
+          "label": "Floor 11",
+          "kind": "residential",
+          "elevationMeters": 42.5,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 12,
+          "label": "Floor 12",
+          "kind": "residential",
+          "elevationMeters": 45.85,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 13,
+          "label": "Floor 13",
+          "kind": "residential",
+          "elevationMeters": 49.2,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 14,
+          "label": "Floor 14",
+          "kind": "residential",
+          "elevationMeters": 52.55,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 15,
+          "label": "Floor 15",
+          "kind": "residential",
+          "elevationMeters": 55.9,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 16,
+          "label": "Floor 16",
+          "kind": "residential",
+          "elevationMeters": 59.25,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 17,
+          "label": "Floor 17 (Refuge Terrace)",
+          "kind": "residential_refuge",
+          "elevationMeters": 62.6,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 18,
+          "label": "Floor 18",
+          "kind": "residential",
+          "elevationMeters": 65.95,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 19,
+          "label": "Floor 19",
+          "kind": "residential",
+          "elevationMeters": 69.3,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 20,
+          "label": "Floor 20",
+          "kind": "residential",
+          "elevationMeters": 72.65,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 21,
+          "label": "Floor 21",
+          "kind": "residential",
+          "elevationMeters": 76.0,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 22,
+          "label": "Floor 22",
+          "kind": "residential",
+          "elevationMeters": 79.35,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 23,
+          "label": "Floor 23",
+          "kind": "residential",
+          "elevationMeters": 82.7,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 24,
+          "label": "Floor 24",
+          "kind": "residential",
+          "elevationMeters": 86.05,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 25,
+          "label": "Floor 25 (Refuge Terrace)",
+          "kind": "residential_refuge",
+          "elevationMeters": 89.4,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 26,
+          "label": "Floor 26",
+          "kind": "residential",
+          "elevationMeters": 92.75,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 27,
+          "label": "Floor 27",
+          "kind": "residential",
+          "elevationMeters": 96.1,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 28,
+          "label": "Floor 28",
+          "kind": "residential",
+          "elevationMeters": 99.45,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 29,
+          "label": "Floor 29",
+          "kind": "residential",
+          "elevationMeters": 102.8,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 30,
+          "label": "Floor 30",
+          "kind": "residential",
+          "elevationMeters": 106.15,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 31,
+          "label": "Floor 31",
+          "kind": "residential",
+          "elevationMeters": 109.5,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3C",
+            "3B",
+            "3B",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 32,
+          "label": "Floor 32",
+          "kind": "residential",
+          "elevationMeters": 112.85,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "3C",
+            "3B"
+          ],
+          "steppedSetback": true
+        },
+        {
+          "level": 33,
+          "label": "Floor 33",
+          "kind": "residential",
+          "elevationMeters": 116.2,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "3C",
+            "3B"
+          ],
+          "steppedSetback": true
+        }
+      ],
+      "unresolved": [
+        "Official marketing/allotment flat unit numbers",
+        "Post-OC minor internal variation schedule"
+      ]
+    },
+    {
+      "id": "E",
+      "phase": 2,
+      "ocMemo": "ZP-409-II/PA(DK)/2025/17048",
+      "ocDate": "2025-05-08",
+      "unitsSanctioned": 120,
+      "unitsAchieved": 120,
+      "configurationLabel": "S+31 (Stepped wings: S+29 & S+31)",
+      "groundCoverageSqm": 967.088,
+      "farSanctionedSqm": 19090.73,
+      "farAchievedSqm": 19093.07,
+      "mumtyMachineNonFarSqm": 121.136,
+      "heightsMeters": {
+        "topResidentialFloor31": 109.5,
+        "terraceMumty": 112.85,
+        "machineRoom": 115.85,
+        "waterTank": 118.85,
+        "topOfWaterTank": 121.85
+      },
+      "refugeFloors": [
+        {
+          "floor": 17,
+          "areaSqm": 32.062,
+          "source": "HRERA A-40"
+        }
+      ],
+      "courtyardSeparationMeters": {
+        "toTowerD": 28.8
+      },
+      "sitePlacement": {
+        "metersFromCenter": [
+          -32.0,
+          -42.0
+        ],
+        "quadrant": "North-West",
+        "provenance": "approximate_geometry"
+      },
+      "unitMix": {
+        "provenance": "verified_fact",
+        "source": "HRERA 1395 Form REP-I & Drawings A-40/A-41",
+        "counts": {
+          "3A": 31,
+          "3B": 29,
+          "3C": 60
+        }
+      },
+      "floorSchedule": [
+        {
+          "level": 0,
+          "label": "Stilt / Ground Floor",
+          "kind": "non_residential_stilt",
+          "elevationMeters": 1.0,
+          "unitsOnFloor": 0,
+          "slots": [],
+          "notes": "Service floor transition at +5.65 m; pedestrian arcade & stilt columns"
+        },
+        {
+          "level": 1,
+          "label": "Floor 01",
+          "kind": "residential",
+          "elevationMeters": 9.0,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 2,
+          "label": "Floor 02",
+          "kind": "residential",
+          "elevationMeters": 12.35,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 3,
+          "label": "Floor 03",
+          "kind": "residential",
+          "elevationMeters": 15.7,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 4,
+          "label": "Floor 04",
+          "kind": "residential",
+          "elevationMeters": 19.05,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 5,
+          "label": "Floor 05",
+          "kind": "residential",
+          "elevationMeters": 22.4,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 6,
+          "label": "Floor 06",
+          "kind": "residential",
+          "elevationMeters": 25.75,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 7,
+          "label": "Floor 07",
+          "kind": "residential",
+          "elevationMeters": 29.1,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 8,
+          "label": "Floor 08",
+          "kind": "residential",
+          "elevationMeters": 32.45,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 9,
+          "label": "Floor 09",
+          "kind": "residential",
+          "elevationMeters": 35.8,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 10,
+          "label": "Floor 10",
+          "kind": "residential",
+          "elevationMeters": 39.15,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 11,
+          "label": "Floor 11",
+          "kind": "residential",
+          "elevationMeters": 42.5,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 12,
+          "label": "Floor 12",
+          "kind": "residential",
+          "elevationMeters": 45.85,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 13,
+          "label": "Floor 13",
+          "kind": "residential",
+          "elevationMeters": 49.2,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 14,
+          "label": "Floor 14",
+          "kind": "residential",
+          "elevationMeters": 52.55,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 15,
+          "label": "Floor 15",
+          "kind": "residential",
+          "elevationMeters": 55.9,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 16,
+          "label": "Floor 16",
+          "kind": "residential",
+          "elevationMeters": 59.25,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 17,
+          "label": "Floor 17 (Refuge Terrace)",
+          "kind": "residential_refuge",
+          "elevationMeters": 62.6,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 18,
+          "label": "Floor 18",
+          "kind": "residential",
+          "elevationMeters": 65.95,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 19,
+          "label": "Floor 19",
+          "kind": "residential",
+          "elevationMeters": 69.3,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 20,
+          "label": "Floor 20",
+          "kind": "residential",
+          "elevationMeters": 72.65,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 21,
+          "label": "Floor 21",
+          "kind": "residential",
+          "elevationMeters": 76.0,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 22,
+          "label": "Floor 22",
+          "kind": "residential",
+          "elevationMeters": 79.35,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 23,
+          "label": "Floor 23",
+          "kind": "residential",
+          "elevationMeters": 82.7,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 24,
+          "label": "Floor 24",
+          "kind": "residential",
+          "elevationMeters": 86.05,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 25,
+          "label": "Floor 25",
+          "kind": "residential",
+          "elevationMeters": 89.4,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 26,
+          "label": "Floor 26",
+          "kind": "residential",
+          "elevationMeters": 92.75,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 27,
+          "label": "Floor 27",
+          "kind": "residential",
+          "elevationMeters": 96.1,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 28,
+          "label": "Floor 28",
+          "kind": "residential",
+          "elevationMeters": 99.45,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 29,
+          "label": "Floor 29",
+          "kind": "residential",
+          "elevationMeters": 102.8,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 4,
+          "slots": [
+            "3B",
+            "3C",
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": false
+        },
+        {
+          "level": 30,
+          "label": "Floor 30",
+          "kind": "residential",
+          "elevationMeters": 106.15,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": true
+        },
+        {
+          "level": 31,
+          "label": "Floor 31",
+          "kind": "residential",
+          "elevationMeters": 109.5,
+          "floorToFloorMeters": 3.35,
+          "unitsOnFloor": 2,
+          "slots": [
+            "3C",
+            "3A"
+          ],
+          "steppedSetback": true
+        }
+      ],
+      "unresolved": [
+        "Official marketing/allotment flat unit numbers",
+        "Post-OC minor internal variation schedule"
+      ]
+    }
+  ],
+  "ancillaryBlocks": [
+    {
+      "id": "EWS",
+      "floors": "S+6",
+      "units": 98,
+      "groundCoverageSqm": 489.064,
+      "farSqm": 2642.119,
+      "nonFarSqm": 396.208,
+      "ocDate": "2024-02-08",
+      "sitePlacement": "South-West / West corner accessed from 6m revenue rasta"
+    },
+    {
+      "id": "COMMUNITY",
+      "floors": "G+1",
+      "footprintMm": {
+        "width": 21200,
+        "depth": 39300
+      },
+      "groundCoverageSqm": 928.355,
+      "farSqm": 983.135,
+      "ocDate": "2024-02-08"
+    },
+    {
+      "id": "COMMERCIAL",
+      "floors": "G+1",
+      "groundCoverageSqm": 524.02,
+      "farSanctionedSqm": 438.185,
+      "farAchievedSqm": 443.075,
+      "ocDate": "2025-12-09"
+    }
+  ]
+}

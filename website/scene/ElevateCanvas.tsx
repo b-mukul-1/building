@@ -34,9 +34,9 @@ export function ElevateCanvas() {
 
   return (
     <Canvas
-      aria-label="Schematic 3D development model"
+      aria-label="Demonstration 3D development model calibrated to HRERA A-01"
       dpr={[1, 1.8]}
-      camera={{ fov: 40, near: 0.1, far: 500, position: [88, 86, 110] }}
+      camera={{ fov: 38, near: 0.5, far: 1400, position: [175, 155, 210] }}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
     >
       <LightingRig />

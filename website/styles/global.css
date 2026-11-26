@@ -343,6 +343,32 @@ input[type='range'] {
   margin-top: 10px;
 }
 
+.room-table-wrap {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+.room-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.room-table th,
+.room-table td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid #9d9d7c2b;
+}
+
+.room-table th {
+  color: var(--accent-champagne);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
 .fallback-panel {
   height: 100%;
   padding: 28px;

@@ -45,7 +45,8 @@ def configure_render_engine(scene: bpy.types.Scene, engine: str, samples: int) -
 
 def setup_studio_lighting(scene: bpy.types.Scene) -> bpy.types.Object:
     world = bpy.data.worlds.new("ElevateEditorialWorld")
-    world.use_nodes = True
+    if not world.use_nodes:
+        world.use_nodes = True
     bg = world.node_tree.nodes.get("Background")
     if bg:
         bg.inputs["Color"].default_value = (0.088, 0.140, 0.118, 1.0)
@@ -72,11 +73,11 @@ def setup_studio_lighting(scene: bpy.types.Scene) -> bpy.types.Object:
     scene.collection.objects.link(fill_obj)
 
     cam_data = bpy.data.cameras.new("MasterCamera")
-    cam_data.lens = 42.0
-    cam_data.clip_end = 500.0
+    cam_data.lens = 38.0
+    cam_data.clip_end = 1200.0
     cam_obj = bpy.data.objects.new("MasterCamera", cam_data)
-    cam_obj.location = (88.0, -110.0, 86.0)
-    target = Vector((0.0, 0.0, 16.0))
+    cam_obj.location = (175.0, -210.0, 155.0)
+    target = Vector((0.0, 0.0, 44.0))
     cam_obj.rotation_euler = (target - cam_obj.location).to_track_quat("-Z", "Y").to_euler()
     scene.collection.objects.link(cam_obj)
     scene.camera = cam_obj

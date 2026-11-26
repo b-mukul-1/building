@@ -1,8 +1,10 @@
 import * as THREE from 'three';
 import type { LightingMode } from '../data/types';
 
-export const FLOOR_HEIGHT_STEP = 1.18;
-export const FLOOR_BASE_Y = 0.55;
+export function floorElevationMeters(level: number): number {
+  if (level === 0) return 4.5;
+  return 9.0 + (level - 1) * 3.35 + 1.65;
+}
 
 export const STUDIO_MATERIALS = {
   stone: new THREE.MeshStandardMaterial({ color: 0xc6c4b5, roughness: 0.72, metalness: 0.05 }),
@@ -43,7 +45,7 @@ export const LIGHTING_PROFILES: Record<LightingMode, LightingProfile> = {
     hemiIntensity: 2.2,
     sunColor: '#ffe4bd',
     sunIntensity: 2.8,
-    sunPosition: [35, 80, 40],
+    sunPosition: [95, 190, 110],
   },
   dusk: {
     background: '#16211e',
@@ -53,6 +55,6 @@ export const LIGHTING_PROFILES: Record<LightingMode, LightingProfile> = {
     hemiIntensity: 1.35,
     sunColor: '#f6a86e',
     sunIntensity: 1.85,
-    sunPosition: [-52, 26, -34],
+    sunPosition: [-120, 75, -80],
   },
 };
