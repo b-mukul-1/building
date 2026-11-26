@@ -1,0 +1,14 @@
+{
+  "name":"Conscient × Hines Elevate", "sector":"59, Gurugram", "status":"Delivered per Elevate Homes", "residences":556,"marketedAcres":7.78,
+  "location":{"latitude":28.409367,"longitude":77.10596,"status":"third-party approximate pin; survey required"},
+  "towers":[
+    {"id":"A","phase":1,"topRecordedFloor":31,"units":120,"schematicPosition":[22,10],"typicalSlots":["3B","3C","3C","3A"],"oc":"2024-02-08"},
+    {"id":"B","phase":1,"topRecordedFloor":33,"units":128,"schematicPosition":[0,23],"typicalSlots":["3A","3B","3B","3C"],"oc":"2024-02-08"},
+    {"id":"C","phase":1,"topRecordedFloor":30,"units":60,"schematicPosition":[-23,1],"typicalSlots":["4","4"],"oc":"2024-02-08"},
+    {"id":"D","phase":2,"topRecordedFloor":33,"units":128,"schematicPosition":[0,-23],"typicalSlots":null,"drawingGroups":["ground","1–21","22–31","32–33","terrace"],"oc":"2025-05-08"},
+    {"id":"E","phase":2,"topRecordedFloor":31,"units":120,"schematicPosition":[22,-16],"typicalSlots":null,"drawingGroups":["ground","1–21","22–30","31","terrace"],"oc":"2025-05-08"}
+  ],
+  "layouts":[{"id":"3A","name":"3 BHK","superSqft":2095,"carpetSqft":1159,"balconySqft":222},{"id":"3B","name":"3 BHK + powder","superSqft":2295,"carpetSqft":1274,"balconySqft":230},{"id":"3C","name":"3 BHK + lounge","superSqft":2595,"carpetSqft":1432,"balconySqft":303},{"id":"4","name":"4 BHK","superSqft":3395,"carpetSqft":1855,"balconySqft":392}],
+  "layoutStatus":"Historical typical brochure layouts; floor-specific mapping unverified. No live inventory. Geometry schematic only.",
+  "sources":{"developer":"https://conscient.in/elevate/","manager":"https://elevatehomes.co.in/projects-elevate/","phase1":"https://haryanarera.gov.in/view_project/project_preview_open/307","phase2":"https://haryanarera.gov.in/view_project/project_preview_open/1395","oc1":"https://haryanarera.gov.in/assistancecontrol/view_corrigendum/MTMwNw==","oc2":"https://haryanarera.gov.in/assistancecontrol/view_corrigendum/MTU0Mw==","commercialOC":"https://haryanarera.gov.in/assistancecontrol/view_corrigendum/MTY5NA==","brochure":"https://media.reratracker.com/hrera/UkVSQS1HUkctMTIwLTIwMTg%3D/1762939320917_Conscient-Hines-Elevate-Brochure.pdf","approximatePin":"https://reratracker.com/conscient-elevate-hines-phase-2-in-sector-59-gurgaon-by-conscient-rtid3636"}
+}
