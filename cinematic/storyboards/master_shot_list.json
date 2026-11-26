@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "provenance": "SCHEMATIC_CONCEPT_NOT_AS_BUILT",
+  "shots": [
+    {
+      "id": "SHOT-01-MASTER",
+      "label": "Master Plan Aerial Orbit",
+      "cameraPosition": [88, 86, 110],
+      "target": [0, 16, 0],
+      "fov": 40,
+      "notes": "Matches initial R3F CameraRig master plan framing and Blender hero render"
+    },
+    {
+      "id": "SHOT-02-TOWER-FOCUS",
+      "label": "Selected Tower Elevation Focus",
+      "relativeOffset": [34, 24, 38],
+      "fov": 40,
+      "notes": "Deterministic GSAP focus framing around active tower schematicPosition"
+    },
+    {
+      "id": "SHOT-03-TURNTABLE",
+      "label": "Automated Blender Turntable",
+      "radius": 128,
+      "elevation": 74,
+      "target": [0, 16, 0],
+      "frames": 24,
+      "notes": "Used by pipelines/blender/render_turntable.py and transcode_video.py"
+    }
+  ]
+}

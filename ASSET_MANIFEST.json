@@ -1,0 +1,148 @@
+{
+  "project": "Conscient × Hines Elevate, Sector 59, Gurugram (Independent Visualization Study)",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-11-26T12:07:56.593Z",
+  "provenanceNotice": "All spatial geometry generated in this session is strictly schematic concept massing derived from project.json. No official CAD/BIM, live inventory, or unverified unit plans are included.",
+  "generatedAssets": [
+    {
+      "id": "DATA-01",
+      "path": "website/data/project.json",
+      "category": "data",
+      "status": "verified_source_ledger",
+      "exists": true,
+      "bytes": 2961,
+      "sha256": "e71f433352dc7a7477d006d95525802cce05c1325adab4f4662dbe1ca7da5f6d",
+      "notes": "Canonical project source ledger preserved from starter and tested via Vitest"
+    },
+    {
+      "id": "BLEND-01",
+      "path": "models/source/elevate_master_schematic.blend",
+      "category": "model_source",
+      "status": "generated_schematic",
+      "exists": true,
+      "bytes": 164731,
+      "sha256": "10d63347960cf20aa3cffe44a8e67054b13667a5d2ccfccde473c8026f40627a",
+      "notes": "Procedural Blender 5.3.0 master plan schematic scene with 5 towers and 163 floor nodes"
+    },
+    {
+      "id": "SITE-01-RAW",
+      "path": "models/raw/elevate_master_schematic.glb",
+      "category": "model_raw",
+      "status": "generated_schematic",
+      "exists": true,
+      "bytes": 94768,
+      "sha256": "63cbf3e798aa5af712b8fd161e905964a36968f34a2605713797d4cc934f4eab",
+      "notes": "Raw Y-up GLB exported directly from Blender with custom provenance extras"
+    },
+    {
+      "id": "SITE-01-OPT",
+      "path": "models/optimized/elevate_master_schematic.glb",
+      "category": "model_optimized",
+      "status": "generated_schematic",
+      "exists": true,
+      "bytes": 88500,
+      "sha256": "29ca2899f8e084da41131d6e9450a70515ce4121e93064799ff0ddeadd5d1084",
+      "notes": "Deduplicated, pruned, Draco-compressed GLB via gltf-transform"
+    },
+    {
+      "id": "SITE-01-WEB",
+      "path": "public/assets/models/elevate_master_schematic.glb",
+      "category": "web_model",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 88500,
+      "sha256": "29ca2899f8e084da41131d6e9450a70515ce4121e93064799ff0ddeadd5d1084",
+      "notes": "Runtime GLB served to React Three Fiber Canvas with local /draco/ decoder"
+    },
+    {
+      "id": "REND-01",
+      "path": "cinematic/renders/elevate_master_hero.png",
+      "category": "render_still",
+      "status": "generated_schematic",
+      "exists": true,
+      "bytes": 1395213,
+      "sha256": "1ea969163279ad4913a5223a3dd6f3310a90ad0493b3b9da6ecc02bd286f8c98",
+      "notes": "Cycles Metal GPU schematic still render from Blender"
+    },
+    {
+      "id": "SEQ-01-MP4",
+      "path": "cinematic/sequences/elevate_master_preview.mp4",
+      "category": "cinematic_video",
+      "status": "generated_schematic",
+      "exists": true,
+      "bytes": 332114,
+      "sha256": "f9aeb540370af88d62fb5d31d0ae36c660a51f13255d8f06489bc2c8e0e35a4a",
+      "notes": "FFmpeg H.264 architectural push-in preview derived from Blender hero render"
+    },
+    {
+      "id": "SEQ-01-WEBM",
+      "path": "cinematic/sequences/elevate_master_preview.webm",
+      "category": "cinematic_video",
+      "status": "generated_schematic",
+      "exists": true,
+      "bytes": 110382,
+      "sha256": "d8d55e8d6536240dabcfa58e9fa35afad6ad9de269552c08f0b79e2e477ba0f3",
+      "notes": "FFmpeg VP9 architectural preview sequence"
+    },
+    {
+      "id": "TEX-POSTER-01",
+      "path": "public/assets/cinematic/elevate_master_poster.webp",
+      "category": "web_image",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 44560,
+      "sha256": "1ead050c5aab2e6e498fa7d38ea1991325d31e50ab911ed3a803b80ec52c7960",
+      "notes": "WebP poster image derived from Blender render via FFmpeg"
+    }
+  ],
+  "externalAcquisitionPipeline": [
+    {
+      "id": "GEO-01",
+      "status": "pending_licensed_geospatial_source",
+      "requirement": "Licensed terrain/imagery tiles + surveyed site coordinates for Gurugram fly-in",
+      "currentFallback": "Schematic Sector 59 terrain context + approximate third-party coordinates"
+    },
+    {
+      "id": "SITE-01",
+      "status": "schematic_placeholder_active",
+      "requirement": "Signed as-built site plan / DWG / IFC demarcation",
+      "currentFallback": "elevate_master_schematic.glb"
+    },
+    {
+      "id": "TW-A..E",
+      "status": "schematic_placeholder_active",
+      "requirement": "Approved building sections & elevation drawings per tower",
+      "currentFallback": "Named nodes Tower_A..E with exact OC topRecordedFloor counts"
+    },
+    {
+      "id": "FL-A..E",
+      "status": "unresolved_for_D_E",
+      "requirement": "Floor-specific schedule and Tower D/E unit layout drawings",
+      "currentFallback": "A/B/C reading-order typicalSlots only; D/E explicitly kept null"
+    },
+    {
+      "id": "UNIT-3A/3B/3C/4",
+      "status": "pending_verified_cad_plans",
+      "requirement": "Verified scaled plans for animated blueprints & 3D room assembly",
+      "currentFallback": "Proportional area SVG breakdown from brochure figures"
+    },
+    {
+      "id": "INT-3C",
+      "status": "pending_approved_renders",
+      "requirement": "Approved Type 3C interior renders & finish schedule",
+      "currentFallback": "Editorial limestone/champagne/forest material tokens"
+    },
+    {
+      "id": "CIN-01..03",
+      "status": "pending_authorized_footage",
+      "requirement": "Licensed aerial drone / approved facade & room renders",
+      "currentFallback": "Local Blender Cycles + FFmpeg schematic preview pipeline"
+    },
+    {
+      "id": "VIEW-01",
+      "status": "pending_surveyed_panoramas",
+      "requirement": "Privacy-safe floor-level surveyed balcony panoramas",
+      "currentFallback": "Geometric daylight & dusk lighting simulation in Three.js"
+    }
+  ]
+}
