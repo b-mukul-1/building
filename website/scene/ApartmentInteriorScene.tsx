@@ -1,0 +1,514 @@
+import { useEffect, useMemo, useRef } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { OrbitControls, useGLTF } from '@react-three/drei';
+import gsap from 'gsap';
+import * as THREE from 'three';
+import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import blueprintRaw from '../data/apartment-3c-blueprint.json';
+import type { ApartmentBlueprintData, BlueprintRoom } from '../data/types';
+import { rangeProgress, useApartmentStore } from '../store/useApartmentStore';
+
+const BLUEPRINT_DATA = blueprintRaw as unknown as ApartmentBlueprintData;
+const APARTMENT_GLB = '/assets/models/elevate_apartment_3c.glb';
+
+function easeOutCubic(x: number): number {
+  const t = Math.max(0, Math.min(1, x));
+  return 1 - (1 - t) ** 3;
+}
+
+function setGroupOpacity(obj: THREE.Object3D | undefined, opacity: number, skipFade = false) {
+  if (!obj) return;
+  const clamped = Math.max(0, Math.min(1, opacity));
+  obj.traverse((child) => {
+    const mesh = child as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    mats.forEach((m) => {
+      if (!m) return;
+      const mat = m as THREE.MeshStandardMaterial;
+      const baseOp = typeof mat.userData.baseOpacity === 'number' ? mat.userData.baseOpacity : 1;
+      if (skipFade) {
+        mat.opacity = baseOp;
+        return;
+      }
+      const nextOp = baseOp * clamped;
+      mat.transparent = baseOp < 0.99 || clamped < 0.99;
+      mat.opacity = nextOp;
+      mat.depthWrite = nextOp > 0.88;
+    });
+  });
+}
+
+interface ApartmentInteriorSceneProps {
+  pinContainerRef: React.RefObject<HTMLDivElement | null>;
+}
+
+export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSceneProps) {
+  const { camera } = useThree();
+  const gltf = useGLTF(APARTMENT_GLB);
+  const controlsRef = useRef<OrbitControlsImpl | null>(null);
+  const aptRootRef = useRef<THREE.Group>(null);
+  const ghostPlateRef = useRef<THREE.Group>(null);
+  const cadLineGroupRef = useRef<THREE.Group>(null);
+  const camTweenRef = useRef<gsap.core.Tween | null>(null);
+
+  const smoothProgressRef = useRef(useApartmentStore.getState().buildProgress);
+  const projVecRef = useRef(new THREE.Vector3());
+  const clipPlaneRef = useRef(new THREE.Plane(new THREE.Vector3(0, -1, 0), 999));
+
+  const warmLivLightRef = useRef<THREE.PointLight>(null);
+  const warmDinLightRef = useRef<THREE.PointLight>(null);
+  const warmMasterLightRef = useRef<THREE.PointLight>(null);
+
+  const selectedRoomId = useApartmentStore((s) => s.selectedRoomId);
+  const hoveredRoomId = useApartmentStore((s) => s.hoveredRoomId);
+  const wallMode = useApartmentStore((s) => s.wallMode);
+  const emptyMode = useApartmentStore((s) => s.emptyMode);
+  const sectionEnabled = useApartmentStore((s) => s.sectionEnabled);
+  const sectionAxis = useApartmentStore((s) => s.sectionAxis);
+  const sectionCutValue = useApartmentStore((s) => s.sectionCutValue);
+  const cameraPreset = useApartmentStore((s) => s.cameraPreset);
+  const lightingPreset = useApartmentStore((s) => s.lightingPreset);
+  const revision = useApartmentStore((s) => s.revision);
+  const buildProgress = useApartmentStore((s) => s.buildProgress);
+
+  const setSelectedRoomId = useApartmentStore((s) => s.setSelectedRoomId);
+  const setHoveredRoomId = useApartmentStore((s) => s.setHoveredRoomId);
+  const setUserInteracting = useApartmentStore((s) => s.setUserInteracting);
+
+  // Clone GLB once so we own isolated clipping & opacity states without mutating cache
+  const { clonedScene, nodesByName, clonedMaterials } = useMemo(() => {
+    const root = gltf.scene.clone(true);
+    const map: Record<string, THREE.Object3D> = {};
+    const matsToDispose: THREE.Material[] = [];
+
+    root.traverse((obj) => {
+      if (obj.name.startsWith('Apt3C_')) {
+        map[obj.name] = obj;
+      }
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      const cloneMat = (m: THREE.Material): THREE.Material => {
+        const c = m.clone();
+        const std = c as THREE.MeshStandardMaterial;
+        std.userData.baseOpacity = std.opacity ?? 1;
+        std.clippingPlanes = [clipPlaneRef.current];
+        std.clipShadows = true;
+        matsToDispose.push(c);
+        return c;
+      };
+      mesh.material = Array.isArray(mesh.material)
+        ? mesh.material.map(cloneMat)
+        : cloneMat(mesh.material);
+    });
+
+    return {
+      clonedScene: root,
+      nodesByName: map,
+      clonedMaterials: matsToDispose,
+    };
+  }, [gltf.scene]);
+
+  useEffect(() => {
+    return () => {
+      clonedMaterials.forEach((m) => m.dispose());
+    };
+  }, [clonedMaterials]);
+
+  // Build 3D CAD linework directly from shared blueprint dataset for Stage 2 draw-on
+  const { cadGeo, cadLineCount, cadMat } = useMemo(() => {
+    const positions: number[] = [];
+    const y = 0.036;
+
+    for (const wall of BLUEPRINT_DATA.walls) {
+      const [x1, z1] = wall.p1;
+      const [x2, z2] = wall.p2;
+      const wlen = Math.hypot(x2 - x1, z2 - z1);
+      if (wlen < 0.05) continue;
+      const nx = (-(z2 - z1) / wlen) * (wall.thicknessM * 0.5);
+      const nz = ((x2 - x1) / wlen) * (wall.thicknessM * 0.5);
+
+      positions.push(x1 + nx, y, z1 + nz, x2 + nx, y, z2 + nz);
+      positions.push(x1 - nx, y, z1 - nz, x2 - nx, y, z2 - nz);
+      positions.push(x1 + nx, y, z1 + nz, x1 - nx, y, z1 - nz);
+      positions.push(x2 + nx, y, z2 + nz, x2 - nx, y, z2 - nz);
+    }
+
+    for (const col of BLUEPRINT_DATA.columns) {
+      const [cx, cz] = col.centerXZ;
+      const hw = col.sizeM[0] * 0.5;
+      const hd = col.sizeM[2] * 0.5;
+      const pts: [number, number][] = [
+        [cx - hw, cz - hd],
+        [cx + hw, cz - hd],
+        [cx + hw, cz + hd],
+        [cx - hw, cz + hd],
+      ];
+      for (let i = 0; i < 4; i += 1) {
+        const a = pts[i];
+        const b = pts[(i + 1) % 4];
+        positions.push(a[0], y + 0.004, a[1], b[0], y + 0.004, b[1]);
+      }
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    const mat = new THREE.LineBasicMaterial({
+      color: '#d8bd8a',
+      transparent: true,
+      opacity: 0.92,
+      depthWrite: false,
+    });
+    return {
+      cadGeo: geo,
+      cadLineCount: positions.length / 3,
+      cadMat: mat,
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      cadGeo.dispose();
+      cadMat.dispose();
+    };
+  }, [cadGeo, cadMat]);
+
+  // Synchronize live WebGL section plane
+  useEffect(() => {
+    const plane = clipPlaneRef.current;
+    if (!sectionEnabled) {
+      plane.set(new THREE.Vector3(0, -1, 0), 999);
+      return;
+    }
+    if (sectionAxis === 'y') {
+      plane.set(new THREE.Vector3(0, -1, 0), sectionCutValue);
+    } else {
+      plane.set(new THREE.Vector3(-1, 0, 0), sectionCutValue);
+    }
+  }, [sectionEnabled, sectionAxis, sectionCutValue]);
+
+  // GSAP Smooth Camera Framing when Preset or Room Selection changes
+  useEffect(() => {
+    const controls = controlsRef.current;
+    if (!controls) return;
+    camTweenRef.current?.kill();
+
+    let nextCam = new THREE.Vector3(-11.5, 11.2, 12.6);
+    let nextTarget = new THREE.Vector3(0.0, 0.8, 0.0);
+
+    if (cameraPreset === 'top') {
+      nextCam = new THREE.Vector3(0.0, 21.8, 0.25);
+      nextTarget = new THREE.Vector3(0.0, 0.0, 0.0);
+    } else if (cameraPreset === 'room' && selectedRoomId) {
+      const rm = BLUEPRINT_DATA.rooms.find((r) => r.id === selectedRoomId);
+      if (rm) {
+        const [rx, rz] = rm.centerXZ;
+        const span = Math.max(rm.widthM, rm.depthM, 2.8);
+        nextTarget = new THREE.Vector3(rx, 0.85, rz);
+        const dirSignZ = rz > 1.5 ? -1 : 1;
+        nextCam = new THREE.Vector3(
+          rx - span * 0.72,
+          2.8 + span * 0.85,
+          rz + dirSignZ * (2.6 + span * 0.75),
+        );
+      }
+    }
+
+    const proxy = {
+      cx: camera.position.x,
+      cy: camera.position.y,
+      cz: camera.position.z,
+      tx: controls.target.x,
+      ty: controls.target.y,
+      tz: controls.target.z,
+    };
+
+    camTweenRef.current = gsap.to(proxy, {
+      cx: nextCam.x,
+      cy: nextCam.y,
+      cz: nextCam.z,
+      tx: nextTarget.x,
+      ty: nextTarget.y,
+      tz: nextTarget.z,
+      duration: 0.95,
+      ease: 'power3.out',
+      onUpdate: () => {
+        camera.position.set(proxy.cx, proxy.cy, proxy.cz);
+        controls.target.set(proxy.tx, proxy.ty, proxy.tz);
+        controls.update();
+      },
+    });
+
+    return () => {
+      camTweenRef.current?.kill();
+    };
+  }, [camera, cameraPreset, selectedRoomId, revision]);
+
+  // 10-Stage Reversible Frame Update + Screen-Space Room Pins (Zero DOM Portals)
+  useFrame((state, delta) => {
+    const dt = Math.min(delta, 0.05);
+    const storeState = useApartmentStore.getState();
+
+    if (storeState.autoPlaying) {
+      const next = Math.min(1, storeState.buildProgress + dt * 0.068);
+      useApartmentStore.setState({
+        buildProgress: next,
+        autoPlaying: next < 1,
+      });
+    }
+
+    const targetProg = useApartmentStore.getState().buildProgress;
+    smoothProgressRef.current += (targetProg - smoothProgressRef.current) * Math.min(1, dt * 11.5);
+    const p = smoothProgressRef.current;
+
+    // Stage 1 (0.00 -> 0.10): Apartment lifts/separates from floor plate below
+    const sepProg = easeOutCubic(rangeProgress(p, 0.0, 0.1));
+    if (aptRootRef.current) {
+      aptRootRef.current.position.y = (sepProg - 1) * 0.35;
+    }
+    if (ghostPlateRef.current) {
+      const plateFade = 1 - easeOutCubic(rangeProgress(p, 0.04, 0.24));
+      ghostPlateRef.current.visible = plateFade > 0.02;
+      ghostPlateRef.current.position.y = -0.35 - sepProg * 1.45;
+      setGroupOpacity(ghostPlateRef.current, plateFade * 0.65);
+    }
+
+    // Stage 2 (0.10 -> 0.22): CAD lines draw progressively in 3D
+    const cadProg = easeOutCubic(rangeProgress(p, 0.1, 0.22));
+    if (cadLineGroupRef.current) {
+      cadLineGroupRef.current.visible = cadProg > 0.01 && p < 0.72;
+      cadGeo.setDrawRange(0, Math.floor(cadLineCount * cadProg));
+      cadMat.opacity = cadProg * (p > 0.56 ? Math.max(0.15, 1 - rangeProgress(p, 0.56, 0.72)) : 0.92);
+    }
+
+    // Stage 3 (0.22 -> 0.32): Room labels project onto screen
+    const labelProg = easeOutCubic(rangeProgress(p, 0.22, 0.32));
+    const pinEl = pinContainerRef.current;
+    if (pinEl) {
+      const pins = pinEl.querySelectorAll<HTMLElement>('[data-room-pin]');
+      const cw = state.size.width;
+      const ch = state.size.height;
+      const proj = projVecRef.current;
+
+      pins.forEach((el) => {
+        const rx = Number(el.dataset.x || 0);
+        const rz = Number(el.dataset.z || 0);
+        const isSel = el.dataset.selected === '1';
+        const showLabel = isSel ? Math.max(0.9, labelProg) : labelProg;
+        if (showLabel <= 0.04) {
+          el.style.opacity = '0';
+          el.style.pointerEvents = 'none';
+          return;
+        }
+        proj.set(rx, wallMode === 'all' ? 0.95 : 0.35, rz).project(camera);
+        if (proj.z > 1 || proj.z < -1) {
+          el.style.opacity = '0';
+          return;
+        }
+        const sx = (proj.x * 0.5 + 0.5) * cw;
+        const sy = (-proj.y * 0.5 + 0.5) * ch;
+        const inView = sx > 32 && sx < cw - 32 && sy > 24 && sy < ch - 24;
+        el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+        el.style.opacity = inView ? String(showLabel) : '0';
+        el.style.pointerEvents = inView ? 'auto' : 'none';
+      });
+    }
+
+    // Stage 4 (0.32 -> 0.45): Columns & Walls rise
+    const wallProg = easeOutCubic(rangeProgress(p, 0.32, 0.45));
+    const targetWallH = wallMode === 'cutaway' ? 0.42 : wallMode === 'hidden' ? 0.001 : 1.0;
+    const wallVisible = wallProg > 0.01 && wallMode !== 'hidden';
+
+    const colNode = nodesByName.Apt3C_Columns;
+    if (colNode) {
+      colNode.visible = wallVisible;
+      colNode.scale.y = Math.max(0.001, wallProg * targetWallH);
+    }
+
+    for (const wName of ['Apt3C_Walls_External', 'Apt3C_Walls_Internal'] as const) {
+      const wNode = nodesByName[wName];
+      if (wNode) {
+        wNode.visible = wallVisible;
+        wNode.scale.y = Math.max(0.001, wallProg * targetWallH);
+      }
+    }
+
+    // Stage 5 (0.45 -> 0.56): Doors & Windows seat cleanly into apertures
+    const openProg = easeOutCubic(rangeProgress(p, 0.45, 0.56));
+    const openNode = nodesByName.Apt3C_Doors_Windows;
+    if (openNode) {
+      openNode.visible = openProg > 0.01;
+      const openScaleY = wallMode === 'cutaway' ? 0.52 : wallMode === 'hidden' ? 0.25 : 1.0;
+      openNode.scale.y = Math.max(0.001, (0.2 + 0.8 * openProg) * openScaleY);
+      openNode.position.y = (1 - openProg) * 0.95;
+      setGroupOpacity(openNode, wallMode === 'hidden' ? 0.26 : openProg);
+    }
+
+    // Stage 6 (0.56 -> 0.66): Marble/Oak/Tile Flooring materializes
+    const floorProg = easeOutCubic(rangeProgress(p, 0.56, 0.66));
+    const floorNode = nodesByName.Apt3C_Flooring;
+    if (floorNode) {
+      floorNode.visible = floorProg > 0.01;
+      floorNode.position.y = (1 - floorProg) * 0.06;
+      setGroupOpacity(floorNode, floorProg);
+    }
+
+    // Stage 7 (0.66 -> 0.76): Kitchen & Bath fittings assemble
+    const fitProg = easeOutCubic(rangeProgress(p, 0.66, 0.76));
+    const fitNode = nodesByName.Apt3C_Kitchen_Baths;
+    if (fitNode) {
+      fitNode.visible = fitProg > 0.01;
+      fitNode.position.y = (1 - fitProg) * 0.75;
+      fitNode.scale.setScalar(0.86 + 0.14 * fitProg);
+      setGroupOpacity(fitNode, fitProg);
+    }
+
+    // Stage 8 (0.76 -> 0.86): Bespoke Furniture drops into position (respects Empty Mode)
+    const furnProg = easeOutCubic(rangeProgress(p, 0.76, 0.86));
+    const furnNode = nodesByName.Apt3C_Furniture;
+    if (furnNode) {
+      furnNode.visible = !emptyMode && furnProg > 0.01;
+      furnNode.position.y = (1 - furnProg) * 0.95;
+      furnNode.scale.setScalar(0.92 + 0.08 * furnProg);
+      setGroupOpacity(furnNode, furnProg);
+    }
+
+    // Stage 9 (0.86 -> 0.94): Decor, Drapes & Architectural Lighting
+    const decorProg = easeOutCubic(rangeProgress(p, 0.86, 0.94));
+    const decorNode = nodesByName.Apt3C_Decor_Lighting;
+    if (decorNode) {
+      decorNode.visible = !emptyMode && decorProg > 0.01;
+      decorNode.position.y = (1 - decorProg) * 0.65;
+      setGroupOpacity(decorNode, decorProg);
+    }
+
+    const warmBoost = lightingPreset === 'evening' ? 2.1 : 1.0;
+    if (warmLivLightRef.current) warmLivLightRef.current.intensity = decorProg * 14 * warmBoost;
+    if (warmDinLightRef.current) warmDinLightRef.current.intensity = decorProg * 18 * warmBoost;
+    if (warmMasterLightRef.current) warmMasterLightRef.current.intensity = decorProg * 14 * warmBoost;
+  });
+
+  const isOrbitStage = buildProgress >= 0.94 && cameraPreset === 'cinematic' && !selectedRoomId;
+  const isEvening = lightingPreset === 'evening';
+
+  return (
+    <>
+      <color attach="background" args={[isEvening ? '#070a10' : '#0b0e12']} />
+      <fog attach="fog" args={[isEvening ? '#070a10' : '#0b0e12', 30, 85]} />
+
+      <hemisphereLight
+        intensity={isEvening ? 0.42 : 0.95}
+        color={isEvening ? '#9db6df' : '#fff5e4'}
+        groundColor={isEvening ? '#1a1510' : '#2c261f'}
+      />
+      <directionalLight
+        position={[14, 24, -12]}
+        intensity={isEvening ? 0.65 : 2.15}
+        color={isEvening ? '#b4c9ef' : '#fff0d6'}
+        castShadow
+        shadow-mapSize={[512, 512]}
+        shadow-bias={-0.0008}
+        shadow-normalBias={0.03}
+        shadow-camera-left={-12}
+        shadow-camera-right={12}
+        shadow-camera-top={12}
+        shadow-camera-bottom={-12}
+      />
+      <directionalLight
+        position={[-14, 16, 14]}
+        intensity={isEvening ? 0.35 : 0.72}
+        color="#d4e2f4"
+      />
+
+      {/* Warm interior Stage 9 fixtures */}
+      <pointLight ref={warmDinLightRef} position={[0.45, 2.5, 0.3]} color="#ffdfa8" distance={11} decay={1.6} />
+      <pointLight ref={warmLivLightRef} position={[-0.9, 2.2, -3.5]} color="#ffe5b8" distance={9} decay={1.6} />
+      <pointLight ref={warmMasterLightRef} position={[-3.2, 2.2, -3.6]} color="#ffd99a" distance={9} decay={1.6} />
+
+      <OrbitControls
+        ref={controlsRef}
+        makeDefault
+        enableDamping
+        dampingFactor={0.08}
+        enableRotate
+        enableZoom
+        enablePan
+        minDistance={3.8}
+        maxDistance={34}
+        maxPolarAngle={Math.PI * 0.475}
+        autoRotate={isOrbitStage}
+        autoRotateSpeed={0.55}
+        onStart={() => {
+          camTweenRef.current?.kill();
+          setUserInteracting(true);
+        }}
+        onEnd={() => setUserInteracting(false)}
+      />
+
+      {/* Stage 1 Typological Floor-Plate Base Ghost */}
+      <group ref={ghostPlateRef} position={[0, -0.35, 0]}>
+        <mesh receiveShadow position={[0, -0.09, 0]}>
+          <boxGeometry args={[28, 0.16, 17.5]} />
+          <meshStandardMaterial color="#181c22" roughness={0.85} transparent opacity={0.48} />
+        </mesh>
+        <mesh position={[-10.2, 0.85, 0]}>
+          <boxGeometry args={[6.2, 1.7, 13.4]} />
+          <meshStandardMaterial color="#2a2d34" wireframe transparent opacity={0.32} />
+        </mesh>
+        <mesh position={[10.2, 0.85, 0]}>
+          <boxGeometry args={[6.2, 1.7, 13.4]} />
+          <meshStandardMaterial color="#2a2d34" wireframe transparent opacity={0.32} />
+        </mesh>
+      </group>
+
+      {/* Main Type 3C Apartment GLB + Interactive Room Overlays + 3D CAD Lines */}
+      <group ref={aptRootRef}>
+        <primitive object={clonedScene} />
+
+        {/* Stage 2 3D Progressive Architectural Blueprint Linework */}
+        <group ref={cadLineGroupRef}>
+          <lineSegments geometry={cadGeo} material={cadMat} />
+        </group>
+
+        {/* Interactive Clickable Room Highlight Hit Pads */}
+        <group position={[0, 0.032, 0]}>
+          {BLUEPRINT_DATA.rooms.map((rm: BlueprintRoom) => {
+            const isSel = selectedRoomId === rm.id;
+            const isHov = hoveredRoomId === rm.id;
+            const [cx, cz] = rm.centerXZ;
+            return (
+              <mesh
+                key={rm.id}
+                position={[cx, 0, cz]}
+                rotation={[-Math.PI / 2, 0, 0]}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedRoomId(isSel ? null : rm.id, true);
+                }}
+                onPointerOver={(e) => {
+                  e.stopPropagation();
+                  setHoveredRoomId(rm.id);
+                  document.body.style.cursor = 'pointer';
+                }}
+                onPointerOut={() => {
+                  setHoveredRoomId(null);
+                  document.body.style.cursor = '';
+                }}
+              >
+                <planeGeometry args={[Math.max(0.5, rm.widthM - 0.12), Math.max(0.5, rm.depthM - 0.12)]} />
+                <meshBasicMaterial
+                  color={isSel ? '#d8bd8a' : '#f4f0ea'}
+                  transparent
+                  opacity={isSel ? 0.24 : isHov ? 0.12 : 0.0}
+                  depthWrite={false}
+                />
+              </mesh>
+            );
+          })}
+        </group>
+      </group>
+    </>
+  );
+}

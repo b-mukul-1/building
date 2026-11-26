@@ -838,4 +838,425 @@ input:focus-visible {
   .stage-hud {
     transition: none;
   }
+
+  .interior-3c-track {
+    height: auto;
+  }
+
+  .interior-3c-sticky {
+    position: relative;
+    top: 0;
+    height: auto;
+  }
+}
+
+/* ===========================
+ * Type 3C Blueprint-to-Reality Interactive Stage
+ * =========================== */
+.interior-3c-track {
+  position: relative;
+  height: 520vh;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.interior-3c-sticky {
+  position: sticky;
+  top: 58px;
+  height: calc(100vh - 58px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  overflow: hidden;
+  background: #0b0e12;
+}
+
+.apt3c-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #171c24 0%, #090c10 100%);
+}
+
+.apt3c-canvas-shell,
+.apt3c-fallback-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.apt3c-fallback-wrap {
+  padding: 112px 24px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.apt-room-pins-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.apt-room-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 189, 138, 0.36);
+  background: rgba(11, 14, 18, 0.84);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.apt-room-pin:hover,
+.apt-room-pin.is-selected {
+  border-color: var(--accent);
+  background: rgba(24, 21, 15, 0.94);
+}
+
+.apt-pin-name {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.apt-pin-dim {
+  font-size: 10px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.apt3c-hud-top {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  max-width: min(500px, calc(100% - 36px));
+  padding: 12px 16px;
+  border: 1px solid rgba(216, 189, 138, 0.24);
+  border-radius: 10px;
+  background: rgba(11, 14, 18, 0.78);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.apt3c-hud-top h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 28px;
+  line-height: 1.05;
+  margin: 4px 0;
+  font-weight: 500;
+  color: #f6f2ea;
+}
+
+.apt3c-hud-top p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.apt3c-cad-drawer {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  width: 310px;
+  max-width: calc(100% - 36px);
+  border: 1px solid rgba(216, 189, 138, 0.28);
+  border-radius: 10px;
+  background: rgba(11, 14, 18, 0.88);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  z-index: 6;
+}
+
+.apt3c-cad-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(244, 240, 234, 0.08);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.apt3c-cad-header button {
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(216, 189, 138, 0.35);
+  background: rgba(216, 189, 138, 0.12);
+  color: var(--accent);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.apt3c-cad-body {
+  padding: 8px;
+  max-height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blueprint-cad-svg {
+  width: 100%;
+  height: auto;
+  max-height: 214px;
+  display: block;
+}
+
+.apt3c-fallback-wrap .blueprint-cad-svg {
+  max-width: 720px;
+  max-height: 75vh;
+}
+
+.apt3c-panel {
+  height: 100%;
+  overflow-y: auto;
+  padding: 18px 18px 24px;
+  border-left: 1px solid var(--border);
+  background: rgba(14, 17, 22, 0.96);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.apt3c-panel-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.apt3c-panel-head strong {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+  color: #f6f2ea;
+}
+
+.apt3c-panel-head small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.apt3c-playback {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.apt3c-play-btn {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: rgba(216, 189, 138, 0.16);
+  color: #f8eedc;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.apt3c-reset-btn {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.apt3c-scrubber input {
+  accent-color: var(--accent);
+}
+
+.apt3c-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.apt3c-stage-grid button {
+  padding: 6px 4px;
+  border-radius: 7px;
+  border: 1px solid rgba(244, 240, 234, 0.11);
+  background: rgba(244, 240, 234, 0.03);
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.apt3c-stage-grid button span {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.apt3c-stage-grid button small {
+  font-size: 9px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.apt3c-stage-grid button.is-active {
+  border-color: var(--accent);
+  background: rgba(216, 189, 138, 0.18);
+  color: #fff;
+}
+
+.apt3c-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.group-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.apt3c-section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.toggle-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 240, 234, 0.2);
+  background: rgba(244, 240, 234, 0.04);
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.toggle-pill.is-on {
+  border-color: var(--accent);
+  background: rgba(216, 189, 138, 0.2);
+  color: #fff;
+}
+
+.apt3c-section-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(244, 240, 234, 0.09);
+}
+
+.apt3c-room-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.apt3c-room-pills button {
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 240, 234, 0.14);
+  background: rgba(244, 240, 234, 0.03);
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.apt3c-room-pills button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: rgba(216, 189, 138, 0.2);
+  color: #f8eedc;
+}
+
+.apt3c-room-readout {
+  padding: 11px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(216, 189, 138, 0.22);
+  background: rgba(216, 189, 138, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.apt3c-room-readout .readout-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.apt3c-room-readout .readout-title span {
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.apt3c-room-readout p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.apt3c-room-readout small {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .interior-3c-track {
+    height: auto;
+  }
+
+  .interior-3c-sticky {
+    position: relative;
+    top: 0;
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .apt3c-viewport {
+    height: 54vh;
+    min-height: 360px;
+  }
+
+  .apt3c-cad-drawer {
+    width: calc(100% - 24px);
+    left: 12px;
+    bottom: 10px;
+  }
+
+  .apt3c-cad-body {
+    max-height: 150px;
+  }
+
+  .apt3c-hud-top h2 {
+    font-size: 22px;
+  }
+
+  .apt3c-panel {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
 }

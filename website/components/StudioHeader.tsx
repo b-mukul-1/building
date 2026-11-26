@@ -67,6 +67,7 @@ export function StudioHeader() {
           07 Interactive Study ↓
         </button>
         <a href="#plans">Layouts</a>
+        <a href="#interior-3c">3C Residence</a>
       </nav>
     </header>
   );

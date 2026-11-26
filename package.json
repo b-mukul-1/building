@@ -13,6 +13,7 @@
     "pipeline:blender:verify": "python3 pipelines/blender/run_blender.py --verify",
     "pipeline:blender": "python3 pipelines/blender/run_blender.py --build --lods detailed,medium,lightweight --render-views --samples 28",
     "pipeline:blender:geo": "python3 pipelines/blender/run_blender.py --build-geo --render-descent --samples 22",
+    "pipeline:blender:apartment": "python3 pipelines/blender/run_blender.py --build-apartment --samples 24",
     "pipeline:blender:fast": "python3 pipelines/blender/run_blender.py --build --lods medium --render --samples 16",
     "pipeline:optimize": "node pipelines/assets/optimize_glb.mjs",
     "pipeline:video": "python3 pipelines/assets/transcode_video.py",

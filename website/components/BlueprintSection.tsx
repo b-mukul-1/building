@@ -135,6 +135,10 @@ export function BlueprintSection() {
                 >
                   {towerRecord.phase === 2 ? 'View Phase II HRERA record ↗' : 'View source brochure ↗'}
                 </a>
+                {' · '}
+                <a className="detail-link" href="#interior-3c">
+                  Launch Type 3C Blueprint → 3D Studio ↓
+                </a>
               </p>
 
               <div className="room-table-wrap">

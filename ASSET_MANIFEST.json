@@ -1,7 +1,7 @@
 {
   "project": "Conscient × Hines Elevate, Sector 59, Gurugram (Independent Visualization Study)",
-  "schemaVersion": "1.3.0",
-  "generatedAt": "2026-11-26T13:21:18.311Z",
+  "schemaVersion": "1.4.0",
+  "generatedAt": "2026-11-26T13:35:57.436Z",
   "provenanceNotice": "All spatial geometry generated in this session is procedural demonstration massing calibrated to HRERA A-01, A-32..A-45, OCs, historical brochure plates, OpenStreetMap Overpass, and Open-Meteo Copernicus DEM 90m. No official developer CAD/BIM, live inventory, or unverified flat numbers are included.",
   "generatedAssets": [
     {
@@ -335,6 +335,96 @@
       "notes": "Cycles CPU Stage 7 Transition Into Interactive Explore"
     },
     {
+      "id": "APT3C-DATA",
+      "path": "website/data/apartment-3c-blueprint.json",
+      "category": "data",
+      "status": "verified_source_ledger",
+      "exists": true,
+      "bytes": 45772,
+      "sha256": "e30260376f04af6dd321720a4b0a33db7e449f4981f355f14862b3fd7679eb0b",
+      "notes": "Shared Type 3C metric coordinate dataset driving SVG blueprint & 3D interior pipeline"
+    },
+    {
+      "id": "APT3C-BLEND",
+      "path": "models/source/elevate_apartment_3c.blend",
+      "category": "model_source",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 185573,
+      "sha256": "608f5f7603435d201bb3e4baea233b58f4f37ef951fa82c305a61b6d4470e39f",
+      "notes": "Procedural Blender Type 3C residence source file (9 animatable node groups)"
+    },
+    {
+      "id": "APT3C-RAW-GLB",
+      "path": "models/raw/elevate_apartment_3c.glb",
+      "category": "model_raw",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 424692,
+      "sha256": "4ae07912d12f7fb36e9b545a074400213acbdbfaf70dbfad4acbaf2ba2b2d77e",
+      "notes": "Raw Y-up GLB exported from apartment_builder.py"
+    },
+    {
+      "id": "APT3C-OPT-GLB",
+      "path": "models/optimized/elevate_apartment_3c.glb",
+      "category": "model_optimized",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 54248,
+      "sha256": "a02213b2d5230f42f4ff39a92f89b5ea16d5ec3aac42583237ebb0eb6d896bf5",
+      "notes": "Draco-compressed Type 3C interior GLB"
+    },
+    {
+      "id": "APT3C-WEB-GLB",
+      "path": "public/assets/models/elevate_apartment_3c.glb",
+      "category": "web_model",
+      "status": "active_web_asset",
+      "exists": true,
+      "bytes": 54248,
+      "sha256": "a02213b2d5230f42f4ff39a92f89b5ea16d5ec3aac42583237ebb0eb6d896bf5",
+      "notes": "Runtime Type 3C apartment GLB served to R3F interior transformation engine"
+    },
+    {
+      "id": "CYCLES-APT3C-01",
+      "path": "cinematic/renders/apartment_3c/apt3c_01_top_plan.png",
+      "category": "render_cycles",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 1083818,
+      "sha256": "8170dfac7906b0e47f802a0ca353357b1e55352faeb6e75421ecb66815ccb93b",
+      "notes": "Cycles CPU Type 3C full top-down architectural plan verification"
+    },
+    {
+      "id": "CYCLES-APT3C-02",
+      "path": "cinematic/renders/apartment_3c/apt3c_02_living_balcony.png",
+      "category": "render_cycles",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 1000347,
+      "sha256": "20f5d56c0cd9eb5b7dc4ff762058c9d5d7a44549633b684c7dcf8f28460e0e56",
+      "notes": "Cycles CPU Type 3C Living Room looking out to North L-balcony"
+    },
+    {
+      "id": "CYCLES-APT3C-03",
+      "path": "cinematic/renders/apartment_3c/apt3c_03_master_suite.png",
+      "category": "render_cycles",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 1033915,
+      "sha256": "087689fbe7ea054d89301ef1b7569fc71066351ce2531b7d292ffe4c121cf045",
+      "notes": "Cycles CPU Type 3C Master Bedroom suite with corner windows & bedside brass lamps"
+    },
+    {
+      "id": "CYCLES-APT3C-04",
+      "path": "cinematic/renders/apartment_3c/apt3c_04_kitchen_dining.png",
+      "category": "render_cycles",
+      "status": "generated_demonstration",
+      "exists": true,
+      "bytes": 919220,
+      "sha256": "eb0c2b4533c255560771989471f2be52b318d307f3a2e491985ef193a8ed10a8",
+      "notes": "Cycles CPU Type 3C Dining and Kitchen portal perspective"
+    },
+    {
       "id": "SEQ-01-MP4",
       "path": "cinematic/sequences/elevate_master_preview.mp4",
       "category": "cinematic_video",
@@ -392,9 +482,9 @@
     },
     {
       "id": "UNIT-3A/3B/3C/4",
-      "status": "dimensions_extracted_3d_interior_pending",
-      "requirement": "Verified Type 4 millimeter CAD sheet & interior finish sign-off",
-      "currentFallback": "Brochure + HRERA CAD room dimension tables & proportional area SVG"
+      "status": "type3c_blueprint_3d_active_rest_pending",
+      "requirement": "Verified Type 3A/3B/4 millwork CAD sheets & official finish specifications",
+      "currentFallback": "Type 3C procedural SVG+Blender+Three.js residence calibrated to Brochure p.29 & HRERA A-32/A-40; indicative interior finishes; Type 3A/3B/4 dimension tables"
     },
     {
       "id": "VIEW-01",

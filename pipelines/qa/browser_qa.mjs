@@ -219,6 +219,7 @@ async function runQA() {
     await page.screenshot({ path: unitSelectedShot });
     report.screenshots.push(path.relative(REPO_ROOT, unitSelectedShot));
 
+    console.log('[browser_qa] Reloading persisted URL selection...');
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForFunction(
       () => document.getElementById('stage-label')?.textContent?.includes('EXTRACTED'),
@@ -232,6 +233,7 @@ async function runQA() {
     });
 
     // Rapid selection switching, keyboard shortcuts, and orbit camera interruption
+    console.log('[browser_qa] Testing rapid tower switching, keyboard shortcuts & bidirectional scroll...');
     await page.click('#reset-view');
     await page.waitForTimeout(550);
     await page.keyboard.press('d');
@@ -248,7 +250,7 @@ async function runQA() {
     assert.equal(levelC?.trim(), '30');
 
     // Interactive orbit drag across 3D canvas + keyboard Escape cleanup
-    const canvasBox = await page.locator('canvas').boundingBox();
+    const canvasBox = await page.locator('.stage canvas').boundingBox();
     assert.ok(canvasBox, 'Canvas bounding box missing');
     await page.mouse.move(canvasBox.x + canvasBox.width * 0.5, canvasBox.y + canvasBox.height * 0.5);
     await page.mouse.down();
@@ -319,13 +321,84 @@ async function runQA() {
     );
     report.checks.push({ name: 'layout_provenance_and_d_e_guardrail', status: 'passed' });
 
+    // Type 3C Blueprint-to-Reality 10-Stage Studio QA
+    console.log('[browser_qa] Testing Type 3C Blueprint-to-Reality Studio...');
+    await page.locator('#interior-3c').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(550);
+
+    // Stage 02: Architectural Linework + Synchronized CAD SVG
+    await page.locator('.apt3c-stage-grid button').nth(1).click();
+    await page.waitForTimeout(650);
+    const stage2Heading = await page.locator('#interior-3c-heading').textContent();
+    assert.ok(stage2Heading?.includes('Architectural Linework'), `Expected Stage 2 heading, got ${stage2Heading}`);
+    const aptBlueprintShot = path.join(QA_OUT_DIR, 'qa_desktop_apt3c_blueprint.png');
+    await page.screenshot({ path: aptBlueprintShot });
+    report.screenshots.push(path.relative(REPO_ROOT, aptBlueprintShot));
+
+    // Stage 07: Cutaway Walls + Kitchen & Bath Fittings
+    await page.locator('.apt3c-stage-grid button').nth(6).click();
+    await page.locator('#interior-3c').getByRole('button', { name: 'Cutaway' }).click();
+    await page.waitForTimeout(750);
+    const aptCutawayShot = path.join(QA_OUT_DIR, 'qa_desktop_apt3c_cutaway.png');
+    await page.screenshot({ path: aptCutawayShot });
+    report.screenshots.push(path.relative(REPO_ROOT, aptCutawayShot));
+
+    // Stage 10: Complete Furnished Residence + Room Selection Inspection
+    await page.locator('.apt3c-stage-grid button').nth(9).click();
+    await page.locator('#interior-3c').getByRole('button', { name: 'Full Walls' }).click();
+    await page.locator('.apt3c-room-pills button', { hasText: 'Living & Dining' }).click();
+    await page.waitForTimeout(1050);
+    const roomReadout = await page.locator('.apt3c-room-readout').textContent();
+    assert.ok(
+      roomReadout?.includes("13'3\"") && roomReadout?.includes('4030 x 7255'),
+      `Living room readout missing verified dimensions: ${roomReadout}`,
+    );
+    const aptCompleteShot = path.join(QA_OUT_DIR, 'qa_desktop_apt3c_complete.png');
+    await page.screenshot({ path: aptCompleteShot });
+    report.screenshots.push(path.relative(REPO_ROOT, aptCompleteShot));
+
+    // Empty Apartment Mode + Section Plane Clipping + Top-Down View
+    await page.locator('#interior-3c').getByRole('button', { name: 'Top Plan' }).click();
+    await page.locator('#interior-3c').getByRole('button', { name: 'Empty Apt' }).click();
+    await page.locator('.toggle-pill').click();
+    await page.waitForTimeout(950);
+    const aptSectionEmptyShot = path.join(QA_OUT_DIR, 'qa_desktop_apt3c_section_empty.png');
+    await page.screenshot({ path: aptSectionEmptyShot });
+    report.screenshots.push(path.relative(REPO_ROOT, aptSectionEmptyShot));
+
+    // Reversible Bidirectional Scroll inside #interior-3c
+    const intScroll = await page.evaluate(() => {
+      const el = document.getElementById('interior-3c');
+      const top = window.scrollY + (el?.getBoundingClientRect().top ?? 0);
+      const track = Math.max(1, (el?.offsetHeight ?? 4000) - window.innerHeight);
+      return { top, track };
+    });
+    await page.evaluate((y) => window.scrollTo(0, y), Math.round(intScroll.top + intScroll.track * 0.96));
+    await page.waitForTimeout(350);
+    const fwdHeading = await page.locator('#interior-3c-heading').textContent();
+    assert.ok(fwdHeading?.includes('Cinematic Residence Orbit'), `Expected Stage 10 after forward scroll, got ${fwdHeading}`);
+
+    await page.evaluate((y) => window.scrollTo(0, y), Math.round(intScroll.top + intScroll.track * 0.16));
+    await page.waitForTimeout(350);
+    const revHeading = await page.locator('#interior-3c-heading').textContent();
+    assert.ok(
+      revHeading?.includes('Architectural Linework') || revHeading?.includes('Rooms & Dimensions'),
+      `Expected Stage 2/3 after reverse scroll, got ${revHeading}`,
+    );
+    report.checks.push({
+      name: 'type3c_blueprint_to_reality_and_reversible_scroll',
+      status: 'passed',
+    });
+    console.log('[browser_qa] Type 3C Desktop QA complete.');
+
     await desktopCtx.close();
 
     // 2. Mobile responsive check
+    console.log('[browser_qa] Running mobile 390x844 QA...');
     const mobileCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const mobilePage = await mobileCtx.newPage();
     await mobilePage.goto(baseUrl, { waitUntil: 'networkidle' });
-    await mobilePage.waitForSelector('canvas');
+    await mobilePage.waitForSelector('.stage canvas');
     await mobilePage.waitForTimeout(900);
 
     const overflowStage1 = await mobilePage.evaluate(
@@ -347,6 +420,17 @@ async function runQA() {
     const mobileShot = path.join(QA_OUT_DIR, 'qa_mobile.png');
     await mobilePage.screenshot({ path: mobileShot });
     report.screenshots.push(path.relative(REPO_ROOT, mobileShot));
+
+    await mobilePage.locator('#interior-3c').scrollIntoViewIfNeeded();
+    await mobilePage.waitForTimeout(850);
+    const overflowAptMobile = await mobilePage.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    assert.equal(overflowAptMobile, false, 'Mobile Type 3C Interior has horizontal overflow');
+    const mobileAptShot = path.join(QA_OUT_DIR, 'qa_mobile_apt3c.png');
+    await mobilePage.screenshot({ path: mobileAptShot });
+    report.screenshots.push(path.relative(REPO_ROOT, mobileAptShot));
+
     report.checks.push({ name: 'mobile_responsive_layout', status: 'passed' });
     await mobileCtx.close();
 
@@ -365,6 +449,12 @@ async function runQA() {
     const fallbackShot = path.join(QA_OUT_DIR, 'qa_nowebgl_fallback.png');
     await fallbackPage.screenshot({ path: fallbackShot });
     report.screenshots.push(path.relative(REPO_ROOT, fallbackShot));
+
+    await fallbackPage.locator('[data-testid="apt3c-fallback"]').scrollIntoViewIfNeeded();
+    await fallbackPage.waitForTimeout(300);
+    const fallbackAptShot = path.join(QA_OUT_DIR, 'qa_nowebgl_apt3c.png');
+    await fallbackPage.screenshot({ path: fallbackAptShot });
+    report.screenshots.push(path.relative(REPO_ROOT, fallbackAptShot));
     report.checks.push({ name: 'reduced_motion_and_webgl_fallback', status: 'passed' });
     await fallbackCtx.close();
 

@@ -6,6 +6,12 @@ import amenitiesData from '../data/amenities.json';
 import sourcesData from '../data/sources.json';
 import geoContextData from '../data/geo-context.json';
 import descentPathData from '../data/descent-path.json';
+import apartment3cData from '../data/apartment-3c-blueprint.json';
+import {
+  INTERIOR_STAGES,
+  stageFromBuildProgress,
+  useApartmentStore,
+} from '../store/useApartmentStore';
 import {
   computeFloorLateralExtraction,
   computeFloorVerticalPosition,
@@ -188,5 +194,58 @@ describe('Elevate Zustand state store', () => {
     expect(st.cameraMode).toBe('extracted');
     expect(st.floorExtracted).toBe(true);
     expect(st.activeStage).toBe(7);
+  });
+
+  it('validates shared Type 3C blueprint coordinates and 10-stage reversible store controls', () => {
+    expect(apartment3cData.meta.id).toBe('3C');
+    expect(apartment3cData.meta.superSqft).toBe(2595);
+    expect(apartment3cData.meta.carpetSqft).toBe(1432);
+    expect(apartment3cData.meta.balconySqft).toBe(303);
+    expect(apartment3cData.rooms).toHaveLength(16);
+    expect(apartment3cData.walls).toHaveLength(35);
+    expect(apartment3cData.columns).toHaveLength(15);
+    expect(apartment3cData.furniture).toHaveLength(44);
+
+    // Every furniture/fitting piece stays inside its assigned room bounding box
+    const roomById = new Map(apartment3cData.rooms.map((r) => [r.id, r]));
+    for (const item of apartment3cData.furniture) {
+      const rm = roomById.get(item.roomId);
+      expect(rm).toBeDefined();
+      const [cx, cz] = item.centerXZ;
+      const [x0, z0, x1, z1] = rm!.boundsXZ;
+      expect(cx).toBeGreaterThanOrEqual(x0 - 0.16);
+      expect(cx).toBeLessThanOrEqual(x1 + 0.16);
+      expect(cz).toBeGreaterThanOrEqual(z0 - 0.16);
+      expect(cz).toBeLessThanOrEqual(z1 + 0.16);
+    }
+
+    expect(INTERIOR_STAGES).toHaveLength(10);
+    expect(stageFromBuildProgress(0.0)).toBe(1);
+    expect(stageFromBuildProgress(0.15)).toBe(2);
+    expect(stageFromBuildProgress(0.28)).toBe(3);
+    expect(stageFromBuildProgress(0.40)).toBe(4);
+    expect(stageFromBuildProgress(0.98)).toBe(10);
+
+    const aptStore = useApartmentStore.getState();
+    aptStore.setWallMode('cutaway');
+    aptStore.setEmptyMode(true);
+    aptStore.setSectionEnabled(true);
+    aptStore.setSectionAxis('x');
+    aptStore.setSelectedRoomId('living_dining');
+
+    const snap = useApartmentStore.getState();
+    expect(snap.wallMode).toBe('cutaway');
+    expect(snap.emptyMode).toBe(true);
+    expect(snap.sectionEnabled).toBe(true);
+    expect(snap.sectionAxis).toBe('x');
+    expect(snap.selectedRoomId).toBe('living_dining');
+    expect(snap.cameraPreset).toBe('room');
+
+    snap.resetInteriorView();
+    const afterReset = useApartmentStore.getState();
+    expect(afterReset.wallMode).toBe('all');
+    expect(afterReset.emptyMode).toBe(false);
+    expect(afterReset.sectionEnabled).toBe(false);
+    expect(afterReset.selectedRoomId).toBeNull();
   });
 });

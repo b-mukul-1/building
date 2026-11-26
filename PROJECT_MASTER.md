@@ -91,6 +91,7 @@ elevate-starter/
 - `npm run pipeline:blender:verify` — Verify headless Blender CLI, engines, and glTF export
 - `npm run pipeline:blender` — Generate `.blend`, export raw `.glb`, and render 6 Cycles architectural views
 - `npm run pipeline:blender:geo` — Generate multiscale Gurugram city & Sector 59 `.blend`/`.glb` and render 7 Cycles descent reference views
+- `npm run pipeline:blender:apartment` — Generate Type 3C `.blend`/`.glb` and render 4 Cycles interior views (`apt3c_01..04.png`)
 - `npm run pipeline:optimize` — Compress raw GLBs with `gltf-transform` + Draco and sync to `public/assets/models/`
 - `npm run pipeline:video` — Transcode renders into H.264 MP4, VP9 WebM, and WebP poster via FFmpeg
 - `npm run pipeline:manifest` — Regenerate `ASSET_MANIFEST.json` with current SHA-256 digests

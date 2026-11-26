@@ -1,0 +1,2614 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "id": "3C",
+    "name": "3 BHK + Lounge",
+    "superSqft": 2595,
+    "superSqm": 241.08,
+    "carpetSqft": 1432,
+    "carpetSqm": 133.03,
+    "balconySqft": 303,
+    "balconySqm": 28.13,
+    "floorToFloorM": 3.35,
+    "slabThicknessM": 0.22,
+    "clearHeightM": 3.13,
+    "externalWallThicknessM": 0.2,
+    "internalWallThicknessM": 0.1,
+    "originOffsetRawXZ": [
+      1.6,
+      6.45
+    ],
+    "boundsM": {
+      "minX": -7.35,
+      "maxX": 7.275,
+      "minZ": -6.5,
+      "maxZ": 6.625,
+      "widthM": 14.625,
+      "depthM": 13.125
+    },
+    "provenance": "Room areas & linear dimensions reconciled from Brochure p.29 & HRERA Drawings A-32 / A-40; AAC wall thicknesses (200mm/100mm) & railing height (1200mm) from HRERA REP-I.",
+    "unresolved": [
+      "Exact structural RC column sizes & door leaf swing dimensions pending Phase I GFC working drawings",
+      "Interior wall finishes (Bottochino marble, laminated oak bedrooms, modular cabinetry, furniture & decor staging) are illustrative per Brochure p.29 & p.31 rather than contractual Agreement for Sale deliverables"
+    ]
+  },
+  "rooms": [
+    {
+      "id": "living_dining",
+      "name": "Living & Dining",
+      "category": "living",
+      "boundsRawXZ": [
+        0.0,
+        1.8,
+        4.03,
+        9.055
+      ],
+      "boundsXZ": [
+        -1.6,
+        -4.65,
+        2.43,
+        2.605
+      ],
+      "polygonXZ": [
+        [
+          -1.6,
+          -4.65
+        ],
+        [
+          2.43,
+          -4.65
+        ],
+        [
+          2.43,
+          2.605
+        ],
+        [
+          -1.6,
+          2.605
+        ]
+      ],
+      "centerXZ": [
+        0.415,
+        -1.022
+      ],
+      "widthM": 4.03,
+      "depthM": 7.255,
+      "areaSqm": 29.24,
+      "imperial": "13'3\" x 23'9\"",
+      "metricMm": "4030 x 7255",
+      "dimensionSource": "HRERA A-32/A-40",
+      "floorMaterial": "marble"
+    },
+    {
+      "id": "lounge",
+      "name": "Family Lounge / Study",
+      "category": "living",
+      "boundsRawXZ": [
+        4.13,
+        1.8,
+        7.0,
+        4.25
+      ],
+      "boundsXZ": [
+        2.53,
+        -4.65,
+        5.4,
+        -2.2
+      ],
+      "polygonXZ": [
+        [
+          2.53,
+          -4.65
+        ],
+        [
+          5.4,
+          -4.65
+        ],
+        [
+          5.4,
+          -2.2
+        ],
+        [
+          2.53,
+          -2.2
+        ]
+      ],
+      "centerXZ": [
+        3.965,
+        -3.425
+      ],
+      "widthM": 2.87,
+      "depthM": 2.45,
+      "areaSqm": 7.03,
+      "imperial": "9'5\" x 8'0\"",
+      "metricMm": "2870 x 2450 (E)",
+      "dimensionSource": "HRERA A-40",
+      "floorMaterial": "marble"
+    },
+    {
+      "id": "master_bedroom",
+      "name": "Master Bedroom",
+      "category": "bedroom",
+      "boundsRawXZ": [
+        -4.05,
+        0.2,
+        -0.4,
+        5.2
+      ],
+      "boundsXZ": [
+        -5.65,
+        -6.25,
+        -2.0,
+        -1.25
+      ],
+      "polygonXZ": [
+        [
+          -5.65,
+          -6.25
+        ],
+        [
+          -2.0,
+          -6.25
+        ],
+        [
+          -2.0,
+          -1.25
+        ],
+        [
+          -5.65,
+          -1.25
+        ]
+      ],
+      "centerXZ": [
+        -3.825,
+        -3.75
+      ],
+      "widthM": 3.65,
+      "depthM": 5.0,
+      "areaSqm": 18.25,
+      "imperial": "12'0\" x 16'5\"",
+      "metricMm": "3650 x 5000",
+      "dimensionSource": "HRERA A-32/A-40",
+      "floorMaterial": "wood_laminate"
+    },
+    {
+      "id": "master_closet",
+      "name": "Master Closet",
+      "category": "circulation",
+      "boundsRawXZ": [
+        -1.87,
+        5.3,
+        -0.16,
+        8.15
+      ],
+      "boundsXZ": [
+        -3.47,
+        -1.15,
+        -1.76,
+        1.7
+      ],
+      "polygonXZ": [
+        [
+          -3.47,
+          -1.15
+        ],
+        [
+          -1.76,
+          -1.15
+        ],
+        [
+          -1.76,
+          1.7
+        ],
+        [
+          -3.47,
+          1.7
+        ]
+      ],
+      "centerXZ": [
+        -2.615,
+        0.275
+      ],
+      "widthM": 1.71,
+      "depthM": 2.85,
+      "areaSqm": 4.87,
+      "imperial": "5'7\" x 9'4\"",
+      "metricMm": "1710 x 2850",
+      "dimensionSource": "HRERA A-32/A-40",
+      "floorMaterial": "wood_laminate"
+    },
+    {
+      "id": "master_toilet",
+      "name": "Master Toilet",
+      "category": "bath",
+      "boundsRawXZ": [
+        -3.96,
+        5.3,
+        -1.97,
+        8.05
+      ],
+      "boundsXZ": [
+        -5.56,
+        -1.15,
+        -3.57,
+        1.6
+      ],
+      "polygonXZ": [
+        [
+          -5.56,
+          -1.15
+        ],
+        [
+          -3.57,
+          -1.15
+        ],
+        [
+          -3.57,
+          1.6
+        ],
+        [
+          -5.56,
+          1.6
+        ]
+      ],
+      "centerXZ": [
+        -4.565,
+        0.225
+      ],
+      "widthM": 1.99,
+      "depthM": 2.75,
+      "areaSqm": 5.47,
+      "imperial": "6'6\" x 9'0\"",
+      "metricMm": "1990 x 2750",
+      "dimensionSource": "HRERA A-32/A-40",
+      "floorMaterial": "anti_skid_tile"
+    },
+    {
+      "id": "bedroom_2",
+      "name": "Bedroom 2",
+      "category": "bedroom",
+      "boundsRawXZ": [
+        4.18,
+        4.35,
+        8.775,
+        7.75
+      ],
+      "boundsXZ": [
+        2.58,
+        -2.1,
+        7.175,
+        1.3
+      ],
+      "polygonXZ": [
+        [
+          2.58,
+          -2.1
+        ],
+        [
+          7.175,
+          -2.1
+        ],
+        [
+          7.175,
+          1.3
+        ],
+        [
+          2.58,
+          1.3
+        ]
+      ],
+      "centerXZ": [
+        4.877,
+        -0.4
+      ],
+      "widthM": 4.595,
+      "depthM": 3.4,
+      "areaSqm": 15.62,
+      "imperial": "15'1\" x 11'2\"",
+      "metricMm": "4595 x 3400",
+      "dimensionSource": "HRERA A-32/A-40",
+      "floorMaterial": "wood_laminate"
+    },
+    {
+      "id": "bedroom_2_toilet",
+      "name": "Bedroom 2 Toilet",
+      "category": "bath",
+      "boundsRawXZ": [
+        7.2,
+        7.85,
+        8.725,
+        10.325
+      ],
+      "boundsXZ": [
+        5.6,
+        1.4,
+        7.125,
+        3.875
+      ],
+      "polygonXZ": [
+        [
+          5.6,
+          1.4
+        ],
+        [
+          7.125,
+          1.4
+        ],
+        [
+          7.125,
+          3.875
+        ],
+        [
+          5.6,
+          3.875
+        ]
+      ],
+      "centerXZ": [
+        6.363,
+        2.637
+      ],
+      "widthM": 1.525,
+      "depthM": 2.475,
+      "areaSqm": 3.77,
+      "imperial": "5'0\" x 8'1\"",
+      "metricMm": "1525 x 2475",
+      "dimensionSource": "HRERA A-32/A-40",
+      "floorMaterial": "anti_skid_tile"
+    },
+    {
+      "id": "bedroom_3",
+      "name": "Bedroom 3",
+      "category": "bedroom",
+      "boundsRawXZ": [
+        1.5,
+        9.175,
+        5.5,
+        12.6
+      ],
+      "boundsXZ": [
+        -0.1,
+        2.725,
+        3.9,
+        6.15
+      ],
+      "polygonXZ": [
+        [
+          -0.1,
+          2.725
+        ],
+        [
+          3.9,
+          2.725
+        ],
+        [
+          3.9,
+          6.15
+        ],
+        [
+          -0.1,
+          6.15
+        ]
+      ],
+      "centerXZ": [
+        1.9,
+        4.437
+      ],
+      "widthM": 4.0,
+      "depthM": 3.425,
+      "areaSqm": 13.7,
+      "imperial": "13'1\" x 11'3\"",
+      "metricMm": "4000 x 3425",
+      "dimensionSource": "HRERA A-32/A-40",
+      "floorMaterial": "wood_laminate"
+    },
+    {
+      "id": "bedroom_3_toilet",
+      "name": "Bedroom 3 Toilet",
+      "category": "bath",
+      "boundsRawXZ": [
+        5.6,
+        7.85,
+        7.1,
+        10.325
+      ],
+      "boundsXZ": [
+        4.0,
+        1.4,
+        5.5,
+        3.875
+      ],
+      "polygonXZ": [
+        [
+          4.0,
+          1.4
+        ],
+        [
+          5.5,
+          1.4
+        ],
+        [
+          5.5,
+          3.875
+        ],
+        [
+          4.0,
+          3.875
+        ]
+      ],
+      "centerXZ": [
+        4.75,
+        2.637
+      ],
+      "widthM": 1.5,
+      "depthM": 2.475,
+      "areaSqm": 3.71,
+      "imperial": "4'11\" x 8'1\"",
+      "metricMm": "1500 x 2475",
+      "dimensionSource": "HRERA A-32/A-40",
+      "floorMaterial": "anti_skid_tile"
+    },
+    {
+      "id": "powder_room",
+      "name": "Powder Room",
+      "category": "bath",
+      "boundsRawXZ": [
+        -1.2,
+        10.875,
+        -0.1,
+        12.975
+      ],
+      "boundsXZ": [
+        -2.8,
+        4.425,
+        -1.7,
+        6.525
+      ],
+      "polygonXZ": [
+        [
+          -2.8,
+          4.425
+        ],
+        [
+          -1.7,
+          4.425
+        ],
+        [
+          -1.7,
+          6.525
+        ],
+        [
+          -2.8,
+          6.525
+        ]
+      ],
+      "centerXZ": [
+        -2.25,
+        5.475
+      ],
+      "widthM": 1.1,
+      "depthM": 2.1,
+      "areaSqm": 2.31,
+      "imperial": "3'7\" x 6'11\"",
+      "metricMm": "1100 x 2100",
+      "dimensionSource": "HRERA A-32/A-40",
+      "floorMaterial": "anti_skid_tile"
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "category": "service",
+      "boundsRawXZ": [
+        -4.4,
+        8.25,
+        -0.1,
+        10.775
+      ],
+      "boundsXZ": [
+        -6.0,
+        1.8,
+        -1.7,
+        4.325
+      ],
+      "polygonXZ": [
+        [
+          -6.0,
+          1.8
+        ],
+        [
+          -1.7,
+          1.8
+        ],
+        [
+          -1.7,
+          4.325
+        ],
+        [
+          -6.0,
+          4.325
+        ]
+      ],
+      "centerXZ": [
+        -3.85,
+        3.062
+      ],
+      "widthM": 4.3,
+      "depthM": 2.525,
+      "areaSqm": 10.86,
+      "imperial": "14'1\" x 8'4\"",
+      "metricMm": "4300 x 2525",
+      "dimensionSource": "HRERA A-32/A-40",
+      "floorMaterial": "vitrified_tile"
+    },
+    {
+      "id": "utility",
+      "name": "Utility",
+      "category": "service",
+      "boundsRawXZ": [
+        -4.3,
+        10.875,
+        -2.4,
+        12.975
+      ],
+      "boundsXZ": [
+        -5.9,
+        4.425,
+        -4.0,
+        6.525
+      ],
+      "polygonXZ": [
+        [
+          -5.9,
+          4.425
+        ],
+        [
+          -4.0,
+          4.425
+        ],
+        [
+          -4.0,
+          6.525
+        ],
+        [
+          -5.9,
+          6.525
+        ]
+      ],
+      "centerXZ": [
+        -4.95,
+        5.475
+      ],
+      "widthM": 1.9,
+      "depthM": 2.1,
+      "areaSqm": 3.99,
+      "imperial": "6'3\" x 6'11\"",
+      "metricMm": "1900 x 2100",
+      "dimensionSource": "HRERA A-32/A-40",
+      "floorMaterial": "vitrified_tile"
+    },
+    {
+      "id": "utility_wc",
+      "name": "Utility WC",
+      "category": "bath",
+      "boundsRawXZ": [
+        -2.3,
+        11.375,
+        -1.3,
+        12.975
+      ],
+      "boundsXZ": [
+        -3.9,
+        4.925,
+        -2.9,
+        6.525
+      ],
+      "polygonXZ": [
+        [
+          -3.9,
+          4.925
+        ],
+        [
+          -2.9,
+          4.925
+        ],
+        [
+          -2.9,
+          6.525
+        ],
+        [
+          -3.9,
+          6.525
+        ]
+      ],
+      "centerXZ": [
+        -3.4,
+        5.725
+      ],
+      "widthM": 1.0,
+      "depthM": 1.6,
+      "areaSqm": 1.6,
+      "imperial": "3'3\" x 5'3\"",
+      "metricMm": "1000 x 1600",
+      "dimensionSource": "HRERA A-32/A-40",
+      "floorMaterial": "anti_skid_tile"
+    },
+    {
+      "id": "foyer",
+      "name": "Foyer",
+      "category": "circulation",
+      "boundsRawXZ": [
+        0.0,
+        9.055,
+        1.4,
+        12.6
+      ],
+      "boundsXZ": [
+        -1.6,
+        2.605,
+        -0.2,
+        6.15
+      ],
+      "polygonXZ": [
+        [
+          -1.6,
+          2.605
+        ],
+        [
+          -0.2,
+          2.605
+        ],
+        [
+          -0.2,
+          6.15
+        ],
+        [
+          -1.6,
+          6.15
+        ]
+      ],
+      "centerXZ": [
+        -0.9,
+        4.378
+      ],
+      "widthM": 1.4,
+      "depthM": 3.545,
+      "areaSqm": 4.96,
+      "imperial": "4'7\" wide",
+      "metricMm": "1400 wide",
+      "dimensionSource": "HRERA A-32/A-40",
+      "floorMaterial": "marble"
+    },
+    {
+      "id": "balcony_main",
+      "name": "Balcony (L-shaped)",
+      "category": "balcony",
+      "boundsRawXZ": [
+        -0.3,
+        0.0,
+        7.0,
+        1.8
+      ],
+      "boundsXZ": [
+        -1.9,
+        -6.45,
+        5.4,
+        -4.65
+      ],
+      "polygonXZ": [
+        [
+          -1.9,
+          -6.45
+        ],
+        [
+          5.4,
+          -6.45
+        ],
+        [
+          5.4,
+          -4.65
+        ],
+        [
+          -1.9,
+          -4.65
+        ]
+      ],
+      "centerXZ": [
+        1.75,
+        -5.55
+      ],
+      "widthM": 7.3,
+      "depthM": 1.8,
+      "areaSqm": 13.14,
+      "imperial": "5'11\" wide",
+      "metricMm": "1800 wide",
+      "dimensionSource": "Brochure & HRERA A-01",
+      "floorMaterial": "timber_deck"
+    },
+    {
+      "id": "utility_balcony",
+      "name": "Utility Balcony",
+      "category": "balcony",
+      "boundsRawXZ": [
+        -5.7,
+        8.25,
+        -4.4,
+        12.975
+      ],
+      "boundsXZ": [
+        -7.3,
+        1.8,
+        -6.0,
+        6.525
+      ],
+      "polygonXZ": [
+        [
+          -7.3,
+          1.8
+        ],
+        [
+          -6.0,
+          1.8
+        ],
+        [
+          -6.0,
+          6.525
+        ],
+        [
+          -7.3,
+          6.525
+        ]
+      ],
+      "centerXZ": [
+        -6.65,
+        4.163
+      ],
+      "widthM": 1.3,
+      "depthM": 4.725,
+      "areaSqm": 6.14,
+      "imperial": "4'3\" wide",
+      "metricMm": "1300 wide",
+      "dimensionSource": "Brochure & HRERA A-32/A-40",
+      "floorMaterial": "anti_skid_tile"
+    }
+  ],
+  "columns": [
+    {
+      "id": "COL_01",
+      "centerXZ": [
+        -5.75,
+        -6.35
+      ],
+      "sizeM": [
+        0.45,
+        3.13,
+        0.45
+      ]
+    },
+    {
+      "id": "COL_02",
+      "centerXZ": [
+        -1.9,
+        -6.35
+      ],
+      "sizeM": [
+        0.45,
+        3.13,
+        0.45
+      ]
+    },
+    {
+      "id": "COL_03",
+      "centerXZ": [
+        -1.9,
+        -4.65
+      ],
+      "sizeM": [
+        0.45,
+        3.13,
+        0.45
+      ]
+    },
+    {
+      "id": "COL_04",
+      "centerXZ": [
+        2.48,
+        -4.65
+      ],
+      "sizeM": [
+        0.45,
+        3.13,
+        0.45
+      ]
+    },
+    {
+      "id": "COL_05",
+      "centerXZ": [
+        5.4,
+        -4.65
+      ],
+      "sizeM": [
+        0.45,
+        3.13,
+        0.45
+      ]
+    },
+    {
+      "id": "COL_06",
+      "centerXZ": [
+        5.4,
+        -2.15
+      ],
+      "sizeM": [
+        0.45,
+        3.13,
+        0.45
+      ]
+    },
+    {
+      "id": "COL_07",
+      "centerXZ": [
+        7.2,
+        -2.15
+      ],
+      "sizeM": [
+        0.45,
+        3.13,
+        0.45
+      ]
+    },
+    {
+      "id": "COL_08",
+      "centerXZ": [
+        7.2,
+        1.35
+      ],
+      "sizeM": [
+        0.45,
+        3.13,
+        0.45
+      ]
+    },
+    {
+      "id": "COL_09",
+      "centerXZ": [
+        7.2,
+        3.9
+      ],
+      "sizeM": [
+        0.45,
+        3.13,
+        0.45
+      ]
+    },
+    {
+      "id": "COL_10",
+      "centerXZ": [
+        3.95,
+        6.2
+      ],
+      "sizeM": [
+        0.45,
+        3.13,
+        0.45
+      ]
+    },
+    {
+      "id": "COL_11",
+      "centerXZ": [
+        -0.15,
+        6.2
+      ],
+      "sizeM": [
+        0.45,
+        3.13,
+        0.45
+      ]
+    },
+    {
+      "id": "COL_12",
+      "centerXZ": [
+        -1.65,
+        6.2
+      ],
+      "sizeM": [
+        0.45,
+        3.13,
+        0.45
+      ]
+    },
+    {
+      "id": "COL_13",
+      "centerXZ": [
+        -6.05,
+        6.55
+      ],
+      "sizeM": [
+        0.45,
+        3.13,
+        0.45
+      ]
+    },
+    {
+      "id": "COL_14",
+      "centerXZ": [
+        -6.05,
+        1.7
+      ],
+      "sizeM": [
+        0.45,
+        3.13,
+        0.45
+      ]
+    },
+    {
+      "id": "COL_15",
+      "centerXZ": [
+        -5.7,
+        -1.2
+      ],
+      "sizeM": [
+        0.45,
+        3.13,
+        0.45
+      ]
+    }
+  ],
+  "walls": [
+    {
+      "id": "W_EXT_MASTER_N",
+      "p1": [
+        -5.75,
+        -6.35
+      ],
+      "p2": [
+        -1.9,
+        -6.35
+      ],
+      "lengthM": 3.85,
+      "thicknessM": 0.2,
+      "heightM": 3.13,
+      "kind": "external",
+      "openings": [
+        {
+          "id": "OP_MB_WIN_N",
+          "type": "window",
+          "u0": 0.7,
+          "u1": 3.05,
+          "sillM": 0.45,
+          "headM": 2.6
+        }
+      ]
+    },
+    {
+      "id": "W_EXT_MASTER_W",
+      "p1": [
+        -5.75,
+        -6.35
+      ],
+      "p2": [
+        -5.75,
+        -1.2
+      ],
+      "lengthM": 5.15,
+      "thicknessM": 0.2,
+      "heightM": 3.13,
+      "kind": "external",
+      "openings": [
+        {
+          "id": "OP_MB_WIN_W",
+          "type": "window",
+          "u0": 0.9,
+          "u1": 2.65,
+          "sillM": 0.85,
+          "headM": 2.6
+        }
+      ]
+    },
+    {
+      "id": "W_EXT_MASTER_E",
+      "p1": [
+        -1.9,
+        -6.35
+      ],
+      "p2": [
+        -1.9,
+        -4.65
+      ],
+      "lengthM": 1.7,
+      "thicknessM": 0.2,
+      "heightM": 3.13,
+      "kind": "external",
+      "openings": [
+        {
+          "id": "OP_MB_SLIDER",
+          "type": "slider",
+          "u0": 0.2,
+          "u1": 1.45,
+          "sillM": 0.0,
+          "headM": 2.6
+        }
+      ]
+    },
+    {
+      "id": "W_EXT_MTOIL_W",
+      "p1": [
+        -5.66,
+        -1.2
+      ],
+      "p2": [
+        -5.66,
+        1.7
+      ],
+      "lengthM": 2.9,
+      "thicknessM": 0.2,
+      "heightM": 3.13,
+      "kind": "external",
+      "openings": [
+        {
+          "id": "OP_MT_VENT",
+          "type": "window",
+          "u0": 0.85,
+          "u1": 1.95,
+          "sillM": 1.45,
+          "headM": 2.55
+        }
+      ]
+    },
+    {
+      "id": "W_EXT_KITCH_STEP",
+      "p1": [
+        -6.1,
+        1.7
+      ],
+      "p2": [
+        -5.66,
+        1.7
+      ],
+      "lengthM": 0.44,
+      "thicknessM": 0.2,
+      "heightM": 3.13,
+      "kind": "external",
+      "openings": []
+    },
+    {
+      "id": "W_EXT_KITCH_W",
+      "p1": [
+        -6.1,
+        1.7
+      ],
+      "p2": [
+        -6.1,
+        6.625
+      ],
+      "lengthM": 4.925,
+      "thicknessM": 0.2,
+      "heightM": 3.13,
+      "kind": "external",
+      "openings": [
+        {
+          "id": "OP_KI_DOOR_UB",
+          "type": "door",
+          "u0": 0.4,
+          "u1": 1.35,
+          "sillM": 0.0,
+          "headM": 2.3
+        },
+        {
+          "id": "OP_UT_DOOR_UB",
+          "type": "door",
+          "u0": 3.1,
+          "u1": 4.0,
+          "sillM": 0.0,
+          "headM": 2.3
+        }
+      ]
+    },
+    {
+      "id": "W_EXT_LIV_N",
+      "p1": [
+        -1.9,
+        -4.65
+      ],
+      "p2": [
+        5.45,
+        -4.65
+      ],
+      "lengthM": 7.35,
+      "thicknessM": 0.2,
+      "heightM": 3.13,
+      "kind": "external",
+      "openings": [
+        {
+          "id": "OP_LIV_SLIDER",
+          "type": "slider",
+          "u0": 0.7,
+          "u1": 3.7,
+          "sillM": 0.0,
+          "headM": 2.6
+        },
+        {
+          "id": "OP_LNG_SLIDER",
+          "type": "slider",
+          "u0": 4.65,
+          "u1": 6.85,
+          "sillM": 0.0,
+          "headM": 2.6
+        }
+      ]
+    },
+    {
+      "id": "W_EXT_LNG_E",
+      "p1": [
+        5.45,
+        -4.65
+      ],
+      "p2": [
+        5.45,
+        -2.15
+      ],
+      "lengthM": 2.5,
+      "thicknessM": 0.2,
+      "heightM": 3.13,
+      "kind": "external",
+      "openings": [
+        {
+          "id": "OP_LNG_WIN_E",
+          "type": "window",
+          "u0": 0.4,
+          "u1": 2.0,
+          "sillM": 0.45,
+          "headM": 2.6
+        }
+      ]
+    },
+    {
+      "id": "W_EXT_BED2_NSTEP",
+      "p1": [
+        5.45,
+        -2.15
+      ],
+      "p2": [
+        7.275,
+        -2.15
+      ],
+      "lengthM": 1.825,
+      "thicknessM": 0.2,
+      "heightM": 3.13,
+      "kind": "external",
+      "openings": [
+        {
+          "id": "OP_B2_WIN_N",
+          "type": "window",
+          "u0": 0.35,
+          "u1": 1.45,
+          "sillM": 0.55,
+          "headM": 2.6
+        }
+      ]
+    },
+    {
+      "id": "W_EXT_BED2_E",
+      "p1": [
+        7.275,
+        -2.15
+      ],
+      "p2": [
+        7.275,
+        3.975
+      ],
+      "lengthM": 6.125,
+      "thicknessM": 0.2,
+      "heightM": 3.13,
+      "kind": "external",
+      "openings": [
+        {
+          "id": "OP_B2_WIN_E",
+          "type": "window",
+          "u0": 4.2,
+          "u1": 5.55,
+          "sillM": 1.4,
+          "headM": 2.55
+        }
+      ]
+    },
+    {
+      "id": "W_EXT_TOIL_S",
+      "p1": [
+        3.95,
+        3.975
+      ],
+      "p2": [
+        7.275,
+        3.975
+      ],
+      "lengthM": 3.325,
+      "thicknessM": 0.2,
+      "heightM": 3.13,
+      "kind": "external",
+      "openings": [
+        {
+          "id": "OP_B3T_VENT",
+          "type": "window",
+          "u0": 0.45,
+          "u1": 1.35,
+          "sillM": 1.4,
+          "headM": 2.55
+        }
+      ]
+    },
+    {
+      "id": "W_EXT_BED3_E",
+      "p1": [
+        3.95,
+        3.975
+      ],
+      "p2": [
+        3.95,
+        6.25
+      ],
+      "lengthM": 2.275,
+      "thicknessM": 0.2,
+      "heightM": 3.13,
+      "kind": "external",
+      "openings": [
+        {
+          "id": "OP_B3_WIN_E",
+          "type": "window",
+          "u0": 0.45,
+          "u1": 1.85,
+          "sillM": 0.55,
+          "headM": 2.6
+        }
+      ]
+    },
+    {
+      "id": "W_EXT_BED3_S",
+      "p1": [
+        -0.15,
+        6.25
+      ],
+      "p2": [
+        3.95,
+        6.25
+      ],
+      "lengthM": 4.1,
+      "thicknessM": 0.2,
+      "heightM": 3.13,
+      "kind": "external",
+      "openings": [
+        {
+          "id": "OP_B3_WIN_S",
+          "type": "window",
+          "u0": 0.85,
+          "u1": 3.15,
+          "sillM": 0.55,
+          "headM": 2.6
+        }
+      ]
+    },
+    {
+      "id": "W_EXT_ENTRY_S",
+      "p1": [
+        -1.65,
+        6.25
+      ],
+      "p2": [
+        -0.15,
+        6.25
+      ],
+      "lengthM": 1.5,
+      "thicknessM": 0.2,
+      "heightM": 3.13,
+      "kind": "external",
+      "openings": [
+        {
+          "id": "OP_MAIN_ENTRY",
+          "type": "door",
+          "u0": 0.2,
+          "u1": 1.3,
+          "sillM": 0.0,
+          "headM": 2.4
+        }
+      ]
+    },
+    {
+      "id": "W_EXT_UTIL_S",
+      "p1": [
+        -6.1,
+        6.625
+      ],
+      "p2": [
+        -1.65,
+        6.625
+      ],
+      "lengthM": 4.45,
+      "thicknessM": 0.2,
+      "heightM": 3.13,
+      "kind": "external",
+      "openings": [
+        {
+          "id": "OP_PWD_VENT",
+          "type": "window",
+          "u0": 3.6,
+          "u1": 4.2,
+          "sillM": 1.45,
+          "headM": 2.55
+        }
+      ]
+    },
+    {
+      "id": "W_BAL_MAIN_N",
+      "p1": [
+        -1.95,
+        -6.5
+      ],
+      "p2": [
+        5.45,
+        -6.5
+      ],
+      "lengthM": 7.4,
+      "thicknessM": 0.14,
+      "heightM": 1.2,
+      "kind": "parapet",
+      "openings": []
+    },
+    {
+      "id": "W_BAL_MAIN_E",
+      "p1": [
+        5.45,
+        -6.5
+      ],
+      "p2": [
+        5.45,
+        -4.65
+      ],
+      "lengthM": 1.85,
+      "thicknessM": 0.14,
+      "heightM": 1.2,
+      "kind": "parapet",
+      "openings": []
+    },
+    {
+      "id": "W_BAL_UTIL_N",
+      "p1": [
+        -7.35,
+        1.75
+      ],
+      "p2": [
+        -6.1,
+        1.75
+      ],
+      "lengthM": 1.25,
+      "thicknessM": 0.14,
+      "heightM": 1.2,
+      "kind": "parapet",
+      "openings": []
+    },
+    {
+      "id": "W_BAL_UTIL_W",
+      "p1": [
+        -7.35,
+        1.75
+      ],
+      "p2": [
+        -7.35,
+        6.6
+      ],
+      "lengthM": 4.85,
+      "thicknessM": 0.14,
+      "heightM": 1.2,
+      "kind": "parapet",
+      "openings": []
+    },
+    {
+      "id": "W_BAL_UTIL_S",
+      "p1": [
+        -7.35,
+        6.6
+      ],
+      "p2": [
+        -6.1,
+        6.6
+      ],
+      "lengthM": 1.25,
+      "thicknessM": 0.14,
+      "heightM": 1.2,
+      "kind": "parapet",
+      "openings": []
+    },
+    {
+      "id": "W_INT_LIV_W",
+      "p1": [
+        -1.65,
+        -4.65
+      ],
+      "p2": [
+        -1.65,
+        6.25
+      ],
+      "lengthM": 10.9,
+      "thicknessM": 0.1,
+      "heightM": 3.13,
+      "kind": "internal",
+      "openings": [
+        {
+          "id": "OP_M_ENTRY_IN",
+          "type": "door",
+          "u0": 2.85,
+          "u1": 3.85,
+          "sillM": 0.0,
+          "headM": 2.3
+        },
+        {
+          "id": "OP_KITCH_ARCH",
+          "type": "arched_opening",
+          "u0": 7.05,
+          "u1": 8.7,
+          "sillM": 0.0,
+          "headM": 2.5
+        },
+        {
+          "id": "OP_PWD_DOOR",
+          "type": "door",
+          "u0": 9.45,
+          "u1": 10.25,
+          "sillM": 0.0,
+          "headM": 2.25
+        }
+      ]
+    },
+    {
+      "id": "W_INT_MB_CL",
+      "p1": [
+        -5.66,
+        -1.2
+      ],
+      "p2": [
+        -1.65,
+        -1.2
+      ],
+      "lengthM": 4.01,
+      "thicknessM": 0.1,
+      "heightM": 3.13,
+      "kind": "internal",
+      "openings": [
+        {
+          "id": "OP_MB_TO_CL",
+          "type": "door",
+          "u0": 2.35,
+          "u1": 3.25,
+          "sillM": 0.0,
+          "headM": 2.3
+        }
+      ]
+    },
+    {
+      "id": "W_INT_MT_CL",
+      "p1": [
+        -3.52,
+        -1.2
+      ],
+      "p2": [
+        -3.52,
+        1.7
+      ],
+      "lengthM": 2.9,
+      "thicknessM": 0.1,
+      "heightM": 3.13,
+      "kind": "internal",
+      "openings": [
+        {
+          "id": "OP_CL_TO_MT",
+          "type": "door",
+          "u0": 1.65,
+          "u1": 2.5,
+          "sillM": 0.0,
+          "headM": 2.25
+        }
+      ]
+    },
+    {
+      "id": "W_INT_KITCH_N",
+      "p1": [
+        -5.66,
+        1.7
+      ],
+      "p2": [
+        -1.65,
+        1.7
+      ],
+      "lengthM": 4.01,
+      "thicknessM": 0.1,
+      "heightM": 3.13,
+      "kind": "internal",
+      "openings": []
+    },
+    {
+      "id": "W_INT_KITCH_S",
+      "p1": [
+        -6.1,
+        4.375
+      ],
+      "p2": [
+        -1.65,
+        4.375
+      ],
+      "lengthM": 4.45,
+      "thicknessM": 0.1,
+      "heightM": 3.13,
+      "kind": "internal",
+      "openings": [
+        {
+          "id": "OP_KI_TO_UT",
+          "type": "door",
+          "u0": 0.65,
+          "u1": 1.5,
+          "sillM": 0.0,
+          "headM": 2.25
+        }
+      ]
+    },
+    {
+      "id": "W_INT_PWD_W",
+      "p1": [
+        -2.85,
+        4.375
+      ],
+      "p2": [
+        -2.85,
+        6.625
+      ],
+      "lengthM": 2.25,
+      "thicknessM": 0.1,
+      "heightM": 3.13,
+      "kind": "internal",
+      "openings": []
+    },
+    {
+      "id": "W_INT_UT_WC",
+      "p1": [
+        -3.95,
+        4.375
+      ],
+      "p2": [
+        -3.95,
+        6.625
+      ],
+      "lengthM": 2.25,
+      "thicknessM": 0.1,
+      "heightM": 3.13,
+      "kind": "internal",
+      "openings": [
+        {
+          "id": "OP_UT_TO_WC",
+          "type": "door",
+          "u0": 0.9,
+          "u1": 1.65,
+          "sillM": 0.0,
+          "headM": 2.2
+        }
+      ]
+    },
+    {
+      "id": "W_INT_WC_N",
+      "p1": [
+        -3.95,
+        4.875
+      ],
+      "p2": [
+        -2.85,
+        4.875
+      ],
+      "lengthM": 1.1,
+      "thicknessM": 0.1,
+      "heightM": 3.13,
+      "kind": "internal",
+      "openings": []
+    },
+    {
+      "id": "W_INT_LIV_E",
+      "p1": [
+        2.48,
+        -4.65
+      ],
+      "p2": [
+        2.48,
+        2.67
+      ],
+      "lengthM": 7.32,
+      "thicknessM": 0.1,
+      "heightM": 3.13,
+      "kind": "internal",
+      "openings": [
+        {
+          "id": "OP_LIV_TO_LNG",
+          "type": "arched_opening",
+          "u0": 0.25,
+          "u1": 2.2,
+          "sillM": 0.0,
+          "headM": 2.6
+        },
+        {
+          "id": "OP_LIV_TO_B2",
+          "type": "door",
+          "u0": 3.0,
+          "u1": 3.95,
+          "sillM": 0.0,
+          "headM": 2.3
+        }
+      ]
+    },
+    {
+      "id": "W_INT_LNG_B2",
+      "p1": [
+        2.48,
+        -2.15
+      ],
+      "p2": [
+        5.45,
+        -2.15
+      ],
+      "lengthM": 2.97,
+      "thicknessM": 0.1,
+      "heightM": 3.13,
+      "kind": "internal",
+      "openings": []
+    },
+    {
+      "id": "W_INT_FOY_E",
+      "p1": [
+        -0.15,
+        2.67
+      ],
+      "p2": [
+        -0.15,
+        6.25
+      ],
+      "lengthM": 3.58,
+      "thicknessM": 0.1,
+      "heightM": 3.13,
+      "kind": "internal",
+      "openings": [
+        {
+          "id": "OP_FOY_TO_B3",
+          "type": "door",
+          "u0": 0.3,
+          "u1": 1.25,
+          "sillM": 0.0,
+          "headM": 2.3
+        }
+      ]
+    },
+    {
+      "id": "W_INT_B3_N",
+      "p1": [
+        -0.15,
+        2.67
+      ],
+      "p2": [
+        3.95,
+        2.67
+      ],
+      "lengthM": 4.1,
+      "thicknessM": 0.1,
+      "heightM": 3.13,
+      "kind": "internal",
+      "openings": []
+    },
+    {
+      "id": "W_INT_B2_S",
+      "p1": [
+        2.48,
+        1.35
+      ],
+      "p2": [
+        7.275,
+        1.35
+      ],
+      "lengthM": 4.795,
+      "thicknessM": 0.1,
+      "heightM": 3.13,
+      "kind": "internal",
+      "openings": [
+        {
+          "id": "OP_B2_TO_T2",
+          "type": "door",
+          "u0": 3.45,
+          "u1": 4.25,
+          "sillM": 0.0,
+          "headM": 2.25
+        }
+      ]
+    },
+    {
+      "id": "W_INT_TOIL_B3",
+      "p1": [
+        3.95,
+        1.35
+      ],
+      "p2": [
+        3.95,
+        3.975
+      ],
+      "lengthM": 2.625,
+      "thicknessM": 0.1,
+      "heightM": 3.13,
+      "kind": "internal",
+      "openings": [
+        {
+          "id": "OP_B3_TO_T3",
+          "type": "door",
+          "u0": 1.5,
+          "u1": 2.3,
+          "sillM": 0.0,
+          "headM": 2.25
+        }
+      ]
+    },
+    {
+      "id": "W_INT_TOIL_DIV",
+      "p1": [
+        5.55,
+        1.35
+      ],
+      "p2": [
+        5.55,
+        3.975
+      ],
+      "lengthM": 2.625,
+      "thicknessM": 0.1,
+      "heightM": 3.13,
+      "kind": "internal",
+      "openings": []
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "DIM_LIVING",
+      "p1": [
+        -1.6,
+        -4.1
+      ],
+      "p2": [
+        2.43,
+        -4.1
+      ],
+      "labelImperial": "13'3\" × 23'9\"",
+      "labelMetric": "4030 × 7255 mm",
+      "roomId": "living_dining"
+    },
+    {
+      "id": "DIM_LOUNGE",
+      "p1": [
+        2.53,
+        -4.1
+      ],
+      "p2": [
+        5.4,
+        -4.1
+      ],
+      "labelImperial": "9'5\" × 8'0\"",
+      "labelMetric": "2870 × 2450 mm",
+      "roomId": "lounge"
+    },
+    {
+      "id": "DIM_MASTER",
+      "p1": [
+        -5.65,
+        -5.8
+      ],
+      "p2": [
+        -2.0,
+        -5.8
+      ],
+      "labelImperial": "12'0\" × 16'5\"",
+      "labelMetric": "3650 × 5000 mm",
+      "roomId": "master_bedroom"
+    },
+    {
+      "id": "DIM_BED2",
+      "p1": [
+        2.58,
+        -1.6
+      ],
+      "p2": [
+        7.175,
+        -1.6
+      ],
+      "labelImperial": "15'1\" × 11'2\"",
+      "labelMetric": "4595 × 3400 mm",
+      "roomId": "bedroom_2"
+    },
+    {
+      "id": "DIM_BED3",
+      "p1": [
+        -0.1,
+        5.65
+      ],
+      "p2": [
+        3.9,
+        5.65
+      ],
+      "labelImperial": "13'1\" × 11'3\"",
+      "labelMetric": "4000 × 3425 mm",
+      "roomId": "bedroom_3"
+    },
+    {
+      "id": "DIM_KITCHEN",
+      "p1": [
+        -6.0,
+        2.25
+      ],
+      "p2": [
+        -1.7,
+        2.25
+      ],
+      "labelImperial": "14'1\" × 8'4\"",
+      "labelMetric": "4300 × 2525 mm",
+      "roomId": "kitchen"
+    },
+    {
+      "id": "DIM_BALCONY",
+      "p1": [
+        0.4,
+        -6.45
+      ],
+      "p2": [
+        0.4,
+        -4.65
+      ],
+      "labelImperial": "5'11\" wide",
+      "labelMetric": "1800 mm",
+      "roomId": "balcony_main"
+    }
+  ],
+  "furniture": [
+    {
+      "id": "FX_KITCHEN_MAIN",
+      "roomId": "kitchen",
+      "kind": "kitchen_counter",
+      "label": "North Sink & Prep Counter",
+      "centerXZ": [
+        -3.55,
+        2.17
+      ],
+      "sizeM": [
+        3.1,
+        0.9,
+        0.65
+      ],
+      "rotDeg": 0,
+      "stageGroup": "fittings"
+    },
+    {
+      "id": "FX_KITCHEN_RET",
+      "roomId": "kitchen",
+      "kind": "kitchen_counter",
+      "label": "South Hob Cooking Counter",
+      "centerXZ": [
+        -3.7,
+        3.97
+      ],
+      "sizeM": [
+        2.75,
+        0.9,
+        0.65
+      ],
+      "rotDeg": 0,
+      "stageGroup": "fittings"
+    },
+    {
+      "id": "FX_KITCHEN_HOB",
+      "roomId": "kitchen",
+      "kind": "kitchen_hob",
+      "label": "4-Burner Hob & Chimney Hood",
+      "centerXZ": [
+        -3.7,
+        3.97
+      ],
+      "sizeM": [
+        0.85,
+        1.15,
+        0.52
+      ],
+      "rotDeg": 0,
+      "stageGroup": "fittings"
+    },
+    {
+      "id": "FX_KITCHEN_FRIDGE",
+      "roomId": "kitchen",
+      "kind": "appliance_tall",
+      "label": "Double-Door Refrigerator",
+      "centerXZ": [
+        -5.62,
+        3.85
+      ],
+      "sizeM": [
+        0.78,
+        1.95,
+        0.7
+      ],
+      "rotDeg": 0,
+      "stageGroup": "fittings"
+    },
+    {
+      "id": "FX_MT_VANITY",
+      "roomId": "master_toilet",
+      "kind": "vanity_basin",
+      "label": "Master Vanity & Marble Counter",
+      "centerXZ": [
+        -4.15,
+        -0.7
+      ],
+      "sizeM": [
+        1.15,
+        0.85,
+        0.56
+      ],
+      "rotDeg": 0,
+      "stageGroup": "fittings"
+    },
+    {
+      "id": "FX_MT_WC",
+      "roomId": "master_toilet",
+      "kind": "wc_pan",
+      "label": "Wall-Hung WC",
+      "centerXZ": [
+        -5.15,
+        -0.25
+      ],
+      "sizeM": [
+        0.54,
+        0.44,
+        0.42
+      ],
+      "rotDeg": 90,
+      "stageGroup": "fittings"
+    },
+    {
+      "id": "FX_MT_SHOWER",
+      "roomId": "master_toilet",
+      "kind": "shower_glass",
+      "label": "Glass Shower Enclosure",
+      "centerXZ": [
+        -4.65,
+        1.05
+      ],
+      "sizeM": [
+        1.55,
+        2.2,
+        0.95
+      ],
+      "rotDeg": 0,
+      "stageGroup": "fittings"
+    },
+    {
+      "id": "FX_B2T_VANITY",
+      "roomId": "bedroom_2_toilet",
+      "kind": "vanity_basin",
+      "label": "Vanity Counter",
+      "centerXZ": [
+        6.2,
+        1.75
+      ],
+      "sizeM": [
+        0.95,
+        0.85,
+        0.5
+      ],
+      "rotDeg": 0,
+      "stageGroup": "fittings"
+    },
+    {
+      "id": "FX_B2T_WC",
+      "roomId": "bedroom_2_toilet",
+      "kind": "wc_pan",
+      "label": "Wall-Hung WC",
+      "centerXZ": [
+        6.65,
+        2.65
+      ],
+      "sizeM": [
+        0.52,
+        0.44,
+        0.42
+      ],
+      "rotDeg": -90,
+      "stageGroup": "fittings"
+    },
+    {
+      "id": "FX_B2T_SHOWER",
+      "roomId": "bedroom_2_toilet",
+      "kind": "shower_glass",
+      "label": "Shower Cubicle",
+      "centerXZ": [
+        6.35,
+        3.4
+      ],
+      "sizeM": [
+        1.35,
+        2.2,
+        0.85
+      ],
+      "rotDeg": 0,
+      "stageGroup": "fittings"
+    },
+    {
+      "id": "FX_B3T_VANITY",
+      "roomId": "bedroom_3_toilet",
+      "kind": "vanity_basin",
+      "label": "Vanity Counter",
+      "centerXZ": [
+        4.65,
+        1.75
+      ],
+      "sizeM": [
+        0.95,
+        0.85,
+        0.5
+      ],
+      "rotDeg": 0,
+      "stageGroup": "fittings"
+    },
+    {
+      "id": "FX_B3T_WC",
+      "roomId": "bedroom_3_toilet",
+      "kind": "wc_pan",
+      "label": "Wall-Hung WC",
+      "centerXZ": [
+        4.35,
+        2.65
+      ],
+      "sizeM": [
+        0.52,
+        0.44,
+        0.42
+      ],
+      "rotDeg": 90,
+      "stageGroup": "fittings"
+    },
+    {
+      "id": "FX_B3T_SHOWER",
+      "roomId": "bedroom_3_toilet",
+      "kind": "shower_glass",
+      "label": "Shower Cubicle",
+      "centerXZ": [
+        4.75,
+        3.4
+      ],
+      "sizeM": [
+        1.35,
+        2.2,
+        0.85
+      ],
+      "rotDeg": 0,
+      "stageGroup": "fittings"
+    },
+    {
+      "id": "FX_PWD_VANITY",
+      "roomId": "powder_room",
+      "kind": "vanity_basin",
+      "label": "Powder Basin",
+      "centerXZ": [
+        -2.25,
+        4.95
+      ],
+      "sizeM": [
+        0.65,
+        0.85,
+        0.45
+      ],
+      "rotDeg": 0,
+      "stageGroup": "fittings"
+    },
+    {
+      "id": "FX_PWD_WC",
+      "roomId": "powder_room",
+      "kind": "wc_pan",
+      "label": "Powder WC",
+      "centerXZ": [
+        -2.25,
+        5.9
+      ],
+      "sizeM": [
+        0.44,
+        0.44,
+        0.55
+      ],
+      "rotDeg": 0,
+      "stageGroup": "fittings"
+    },
+    {
+      "id": "FX_UT_LAUNDRY",
+      "roomId": "utility",
+      "kind": "kitchen_counter",
+      "label": "Utility Sink & Washer",
+      "centerXZ": [
+        -4.95,
+        6.05
+      ],
+      "sizeM": [
+        1.65,
+        0.88,
+        0.65
+      ],
+      "rotDeg": 0,
+      "stageGroup": "fittings"
+    },
+    {
+      "id": "FN_LIV_RUG",
+      "roomId": "living_dining",
+      "kind": "rug",
+      "label": "Woven Wool Living Rug",
+      "centerXZ": [
+        0.25,
+        -2.85
+      ],
+      "sizeM": [
+        2.6,
+        0.03,
+        2.75
+      ],
+      "rotDeg": 0,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "FN_LIV_SOFA",
+      "roomId": "living_dining",
+      "kind": "sofa_l_shape",
+      "label": "L-Shaped Velvet Sectional",
+      "centerXZ": [
+        -0.58,
+        -2.9
+      ],
+      "sizeM": [
+        2.2,
+        0.82,
+        1.75
+      ],
+      "rotDeg": -90,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "FN_LIV_COFFEE",
+      "roomId": "living_dining",
+      "kind": "coffee_table",
+      "label": "Travertine Coffee Table",
+      "centerXZ": [
+        0.55,
+        -2.8
+      ],
+      "sizeM": [
+        0.75,
+        0.42,
+        1.15
+      ],
+      "rotDeg": 0,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "FN_LIV_TV",
+      "roomId": "living_dining",
+      "kind": "tv_console",
+      "label": "Walnut Media Unit & OLED",
+      "centerXZ": [
+        2.14,
+        -2.8
+      ],
+      "sizeM": [
+        2.1,
+        0.56,
+        0.45
+      ],
+      "rotDeg": 90,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "FN_DIN_TABLE",
+      "roomId": "living_dining",
+      "kind": "dining_table_6",
+      "label": "6-Seater Marble Dining Table",
+      "centerXZ": [
+        0.45,
+        0.3
+      ],
+      "sizeM": [
+        1.95,
+        0.76,
+        1.05
+      ],
+      "rotDeg": 0,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "FN_FOY_CONSOLE",
+      "roomId": "foyer",
+      "kind": "side_table",
+      "label": "Foyer Accent Console",
+      "centerXZ": [
+        -0.48,
+        4.4
+      ],
+      "sizeM": [
+        1.25,
+        0.82,
+        0.38
+      ],
+      "rotDeg": 90,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "FN_LNG_SOFA",
+      "roomId": "lounge",
+      "kind": "loveseat",
+      "label": "Lounge 2-Seater Sofa",
+      "centerXZ": [
+        3.95,
+        -2.77
+      ],
+      "sizeM": [
+        1.75,
+        0.82,
+        0.85
+      ],
+      "rotDeg": 180,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "FN_LNG_DESK",
+      "roomId": "lounge",
+      "kind": "side_table",
+      "label": "Study / Bar Credenza",
+      "centerXZ": [
+        4.98,
+        -3.5
+      ],
+      "sizeM": [
+        1.25,
+        0.76,
+        0.48
+      ],
+      "rotDeg": 90,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "FN_MB_RUG",
+      "roomId": "master_bedroom",
+      "kind": "rug",
+      "label": "Master Bedroom Area Rug",
+      "centerXZ": [
+        -3.62,
+        -3.6
+      ],
+      "sizeM": [
+        2.75,
+        0.03,
+        2.45
+      ],
+      "rotDeg": 0,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "FN_MB_BED",
+      "roomId": "master_bedroom",
+      "kind": "bed_king",
+      "label": "King Upholstered Bed & Nightstands",
+      "centerXZ": [
+        -3.12,
+        -3.6
+      ],
+      "sizeM": [
+        2.12,
+        1.12,
+        2.08
+      ],
+      "rotDeg": 90,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "FN_MB_WARD",
+      "roomId": "master_closet",
+      "kind": "wardrobe",
+      "label": "Walk-In Glass Wardrobe (Closet)",
+      "centerXZ": [
+        -2.02,
+        0.3
+      ],
+      "sizeM": [
+        2.35,
+        2.65,
+        0.58
+      ],
+      "rotDeg": 90,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "FN_MB_DRESS",
+      "roomId": "master_bedroom",
+      "kind": "tv_console",
+      "label": "Walnut Low Credenza & Display",
+      "centerXZ": [
+        -5.36,
+        -3.6
+      ],
+      "sizeM": [
+        1.65,
+        0.58,
+        0.45
+      ],
+      "rotDeg": -90,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "FN_B2_RUG",
+      "roomId": "bedroom_2",
+      "kind": "rug",
+      "label": "Bedroom 2 Rug",
+      "centerXZ": [
+        5.65,
+        -0.8
+      ],
+      "sizeM": [
+        2.4,
+        0.03,
+        2.05
+      ],
+      "rotDeg": 0,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "FN_B2_BED",
+      "roomId": "bedroom_2",
+      "kind": "bed_queen",
+      "label": "Queen Bed & Side Tables",
+      "centerXZ": [
+        6.12,
+        -0.8
+      ],
+      "sizeM": [
+        1.92,
+        1.08,
+        2.0
+      ],
+      "rotDeg": 90,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "FN_B2_WARD",
+      "roomId": "bedroom_2",
+      "kind": "wardrobe",
+      "label": "Recessed Wardrobe",
+      "centerXZ": [
+        3.75,
+        0.91
+      ],
+      "sizeM": [
+        1.95,
+        2.65,
+        0.6
+      ],
+      "rotDeg": 180,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "FN_B3_RUG",
+      "roomId": "bedroom_3",
+      "kind": "rug",
+      "label": "Bedroom 3 Rug",
+      "centerXZ": [
+        1.95,
+        4.2
+      ],
+      "sizeM": [
+        2.2,
+        0.03,
+        2.15
+      ],
+      "rotDeg": 0,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "FN_B3_BED",
+      "roomId": "bedroom_3",
+      "kind": "bed_queen",
+      "label": "Queen Bed & Side Tables",
+      "centerXZ": [
+        1.95,
+        3.83
+      ],
+      "sizeM": [
+        1.85,
+        1.08,
+        2.02
+      ],
+      "rotDeg": 0,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "FN_B3_WARD",
+      "roomId": "bedroom_3",
+      "kind": "wardrobe",
+      "label": "Built-in Wardrobe",
+      "centerXZ": [
+        0.25,
+        5.0
+      ],
+      "sizeM": [
+        1.85,
+        2.65,
+        0.58
+      ],
+      "rotDeg": -90,
+      "stageGroup": "furniture"
+    },
+    {
+      "id": "DC_BAL_CHAIR_1",
+      "roomId": "balcony_main",
+      "kind": "lounge_chair",
+      "label": "Balcony Rattan Lounge Chair",
+      "centerXZ": [
+        3.35,
+        -5.55
+      ],
+      "sizeM": [
+        0.82,
+        0.78,
+        0.82
+      ],
+      "rotDeg": 15,
+      "stageGroup": "decor"
+    },
+    {
+      "id": "DC_BAL_CHAIR_2",
+      "roomId": "balcony_main",
+      "kind": "lounge_chair",
+      "label": "Balcony Rattan Lounge Chair",
+      "centerXZ": [
+        4.55,
+        -5.55
+      ],
+      "sizeM": [
+        0.82,
+        0.78,
+        0.82
+      ],
+      "rotDeg": -15,
+      "stageGroup": "decor"
+    },
+    {
+      "id": "DC_BAL_TABLE",
+      "roomId": "balcony_main",
+      "kind": "coffee_table",
+      "label": "Outdoor Side Table",
+      "centerXZ": [
+        3.95,
+        -5.5
+      ],
+      "sizeM": [
+        0.5,
+        0.48,
+        0.5
+      ],
+      "rotDeg": 0,
+      "stageGroup": "decor"
+    },
+    {
+      "id": "DC_BAL_PLANT_1",
+      "roomId": "balcony_main",
+      "kind": "planter_palm",
+      "label": "Terrazzo Planter Palm",
+      "centerXZ": [
+        -1.05,
+        -5.9
+      ],
+      "sizeM": [
+        0.65,
+        1.75,
+        0.65
+      ],
+      "rotDeg": 0,
+      "stageGroup": "decor"
+    },
+    {
+      "id": "DC_BAL_PLANT_2",
+      "roomId": "balcony_main",
+      "kind": "planter_palm",
+      "label": "Terrazzo Planter Palm",
+      "centerXZ": [
+        4.95,
+        -6.0
+      ],
+      "sizeM": [
+        0.6,
+        1.65,
+        0.6
+      ],
+      "rotDeg": 0,
+      "stageGroup": "decor"
+    },
+    {
+      "id": "DC_LIV_CHAND",
+      "roomId": "living_dining",
+      "kind": "chandelier",
+      "label": "Warm Brass Linear Chandelier",
+      "centerXZ": [
+        0.5,
+        0.3
+      ],
+      "sizeM": [
+        1.45,
+        0.55,
+        0.36
+      ],
+      "rotDeg": 0,
+      "stageGroup": "decor"
+    },
+    {
+      "id": "DC_LIV_LAMP",
+      "roomId": "living_dining",
+      "kind": "floor_lamp",
+      "label": "Sculptural Brass Floor Lamp",
+      "centerXZ": [
+        -1.15,
+        -4.0
+      ],
+      "sizeM": [
+        0.42,
+        1.72,
+        0.42
+      ],
+      "rotDeg": 0,
+      "stageGroup": "decor"
+    },
+    {
+      "id": "DC_CURTAIN_LIV",
+      "roomId": "living_dining",
+      "kind": "curtain_drapes",
+      "label": "Sheer Linen Balcony Drapes",
+      "centerXZ": [
+        0.25,
+        -4.47
+      ],
+      "sizeM": [
+        3.1,
+        2.85,
+        0.22
+      ],
+      "rotDeg": 0,
+      "stageGroup": "decor"
+    },
+    {
+      "id": "DC_CURTAIN_LNG",
+      "roomId": "lounge",
+      "kind": "curtain_drapes",
+      "label": "Sheer Linen Lounge Drapes",
+      "centerXZ": [
+        4.05,
+        -4.47
+      ],
+      "sizeM": [
+        2.05,
+        2.85,
+        0.22
+      ],
+      "rotDeg": 0,
+      "stageGroup": "decor"
+    },
+    {
+      "id": "DC_CURTAIN_MB",
+      "roomId": "master_bedroom",
+      "kind": "curtain_drapes",
+      "label": "Master Suite Sheer Drapes",
+      "centerXZ": [
+        -3.85,
+        -6.13
+      ],
+      "sizeM": [
+        2.45,
+        2.85,
+        0.22
+      ],
+      "rotDeg": 0,
+      "stageGroup": "decor"
+    }
+  ]
+}

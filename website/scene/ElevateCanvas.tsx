@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { useElevateStore } from '../store/useElevateStore';
 import { WebGLFallback } from '../components/WebGLFallback';
@@ -23,6 +23,8 @@ export function detectWebGLSupport(): boolean {
 }
 
 export function ElevateCanvas() {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const [inView, setInView] = useState(true);
   const webglAvailable = useElevateStore((s) => s.webglAvailable);
   const setWebglAvailable = useElevateStore((s) => s.setWebglAvailable);
 
@@ -30,22 +32,38 @@ export function ElevateCanvas() {
     setWebglAvailable(detectWebGLSupport());
   }, [setWebglAvailable]);
 
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]) setInView(entries[0].isIntersecting);
+      },
+      { rootMargin: '400px 0px' },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   if (!webglAvailable) {
     return <WebGLFallback />;
   }
 
   return (
-    <Canvas
-      aria-label="Multiscale interactive 3D journey from Gurugram to Conscient Hines Elevate"
-      dpr={[1, 1.8]}
-      camera={{ fov: 38, near: 1.5, far: 18000, position: [-1120, 680, 1720] }}
-      gl={{ antialias: true, powerPreference: 'high-performance' }}
-    >
-      <LightingRig />
-      <GeoEnvironmentScene />
-      <MasterPlanScene />
-      <FloorUnitOverlays />
-      <CameraRig />
-    </Canvas>
+    <div ref={wrapRef} style={{ width: '100%', height: '100%' }}>
+      <Canvas
+        aria-label="Multiscale interactive 3D journey from Gurugram to Conscient Hines Elevate"
+        frameloop={inView ? 'always' : 'demand'}
+        dpr={[1, 1.6]}
+        camera={{ fov: 38, near: 1.5, far: 18000, position: [-1120, 680, 1720] }}
+        gl={{ antialias: true, powerPreference: 'high-performance' }}
+      >
+        <LightingRig />
+        <GeoEnvironmentScene />
+        <MasterPlanScene />
+        <FloorUnitOverlays />
+        <CameraRig />
+      </Canvas>
+    </div>
   );
 }

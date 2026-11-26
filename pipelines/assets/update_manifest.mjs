@@ -91,9 +91,21 @@ const descentRenderRecords = [
   fileRecord(`CYCLES-${id}`, `cinematic/renders/descent/${file}`, 'render_cycles', 'generated_demonstration', note),
 );
 
+const apartment3cAssets = [
+  ['APT3C-DATA', 'website/data/apartment-3c-blueprint.json', 'data', 'verified_source_ledger', 'Shared Type 3C metric coordinate dataset driving SVG blueprint & 3D interior pipeline'],
+  ['APT3C-BLEND', 'models/source/elevate_apartment_3c.blend', 'model_source', 'generated_demonstration', 'Procedural Blender Type 3C residence source file (9 animatable node groups)'],
+  ['APT3C-RAW-GLB', 'models/raw/elevate_apartment_3c.glb', 'model_raw', 'generated_demonstration', 'Raw Y-up GLB exported from apartment_builder.py'],
+  ['APT3C-OPT-GLB', 'models/optimized/elevate_apartment_3c.glb', 'model_optimized', 'generated_demonstration', 'Draco-compressed Type 3C interior GLB'],
+  ['APT3C-WEB-GLB', 'public/assets/models/elevate_apartment_3c.glb', 'web_model', 'active_web_asset', 'Runtime Type 3C apartment GLB served to R3F interior transformation engine'],
+  ['CYCLES-APT3C-01', 'cinematic/renders/apartment_3c/apt3c_01_top_plan.png', 'render_cycles', 'generated_demonstration', 'Cycles CPU Type 3C full top-down architectural plan verification'],
+  ['CYCLES-APT3C-02', 'cinematic/renders/apartment_3c/apt3c_02_living_balcony.png', 'render_cycles', 'generated_demonstration', 'Cycles CPU Type 3C Living Room looking out to North L-balcony'],
+  ['CYCLES-APT3C-03', 'cinematic/renders/apartment_3c/apt3c_03_master_suite.png', 'render_cycles', 'generated_demonstration', 'Cycles CPU Type 3C Master Bedroom suite with corner windows & bedside brass lamps'],
+  ['CYCLES-APT3C-04', 'cinematic/renders/apartment_3c/apt3c_04_kitchen_dining.png', 'render_cycles', 'generated_demonstration', 'Cycles CPU Type 3C Dining and Kitchen portal perspective'],
+].map(([id, relPath, cat, status, note]) => fileRecord(id, relPath, cat, status, note));
+
 const manifest = {
   project: 'Conscient × Hines Elevate, Sector 59, Gurugram (Independent Visualization Study)',
-  schemaVersion: '1.3.0',
+  schemaVersion: '1.4.0',
   generatedAt: new Date().toISOString(),
   provenanceNotice:
     'All spatial geometry generated in this session is procedural demonstration massing calibrated to HRERA A-01, A-32..A-45, OCs, historical brochure plates, OpenStreetMap Overpass, and Open-Meteo Copernicus DEM 90m. No official developer CAD/BIM, live inventory, or unverified flat numbers are included.',
@@ -116,6 +128,7 @@ const manifest = {
     ),
     ...viewRecords,
     ...descentRenderRecords,
+    ...apartment3cAssets,
     fileRecord(
       'SEQ-01-MP4',
       'cinematic/sequences/elevate_master_preview.mp4',
@@ -165,9 +178,9 @@ const manifest = {
     },
     {
       id: 'UNIT-3A/3B/3C/4',
-      status: 'dimensions_extracted_3d_interior_pending',
-      requirement: 'Verified Type 4 millimeter CAD sheet & interior finish sign-off',
-      currentFallback: 'Brochure + HRERA CAD room dimension tables & proportional area SVG',
+      status: 'type3c_blueprint_3d_active_rest_pending',
+      requirement: 'Verified Type 3A/3B/4 millwork CAD sheets & official finish specifications',
+      currentFallback: 'Type 3C procedural SVG+Blender+Three.js residence calibrated to Brochure p.29 & HRERA A-32/A-40; indicative interior finishes; Type 3A/3B/4 dimension tables',
     },
     {
       id: 'VIEW-01',

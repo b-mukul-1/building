@@ -160,3 +160,105 @@ export interface DescentPathData {
   stages: DescentStage[];
   curveWaypoints: DescentWaypoint[];
 }
+
+export type InteriorWallMode = 'all' | 'cutaway' | 'hidden';
+export type InteriorCameraPreset = 'cinematic' | 'top' | 'room';
+export type InteriorLightingPreset = 'daylight' | 'evening';
+
+export interface BlueprintRoom {
+  id: string;
+  name: string;
+  category: 'living' | 'bedroom' | 'bath' | 'service' | 'circulation' | 'balcony';
+  boundsRawXZ: [number, number, number, number];
+  boundsXZ: [number, number, number, number];
+  polygonXZ: [number, number][];
+  centerXZ: [number, number];
+  widthM: number;
+  depthM: number;
+  areaSqm: number;
+  imperial: string;
+  metricMm: string;
+  dimensionSource: string;
+  floorMaterial: 'marble' | 'wood_laminate' | 'vitrified_tile' | 'anti_skid_tile' | 'timber_deck';
+}
+
+export interface BlueprintWallOpening {
+  id: string;
+  type: 'door' | 'slider' | 'window' | 'arched_opening';
+  u0: number;
+  u1: number;
+  sillM: number;
+  headM: number;
+}
+
+export interface BlueprintWall {
+  id: string;
+  p1: [number, number];
+  p2: [number, number];
+  lengthM: number;
+  thicknessM: number;
+  heightM: number;
+  kind: 'external' | 'internal' | 'parapet';
+  openings: BlueprintWallOpening[];
+}
+
+export interface BlueprintColumn {
+  id: string;
+  centerXZ: [number, number];
+  sizeM: [number, number, number];
+}
+
+export interface BlueprintDimension {
+  id: string;
+  p1: [number, number];
+  p2: [number, number];
+  labelImperial: string;
+  labelMetric: string;
+  roomId: string;
+}
+
+export interface BlueprintFurnitureItem {
+  id: string;
+  roomId: string;
+  kind: string;
+  label: string;
+  centerXZ: [number, number];
+  sizeM: [number, number, number];
+  rotDeg: number;
+  stageGroup: 'fittings' | 'furniture' | 'decor';
+}
+
+export interface ApartmentBlueprintData {
+  schemaVersion: string;
+  meta: {
+    id: string;
+    name: string;
+    superSqft: number;
+    superSqm: number;
+    carpetSqft: number;
+    carpetSqm: number;
+    balconySqft: number;
+    balconySqm: number;
+    floorToFloorM: number;
+    slabThicknessM: number;
+    clearHeightM: number;
+    externalWallThicknessM: number;
+    internalWallThicknessM: number;
+    originOffsetRawXZ: [number, number];
+    boundsM: {
+      minX: number;
+      maxX: number;
+      minZ: number;
+      maxZ: number;
+      widthM: number;
+      depthM: number;
+    };
+    provenance: string;
+    unresolved: string[];
+  };
+  rooms: BlueprintRoom[];
+  columns: BlueprintColumn[];
+  walls: BlueprintWall[];
+  dimensions: BlueprintDimension[];
+  furniture: BlueprintFurnitureItem[];
+}

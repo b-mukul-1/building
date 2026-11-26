@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { StudioHeader } from './components/StudioHeader';
 import { ExploreStage } from './components/ExploreStage';
 import { BlueprintSection } from './components/BlueprintSection';
+import { Interior3CStage } from './components/Interior3CStage';
 import { SiteFooter } from './components/SiteFooter';
 import { useElevateStore } from './store/useElevateStore';
 
@@ -25,6 +26,7 @@ export function App() {
       <main id="start">
         <ExploreStage />
         <BlueprintSection />
+        <Interior3CStage />
       </main>
       <SiteFooter />
     </>
