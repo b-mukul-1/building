@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber';
 import { useElevateStore } from '../store/useElevateStore';
 import { WebGLFallback } from '../components/WebGLFallback';
 import { CameraRig } from './CameraRig';
+import { FloorUnitOverlays } from './FloorUnitOverlays';
 import { GeoEnvironmentScene } from './GeoEnvironmentScene';
 import { LightingRig, MasterPlanScene } from './MasterPlanScene';
 
@@ -43,6 +44,7 @@ export function ElevateCanvas() {
       <LightingRig />
       <GeoEnvironmentScene />
       <MasterPlanScene />
+      <FloorUnitOverlays />
       <CameraRig />
     </Canvas>
   );

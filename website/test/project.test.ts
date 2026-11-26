@@ -7,6 +7,11 @@ import sourcesData from '../data/sources.json';
 import geoContextData from '../data/geo-context.json';
 import descentPathData from '../data/descent-path.json';
 import {
+  computeFloorLateralExtraction,
+  computeFloorVerticalPosition,
+  getFloorUnitSlots,
+} from '../data/towerSlots';
+import {
   adaptiveLodForProgress,
   parseSceneFromSearch,
   serializeSceneToQuery,
@@ -152,5 +157,36 @@ describe('Elevate Zustand state store', () => {
     store.setModelLod('lightweight');
     store.setJourneyProgress(1.0);
     expect(useElevateStore.getState().modelLod).toBe('lightweight');
+  });
+
+  it('computes verified tower/floor wing slots, non-sinking disassembly, and URL extraction persistence', () => {
+    expect(getFloorUnitSlots('A', 0)).toHaveLength(0);
+    expect(getFloorUnitSlots('A', 12).map((s) => s.layoutId)).toEqual(['3B', '3C', '3C', '3A']);
+    expect(getFloorUnitSlots('A', 30).map((s) => s.layoutId)).toEqual(['3C', '3A']);
+    expect(getFloorUnitSlots('C', 15).map((s) => s.wingCode)).toEqual(['W', 'E']);
+    expect(getFloorUnitSlots('D', 33).map((s) => s.layoutId)).toEqual(['3C', '3B']);
+    expect(getFloorUnitSlots('D', 33)[0].provenanceLevel).toBe('verified_hrera_cad');
+
+    // Level 0 remains anchored on ground podium while upper slabs separate cleanly
+    expect(computeFloorVerticalPosition(0, 18, true, 1)).toBe(0);
+    expect(computeFloorVerticalPosition(19, 18, true, 1)).toBeGreaterThan(
+      computeFloorVerticalPosition(18, 18, true, 1) + 9,
+    );
+
+    const [extX, extZ] = computeFloorLateralExtraction('C', 15, 15, true, 1);
+    expect(extX).toBe(0);
+    expect(extZ).toBeCloseTo(24, 1);
+
+    useElevateStore
+      .getState()
+      .hydrateFromSearch('?tower=D&floor=32&spread=100&slot=1&cam=extracted&light=dusk&stage=explore');
+    const st = useElevateStore.getState();
+    expect(st.tower).toBe('D');
+    expect(st.floor).toBe(32);
+    expect(st.spread).toBe(1);
+    expect(st.slotIndex).toBe(1);
+    expect(st.cameraMode).toBe('extracted');
+    expect(st.floorExtracted).toBe(true);
+    expect(st.activeStage).toBe(7);
   });
 });

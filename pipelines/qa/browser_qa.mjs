@@ -176,7 +176,7 @@ async function runQA() {
       { timeout: 10000 },
     );
     await page.waitForSelector('.control-aside.control-aside-open');
-    await page.waitForTimeout(1100);
+    await page.waitForTimeout(900);
     report.checks.push({
       name: 'opening_descent_and_progressive_glb_loaded',
       status: 'passed',
@@ -187,7 +187,57 @@ async function runQA() {
     await page.screenshot({ path: desktopMasterShot });
     report.screenshots.push(path.relative(REPO_ROOT, desktopMasterShot));
 
-    // Verify Tower B -> level 33 -> Tower C clamps to 30
+    // Signature GSAP Disassembly + Overhead Perspective + Selectable Floor Units
+    await page.click('button[data-tower="B"]');
+    await setRangeValue(page, '#floor-range', 22);
+    await page.click('#extract-floor-btn');
+    await page.waitForFunction(
+      () =>
+        document.getElementById('stage-label')?.textContent?.includes('EXTRACTED') &&
+        document.getElementById('explode-output')?.textContent?.trim() === '100%',
+      null,
+      { timeout: 8000 },
+    );
+    await page.waitForTimeout(1050);
+
+    const extractedShot = path.join(QA_OUT_DIR, 'qa_desktop_extracted_overhead.png');
+    await page.screenshot({ path: extractedShot });
+    report.screenshots.push(path.relative(REPO_ROOT, extractedShot));
+
+    // Select an individual apartment wing on the extracted floor & confirm URL persistence across reload
+    await page.click('button[data-unit-btn="1"]');
+    await page.waitForTimeout(550);
+    const unitPressed = await page.locator('button[data-unit-btn="1"]').getAttribute('aria-pressed');
+    assert.equal(unitPressed, 'true', 'Selected wing button should set aria-pressed="true"');
+    const unitUrl = page.url();
+    assert.ok(
+      unitUrl.includes('tower=B') && unitUrl.includes('floor=22') && unitUrl.includes('slot=1'),
+      `URL should persist selection cleanly (got ${unitUrl})`,
+    );
+
+    const unitSelectedShot = path.join(QA_OUT_DIR, 'qa_desktop_unit_selected.png');
+    await page.screenshot({ path: unitSelectedShot });
+    report.screenshots.push(path.relative(REPO_ROOT, unitSelectedShot));
+
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForFunction(
+      () => document.getElementById('stage-label')?.textContent?.includes('EXTRACTED'),
+      null,
+      { timeout: 10000 },
+    );
+    assert.equal((await page.locator('#floor-output').textContent())?.trim(), '22');
+    report.checks.push({
+      name: 'signature_disassembly_unit_selection_and_url_reload',
+      status: 'passed',
+    });
+
+    // Rapid selection switching, keyboard shortcuts, and orbit camera interruption
+    await page.click('#reset-view');
+    await page.waitForTimeout(550);
+    await page.keyboard.press('d');
+    await page.keyboard.press('ArrowUp');
+    await page.click('button[data-tower="C"]');
+    await page.click('button[data-tower="E"]');
     await page.click('button[data-tower="B"]');
     await setRangeValue(page, '#floor-range', 33);
     const levelB = await page.locator('#floor-output').textContent();
@@ -196,7 +246,44 @@ async function runQA() {
     await page.click('button[data-tower="C"]');
     const levelC = await page.locator('#floor-output').textContent();
     assert.equal(levelC?.trim(), '30');
-    report.checks.push({ name: 'tower_switching_and_floor_clamping', status: 'passed' });
+
+    // Interactive orbit drag across 3D canvas + keyboard Escape cleanup
+    const canvasBox = await page.locator('canvas').boundingBox();
+    assert.ok(canvasBox, 'Canvas bounding box missing');
+    await page.mouse.move(canvasBox.x + canvasBox.width * 0.5, canvasBox.y + canvasBox.height * 0.5);
+    await page.mouse.down();
+    await page.mouse.move(
+      canvasBox.x + canvasBox.width * 0.65,
+      canvasBox.y + canvasBox.height * 0.45,
+      { steps: 8 },
+    );
+    await page.mouse.up();
+
+    // Forward & Reverse deterministic scroll check inside disassembly track
+    const scrollInfo = await page.evaluate(() => {
+      const sec = document.getElementById('explore');
+      const track = Math.max(1, (sec?.offsetHeight ?? 4000) - window.innerHeight + 58);
+      return { track };
+    });
+    await page.evaluate((y) => window.scrollTo(0, y), Math.round(scrollInfo.track * 0.96));
+    await page.waitForTimeout(350);
+    const scrolledSpread = parseInt(
+      (await page.locator('#explode-output').textContent()) ?? '0',
+      10,
+    );
+    assert.ok(scrolledSpread >= 70, `Forward scroll should drive disassembly (got ${scrolledSpread}%)`);
+
+    await page.evaluate((y) => window.scrollTo(0, y), Math.round(scrollInfo.track * 0.74));
+    await page.waitForTimeout(350);
+    const reversedSpread = parseInt(
+      (await page.locator('#explode-output').textContent()) ?? '100',
+      10,
+    );
+    assert.ok(reversedSpread <= 15, `Reverse scroll should reassemble floors (got ${reversedSpread}%)`);
+    report.checks.push({
+      name: 'rapid_switching_keyboard_orbit_and_bidirectional_scroll',
+      status: 'passed',
+    });
 
     // Switch back to Tower A, set disassembly 65%, switch to Dusk study & Focus Tower A
     await page.click('button[data-tower="A"]');

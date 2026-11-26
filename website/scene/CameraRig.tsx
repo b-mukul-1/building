@@ -4,8 +4,12 @@ import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
 import gsap from 'gsap';
+import {
+  computeFloorLateralExtraction,
+  computeFloorVerticalPosition,
+  getTowerExtractDirection,
+} from '../data/towerSlots';
 import { descentPathData, getTowerRecord, useElevateStore } from '../store/useElevateStore';
-import { floorElevationMeters } from './materials';
 
 function samplePiecewiseSpline(
   curve: THREE.CatmullRomCurve3,
@@ -33,11 +37,13 @@ function samplePiecewiseSpline(
 export function CameraRig() {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const tweenRef = useRef<gsap.core.Tween | null>(null);
+  const userInterruptedRef = useRef(false);
   const { camera, size } = useThree();
 
   const tower = useElevateStore((s) => s.tower);
   const floor = useElevateStore((s) => s.floor);
   const cameraMode = useElevateStore((s) => s.cameraMode);
+  const floorExtracted = useElevateStore((s) => s.floorExtracted);
   const reducedMotion = useElevateStore((s) => s.reducedMotion);
   const journeyProgress = useElevateStore((s) => s.journeyProgress);
   const resetCounter = useElevateStore((s) => s.resetCounter);
@@ -90,7 +96,6 @@ export function CameraRig() {
     samplePiecewiseSpline(camCurve, times, p, scratchCam);
     samplePiecewiseSpline(targetCurve, times, p, scratchTarget);
 
-    // Subtle courtyard wide-angle pull in Stage 6 (p ≈ 0.77..0.92)
     const stage6Factor = Math.max(0, 1 - Math.abs(p - 0.84) / 0.10);
     const targetFov = 38 + stage6Factor * 4;
     const persp = camera as THREE.PerspectiveCamera;
@@ -117,7 +122,12 @@ export function CameraRig() {
     }
   });
 
-  // Handoff to interactive OrbitControls + GSAP tower framing inside Stage 7 Explore
+  // Reset manual camera interruption flag on explicit mode/selection/reset changes
+  useEffect(() => {
+    userInterruptedRef.current = false;
+  }, [tower, floor, cameraMode, floorExtracted, resetCounter]);
+
+  // Handoff to interactive OrbitControls + GSAP framing for master / tower / extracted overhead
   useEffect(() => {
     const controls = controlsRef.current;
     if (!controls) return;
@@ -127,7 +137,6 @@ export function CameraRig() {
       return;
     }
 
-    const enteringExploreNow = !wasExploreRef.current;
     wasExploreRef.current = true;
     killActiveTween();
 
@@ -137,35 +146,59 @@ export function CameraRig() {
       persp.updateProjectionMatrix();
     }
 
+    if (userInterruptedRef.current) {
+      return;
+    }
+
     const isCompactViewport = size.width < 680;
-    const distanceScale = isCompactViewport ? 1.25 : 1;
+    const distanceScale = isCompactViewport ? 1.28 : 1;
+    const record = getTowerRecord(tower);
+    const [tx, tz] = record.schematicPosition;
+    const [dirX, , dirZ] = getTowerExtractDirection(tower);
 
     let nextPos: [number, number, number];
     let nextTarget: [number, number, number];
 
-    if (cameraMode === 'tower') {
-      const record = getTowerRecord(tower);
-      const [tx, tz] = record.schematicPosition;
-      const focusY = Math.max(18, floorElevationMeters(floor));
-      nextTarget = [tx, focusY * 0.68, tz];
+    if (cameraMode === 'extracted' && floor > 0) {
+      const spreadVal = Math.max(0.75, useElevateStore.getState().spread || 1);
+      const trayY = computeFloorVerticalPosition(floor, floor, true, spreadVal);
+      const [extX, extZ] = computeFloorLateralExtraction(
+        tower,
+        floor,
+        floor,
+        true,
+        spreadVal,
+      );
+      const trayCenterX = tx + extX;
+      const trayCenterY = trayY + 2.6;
+      const trayCenterZ = tz + extZ;
+
+      nextTarget = [trayCenterX, trayCenterY, trayCenterZ];
       nextPos = [
-        tx + 72 * distanceScale,
-        focusY * 0.78 + 42,
-        tz + 84 * distanceScale,
+        trayCenterX + dirX * 32 * distanceScale,
+        trayCenterY + 52 * distanceScale,
+        trayCenterZ + dirZ * 32 * distanceScale,
+      ];
+    } else if (cameraMode === 'tower') {
+      const currentSpread = useElevateStore.getState().spread;
+      const liveFloorY = computeFloorVerticalPosition(floor, floor, true, currentSpread);
+      const focusY = Math.max(36, liveFloorY);
+      nextTarget = [tx, Math.min(82, focusY * 0.72), tz];
+      nextPos = [
+        tx + dirX * 96 * distanceScale + (dirZ === 0 ? 64 : 0),
+        Math.max(64, focusY * 0.78 + 52),
+        tz + dirZ * 96 * distanceScale + (dirX === 0 ? 64 : 0),
       ];
     } else {
       nextTarget = [0, 44, 0];
       nextPos = [175 * distanceScale, 155 * distanceScale, 210 * distanceScale];
     }
 
-    if (reducedMotion || enteringExploreNow) {
-      // Smoothly glide right into canonical Explore viewpoint if entering Stage 7, or snap under reduced motion
-      if (reducedMotion) {
-        camera.position.set(...nextPos);
-        controls.target.set(...nextTarget);
-        controls.update();
-        return;
-      }
+    if (reducedMotion) {
+      camera.position.set(...nextPos);
+      controls.target.set(...nextTarget);
+      controls.update();
+      return;
     }
 
     const proxy = {
@@ -184,7 +217,7 @@ export function CameraRig() {
       tx: nextTarget[0],
       ty: nextTarget[1],
       tz: nextTarget[2],
-      duration: 0.9,
+      duration: cameraMode === 'extracted' ? 1.15 : 0.9,
       ease: 'power3.out',
       onUpdate: () => {
         camera.position.set(proxy.cx, proxy.cy, proxy.cz);
@@ -199,7 +232,7 @@ export function CameraRig() {
     return () => {
       killActiveTween();
     };
-  }, [isExplore, camera, cameraMode, floor, reducedMotion, resetCounter, size.width, tower]);
+  }, [isExplore, camera, cameraMode, floor, floorExtracted, reducedMotion, resetCounter, size.width, tower]);
 
   return (
     <OrbitControls
@@ -207,12 +240,15 @@ export function CameraRig() {
       makeDefault
       enabled={isExplore}
       enableDamping
-      dampingFactor={0.07}
+      dampingFactor={0.075}
       enablePan={false}
-      minDistance={55}
+      minDistance={28}
       maxDistance={460}
       maxPolarAngle={Math.PI * 0.48}
-      onStart={killActiveTween}
+      onStart={() => {
+        userInterruptedRef.current = true;
+        killActiveTween();
+      }}
     />
   );
 }

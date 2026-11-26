@@ -143,7 +143,7 @@ button.ghost:hover {
 }
 
 .experience {
-  height: 460vh;
+  height: 580vh;
   scroll-margin-top: 58px;
 }
 
@@ -460,6 +460,81 @@ input[type='range'] {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid var(--border-olive);
+}
+
+.floor-control-row {
+  margin-top: 10px;
+}
+
+.floor-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-btn {
+  padding: 5px 11px;
+  min-width: 34px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.step-btn:disabled,
+#extract-floor-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.extract-row {
+  margin-top: 10px;
+}
+
+.extract-row button {
+  width: 100%;
+  font-weight: 500;
+}
+
+.aside-units-box {
+  margin: 14px 0;
+  padding: 12px;
+  background: rgba(17, 26, 24, 0.56);
+  border: 1px solid var(--border-olive);
+}
+
+.aside-unit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.aside-unit-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 7px 9px;
+  background: transparent;
+  color: var(--ink-limestone);
+  border: 1px solid var(--border-champagne);
+  font-size: 11px;
+  text-align: left;
+}
+
+.aside-unit-grid button strong {
+  font-size: 12px;
+  color: inherit;
+}
+
+.aside-unit-grid button span {
+  font-size: 10.5px;
+  opacity: 0.85;
+}
+
+.aside-unit-grid button[aria-pressed='true'] {
+  background: var(--accent-champagne);
+  color: #17211e;
+  border-color: var(--accent-champagne);
 }
 
 .stage-hud {

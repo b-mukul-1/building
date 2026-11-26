@@ -58,3 +58,22 @@
 - Single persistent canvas viewport (`App.tsx`, `ExploreStage.tsx`, `StudioHeader.tsx`, `global.css`) driven by un-hijacked native scroll (`460vh` track) + `01–07` chapter rail + screen-space projected spatial badges (`GeoEnvironmentScene.tsx`) with zero Drei portal unmount errors.
 - Progressive multi-GLB loading (`City` `58 KB` + `Sector 59` `139 KB` + `Elevate` adaptive `lightweight -> medium -> detailed` via `useDeferredValue`) and required visible `© OpenStreetMap contributors (ODbL) · Copernicus DEM GLO-90` attribution.
 - Verified with `npm run typecheck`, `npm test` (`8/8` passed), `npm run build`, `npm run qa:browser` (`5/5` passed across desktop Stages 1/4/6/7, interactive floor/disassembly/dusk/blueprint, mobile `390×844`, reduced motion + `?webgl=0` fallback, `0` console/page/network errors), and visual screenshot audit.
+
+---
+
+## Session 5 — 2026-11-26 (Interactive Tower & Floor Exploration Engine, Signature Disassembly & Unit Overlay)
+
+### 1. Provenance-Strict Floor & Apartment Wing Mapping (`website/data/towerSlots.ts`)
+- Built unified slot geometry, lateral extraction vectors, and vertical separation functions across all 5 towers (`A..E`, `163` floors):
+  - **Tower C**: Symmetric Twin-Wing Type 4 bays (`W`, `E`), explicitly tagged `Verified Twin-Wing (OC + Brochure)`.
+  - **Towers D & E**: HRERA Phase II CAD (`A-32/A-34`, `A-40/A-41`) + Form `REP-I` reconciled mixes & tall West upper setback wings (`D: 32-33`, `E: 30-31`).
+  - **Towers A & B**: Key plan arrangement reconciled to Brochure p.27 & HRERA `A-01` setbacks (`A: 30-31`, `B: 32-33` East wing), explicitly labeled `Brochure Key Plan · 2018 CAD Pending`.
+  - Enforced zero live availability or fabricated flat unit IDs.
+
+### 2. Signature GSAP Disassembly & Interactive 3D Floor Units
+- **[disassemblyController.ts](file:///Users/mukulbhardwaj/Downloads/elevate-starter/website/scene/disassemblyController.ts)**: Interruptible GSAP timeline driving smooth vertical slab separation (anchoring Level 0 on the podium while opening a showcase gap around the active floor), sibling-floor/neighbor-tower opacity fade (`MasterPlanScene.tsx` cloned per-role material pools), warm champagne emissive floor illumination, smooth peripheral lateral extraction, and automatic overhead camera framing (`CameraRig.tsx`).
+- **[FloorUnitOverlays.tsx](file:///Users/mukulbhardwaj/Downloads/elevate-starter/website/scene/FloorUnitOverlays.tsx)**: Real-time interactive 3D apartment bays with raycast click/hover highlights synced to URL query state (`?tower=...&floor=...&spread=...&slot=...&cam=extracted&stage=explore`), screen-space wing labels (`#unit-pin-layer`), and unified room dimension inspection (`BlueprintSection.tsx`).
+
+### 3. Bidirectional Scroll, Keyboard Accessibility & Interruption Safety
+- Extended `.experience` (`580vh`) so `0% -> 74%` maps the 7-stage aerial descent and `74% -> 100%` deterministically scrubs floor disassembly (`spread 0% -> 100%`), supporting reverse scroll back down to `0%`, instant GSAP timeline cancellation on wheel/drag/slider input, `OrbitControls` touch/mouse drag interruption, synchronous URL state persistence across page reloads, and full keyboard navigation (`A–E`, `↑↓` levels, `Space` extract/collapse, `←→` wings, `Esc` reset).
+- **Checks:** `npm run typecheck`, `npm test` (`9/9` passed), `npm run build`, and extended `npm run qa:browser` (`6/6` passed including signature disassembly overhead framing, unit selection & reload URL persistence, rapid multi-tower switching, bidirectional scroll, mobile `390×844` responsiveness, and non-WebGL fallback with `0` console/page/network errors).

@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { getFloorUnitSlots } from '../data/towerSlots';
+import type { TowerId } from '../data/types';
 import {
   descentPathData,
   geoContextData,
@@ -9,7 +11,12 @@ import {
 } from '../store/useElevateStore';
 import { ElevateCanvas } from '../scene/ElevateCanvas';
 import { getActivePinsForStage } from '../scene/GeoEnvironmentScene';
-import { scrollWindowToProgress } from './StudioHeader';
+import {
+  cancelDisassemblyAnimation,
+  playCollapseSequence,
+  playExtractFloorSequence,
+} from '../scene/disassemblyController';
+import { DESCENT_END_SCROLL_FRAC, scrollWindowToProgress } from './StudioHeader';
 
 const STAGE_SHORT_NAMES = [
   'City',
@@ -29,6 +36,7 @@ export function ExploreStage() {
   const floor = useElevateStore((s) => s.floor);
   const spread = useElevateStore((s) => s.spread);
   const slotIndex = useElevateStore((s) => s.slotIndex);
+  const hoveredUnitIndex = useElevateStore((s) => s.hoveredUnitIndex);
   const cameraMode = useElevateStore((s) => s.cameraMode);
   const lightingMode = useElevateStore((s) => s.lightingMode);
   const modelLod = useElevateStore((s) => s.modelLod);
@@ -39,31 +47,71 @@ export function ExploreStage() {
   const cityLoaded = useElevateStore((s) => s.cityLoaded);
   const sector59Loaded = useElevateStore((s) => s.sector59Loaded);
   const webglAvailable = useElevateStore((s) => s.webglAvailable);
+  const floorExtracted = useElevateStore((s) => s.floorExtracted);
 
   const selectTower = useElevateStore((s) => s.selectTower);
   const setFloor = useElevateStore((s) => s.setFloor);
   const setSpread = useElevateStore((s) => s.setSpread);
+  const setSlotIndex = useElevateStore((s) => s.setSlotIndex);
+  const setHoveredUnitIndex = useElevateStore((s) => s.setHoveredUnitIndex);
   const setCameraMode = useElevateStore((s) => s.setCameraMode);
   const setLightingMode = useElevateStore((s) => s.setLightingMode);
   const setModelLod = useElevateStore((s) => s.setModelLod);
   const setJourneyProgress = useElevateStore((s) => s.setJourneyProgress);
-  const resetView = useElevateStore((s) => s.resetView);
 
   const towerRecord = getTowerRecord(selectedTower);
-  const isExplore = activeStage === 7 || journeyProgress >= 0.93 || !webglAvailable || reducedMotion;
+  const isExplore =
+    activeStage === 7 || journeyProgress >= 0.93 || !webglAvailable || reducedMotion;
   const stageMeta =
     descentPathData.stages.find((s) => s.stage === activeStage) ?? descentPathData.stages[0];
 
+  const floorSlots = useMemo(
+    () => getFloorUnitSlots(selectedTower, floor),
+    [selectedTower, floor],
+  );
+
+  // Bidirectional deterministic scroll handler:
+  // 0..DESCENT_END_SCROLL_FRAC -> 7-stage city descent (journeyProgress 0..1)
+  // DESCENT_END_SCROLL_FRAC..1 -> forward & reverse floor disassembly transform (spread 0..1)
   useEffect(() => {
+    let prevScrollY = window.scrollY;
+    const mountedAt = performance.now();
+
     const syncFromScroll = () => {
       if (reducedMotion || !webglAvailable || !sectionRef.current) return;
+      const curY = window.scrollY;
+      // Ignore browser automatic scroll-restoration firing right on reload without user delta
+      if (performance.now() - mountedAt < 250 && Math.abs(curY - prevScrollY) < 2) {
+        return;
+      }
+      if (Math.abs(curY - prevScrollY) < 1) return;
+      prevScrollY = curY;
+
       const rect = sectionRef.current.getBoundingClientRect();
       const denom = rect.height - window.innerHeight + 58;
       if (denom <= 40) return;
 
       const raw = (58 - rect.top) / denom;
-      const clamped = Math.max(0, Math.min(1, raw));
-      setJourneyProgress(clamped, window.innerWidth < 820);
+      const clampedScroll = Math.max(0, Math.min(1, raw));
+      const compact = window.innerWidth < 820;
+
+      if (clampedScroll <= DESCENT_END_SCROLL_FRAC) {
+        const nextJourney = Math.min(1, clampedScroll / DESCENT_END_SCROLL_FRAC);
+        setJourneyProgress(nextJourney, compact);
+        if (useElevateStore.getState().spread > 0) {
+          cancelDisassemblyAnimation();
+          setSpread(0);
+          if (useElevateStore.getState().cameraMode === 'extracted') {
+            setCameraMode('master');
+          }
+        }
+      } else {
+        setJourneyProgress(1.0, compact);
+        const rawDisassembly =
+          (clampedScroll - DESCENT_END_SCROLL_FRAC) / (1 - DESCENT_END_SCROLL_FRAC);
+        cancelDisassemblyAnimation();
+        setSpread(Math.max(0, Math.min(1, rawDisassembly)));
+      }
     };
 
     window.addEventListener('scroll', syncFromScroll, { passive: true });
@@ -72,13 +120,116 @@ export function ExploreStage() {
       window.removeEventListener('scroll', syncFromScroll);
       window.removeEventListener('resize', syncFromScroll);
     };
-  }, [reducedMotion, webglAvailable, setJourneyProgress]);
+  }, [reducedMotion, webglAvailable, setJourneyProgress, setSpread, setCameraMode]);
+
+  // Persist interactive selection in shareable URL query string cleanly inside Explore phase
+  useEffect(() => {
+    if (!webglAvailable || !isExplore) return;
+    const currentParams = new URLSearchParams(window.location.search);
+    if (currentParams.get('webgl') === '0') return;
+
+    const query = serializeSceneToQuery({
+      tower: selectedTower,
+      floor,
+      spread,
+      slotIndex,
+      cameraMode,
+      lightingMode,
+    });
+    const nextUrl = `${window.location.pathname}${query}&stage=explore${window.location.hash}`;
+    window.history.replaceState(null, '', nextUrl);
+  }, [
+    webglAvailable,
+    isExplore,
+    selectedTower,
+    floor,
+    spread,
+    slotIndex,
+    cameraMode,
+    lightingMode,
+  ]);
+
+  // Keyboard accessibility for interactive 3D exploration
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!isExplore) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')
+      ) {
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+      const towerMap: Record<string, TowerId> = {
+        a: 'A',
+        b: 'B',
+        c: 'C',
+        d: 'D',
+        e: 'E',
+        '1': 'A',
+        '2': 'B',
+        '3': 'C',
+        '4': 'D',
+        '5': 'E',
+      };
+
+      if (towerMap[key]) {
+        e.preventDefault();
+        cancelDisassemblyAnimation();
+        const tid = towerMap[key];
+        selectTower(tid);
+        return;
+      }
+
+      const state = useElevateStore.getState();
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        cancelDisassemblyAnimation();
+        const nextF = Math.min(getTowerRecord(state.tower).topRecordedFloor, state.floor + 1);
+        setFloor(nextF);
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        cancelDisassemblyAnimation();
+        const nextF = Math.max(0, state.floor - 1);
+        setFloor(nextF);
+      } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const slots = getFloorUnitSlots(state.tower, state.floor);
+        if (slots.length > 0 && state.floor > 0) {
+          e.preventDefault();
+          const dir = e.key === 'ArrowRight' ? 1 : -1;
+          const nextIdx =
+            state.slotIndex === null
+              ? 0
+              : (state.slotIndex + dir + slots.length) % slots.length;
+          setSlotIndex(nextIdx);
+        }
+      } else if (e.key === ' ') {
+        if (target?.tagName !== 'BUTTON') {
+          e.preventDefault();
+          const targetFloor = state.floor > 0 ? state.floor : 12;
+          if (state.floorExtracted && state.spread > 0.7) {
+            playCollapseSequence('tower');
+          } else {
+            playExtractFloorSequence(state.tower, targetFloor);
+          }
+        }
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        playCollapseSequence('master');
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isExplore, selectTower, setFloor, setSlotIndex]);
 
   const jumpToStage = (stageNumber: number) => {
     const stageObj = descentPathData.stages.find((s) => s.stage === stageNumber);
     if (!stageObj) return;
-    setJourneyProgress(stageObj.progress, window.innerWidth < 820);
-    scrollWindowToProgress(stageObj.progress);
+    scrollWindowToProgress(stageObj.progress, 0);
   };
 
   const handleCopyShareLink = async () => {
@@ -104,6 +255,13 @@ export function ExploreStage() {
   const HeadingTag = activeStage === 1 ? 'h1' : 'h2';
   const activePins = webglAvailable ? getActivePinsForStage(activeStage, sector59Loaded) : [];
 
+  const modeSummary =
+    floorExtracted && floor > 0 && spread > 0.55
+      ? `FLOOR ${String(floor).padStart(2, '0')} EXTRACTED · OVERHEAD`
+      : cameraMode === 'tower'
+        ? `ORBITING TOWER ${selectedTower}`
+        : 'MASTER PLAN · ALL TOWERS';
+
   return (
     <section
       id="explore"
@@ -116,7 +274,7 @@ export function ExploreStage() {
           <ElevateCanvas />
         </div>
 
-        {/* Projected Screen-Space Landmarks / Boundary / Tower / Amenity Pins */}
+        {/* Stages 1-6: Projected landmarks, boundary, tower & amenity pins */}
         {webglAvailable && !isExplore && (
           <div id="spatial-pin-layer" className="spatial-pin-layer" aria-hidden="true">
             {activePins.map((pin) => (
@@ -130,6 +288,34 @@ export function ExploreStage() {
                 <span className="spatial-pin-body">
                   <strong>{pin.label}</strong>
                   {pin.detail ? <small>{pin.detail}</small> : null}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Stage 7: Projected floating unit tags over extracted floor wing overlays */}
+        {webglAvailable && isExplore && floorSlots.length > 0 && (
+          <div id="unit-pin-layer" className="spatial-pin-layer" aria-hidden="true">
+            {floorSlots.map((slot) => (
+              <div
+                key={`unit-pin-${selectedTower}-${floor}-${slot.slotIndex}`}
+                data-unit-slot={slot.slotIndex}
+                className={
+                  slotIndex === slot.slotIndex
+                    ? 'spatial-pin spatial-pin-accent'
+                    : hoveredUnitIndex === slot.slotIndex
+                      ? 'spatial-pin spatial-pin-accent'
+                      : 'spatial-pin'
+                }
+                style={{ opacity: 0 }}
+              >
+                <span className="spatial-pin-dot" />
+                <span className="spatial-pin-body">
+                  <strong>
+                    {slot.wingCode} · Type {slot.layoutId}
+                  </strong>
+                  <small>{slot.layout.superSqft.toLocaleString()} sq ft</small>
                 </span>
               </div>
             ))}
@@ -200,14 +386,14 @@ export function ExploreStage() {
           </div>
         )}
 
-        {/* Stage 7: Interactive Development Explorer */}
+        {/* Stage 7: Signature Interactive Tower & Floor Exploration Studio */}
         <aside
           className={isExplore ? 'control-aside control-aside-open' : 'control-aside'}
           aria-label="Tower and floor controls"
           aria-hidden={!isExplore}
         >
           <div className="aside-top-row">
-            <div className="eyebrow">07 / SELECT AN ELEVATION</div>
+            <div className="eyebrow">07 / {modeSummary}</div>
             {webglAvailable && !reducedMotion && (
               <button
                 type="button"
@@ -225,8 +411,8 @@ export function ExploreStage() {
             your floor.
           </h2>
           <p className="notice">
-            Illustrative geometry calibrated to HRERA A-01 &amp; Copernicus DEM 90m. Floor selection
-            is a study of recorded levels, not live saleable inventory.
+            Click any tower level in 3D or use controls below to trigger floor separation &amp;
+            overhead inspection. No live availability or unverified flat allocations.
           </p>
 
           <div className="choices" role="group" aria-label="Tower selection">
@@ -235,29 +421,87 @@ export function ExploreStage() {
                 key={t.id}
                 type="button"
                 data-tower={t.id}
-                aria-label={`Tower ${t.id}`}
+                aria-label={`Tower ${t.id}, Phase ${t.phase}, ${t.topRecordedFloor} floors`}
                 aria-pressed={t.id === selectedTower}
-                onClick={() => selectTower(t.id)}
+                onClick={() => {
+                  cancelDisassemblyAnimation();
+                  selectTower(t.id);
+                }}
               >
                 {t.id}
               </button>
             ))}
           </div>
 
-          <label className="control-label" htmlFor="floor-range">
-            Recorded level{' '}
-            <output id="floor-output">
-              {floor === 0 ? 'Stilt / ground' : String(floor).padStart(2, '0')}
-            </output>
-          </label>
-          <input
-            id="floor-range"
-            type="range"
-            min={0}
-            max={towerRecord.topRecordedFloor}
-            value={floor}
-            onChange={(e) => setFloor(Number(e.target.value))}
-          />
+          <div className="floor-control-row">
+            <label className="control-label" htmlFor="floor-range">
+              Recorded level{' '}
+              <output id="floor-output">
+                {floor === 0 ? 'Stilt / ground' : String(floor).padStart(2, '0')}
+              </output>
+            </label>
+            <div className="floor-stepper">
+              <button
+                type="button"
+                className="ghost step-btn"
+                aria-label="Decrease level"
+                disabled={floor <= 0}
+                onClick={() => {
+                  cancelDisassemblyAnimation();
+                  setFloor(floor - 1);
+                }}
+              >
+                −
+              </button>
+              <input
+                id="floor-range"
+                type="range"
+                min={0}
+                max={towerRecord.topRecordedFloor}
+                value={floor}
+                aria-valuetext={
+                  floor === 0 ? 'Stilt / ground' : `Level ${String(floor).padStart(2, '0')}`
+                }
+                onChange={(e) => {
+                  cancelDisassemblyAnimation();
+                  setFloor(Number(e.target.value));
+                }}
+              />
+              <button
+                type="button"
+                className="ghost step-btn"
+                aria-label="Increase level"
+                disabled={floor >= towerRecord.topRecordedFloor}
+                onClick={() => {
+                  cancelDisassemblyAnimation();
+                  setFloor(floor + 1);
+                }}
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <div className="action-row extract-row">
+            <button
+              type="button"
+              id="extract-floor-btn"
+              disabled={floor === 0}
+              onClick={() => {
+                if (floorExtracted && spread > 0.72) {
+                  playCollapseSequence('tower');
+                } else {
+                  playExtractFloorSequence(selectedTower, floor);
+                }
+              }}
+            >
+              {floor === 0
+                ? 'Select Level 01+ to Extract'
+                : floorExtracted && spread > 0.72
+                  ? `Collapse Level ${String(floor).padStart(2, '0')}`
+                  : `Extract Level ${String(floor).padStart(2, '0')} ↗`}
+            </button>
+          </div>
 
           <label className="control-label" htmlFor="explode-range">
             Disassembly <output id="explode-output">{Math.round(spread * 100)}%</output>
@@ -268,25 +512,77 @@ export function ExploreStage() {
             min={0}
             max={100}
             value={Math.round(spread * 100)}
-            onChange={(e) => setSpread(Number(e.target.value) / 100)}
+            onChange={(e) => {
+              cancelDisassemblyAnimation();
+              setSpread(Number(e.target.value) / 100);
+            }}
           />
 
           <div className="segmented" role="group" aria-label="Camera framing">
             <button
               type="button"
               aria-pressed={cameraMode === 'master'}
-              onClick={() => setCameraMode('master')}
+              onClick={() => {
+                cancelDisassemblyAnimation();
+                setCameraMode('master');
+              }}
             >
               Master plan
             </button>
             <button
               type="button"
               aria-pressed={cameraMode === 'tower'}
-              onClick={() => setCameraMode('tower')}
+              onClick={() => {
+                cancelDisassemblyAnimation();
+                setCameraMode('tower');
+              }}
             >
               Focus Tower {selectedTower}
             </button>
+            <button
+              type="button"
+              aria-pressed={cameraMode === 'extracted'}
+              disabled={floor === 0}
+              onClick={() => {
+                if (floor > 0) playExtractFloorSequence(selectedTower, floor);
+              }}
+            >
+              Overhead Floor
+            </button>
           </div>
+
+          {/* Interactive Apartment Selector inside Aside when residential floor > 0 */}
+          {floor > 0 && floorSlots.length > 0 && (
+            <div className="aside-units-box" aria-label="Floor wing selector">
+              <div className="eyebrow">
+                SELECTABLE WING BAYS · LEVEL {String(floor).padStart(2, '0')}
+              </div>
+              <div className="aside-unit-grid">
+                {floorSlots.map((slot) => (
+                  <button
+                    key={`${selectedTower}-${floor}-aside-${slot.slotIndex}`}
+                    type="button"
+                    data-unit-btn={slot.slotIndex}
+                    aria-pressed={slotIndex === slot.slotIndex}
+                    onMouseEnter={() => setHoveredUnitIndex(slot.slotIndex)}
+                    onMouseLeave={() => setHoveredUnitIndex(null)}
+                    onClick={() => {
+                      setSlotIndex(slot.slotIndex);
+                      if (spread < 0.72 && webglAvailable) {
+                        playExtractFloorSequence(selectedTower, floor);
+                      }
+                    }}
+                  >
+                    <strong>
+                      {slot.wingCode} · Type {slot.layoutId}
+                    </strong>
+                    <span>{slot.layout.superSqft.toLocaleString()} sq ft</span>
+                  </button>
+                ))}
+              </div>
+              <p className="notice">{floorSlots[0].provenanceBadge}</p>
+            </div>
+          )}
 
           <div className="segmented" role="group" aria-label="Lighting study">
             <button
@@ -319,7 +615,7 @@ export function ExploreStage() {
           </div>
 
           <div className="action-row">
-            <button type="button" id="reset-view" onClick={resetView}>
+            <button type="button" id="reset-view" onClick={() => playCollapseSequence('master')}>
               Return to master plan
             </button>
             <button type="button" className="ghost" onClick={handleCopyShareLink}>
@@ -333,7 +629,8 @@ export function ExploreStage() {
             RBTA / Arcop
           </p>
           <p className="hint">
-            Drag canvas to orbit · scroll page back up to replay descent · pick any floor plate
+            Click any 3D floor · scroll forward/back to disassemble/reassemble · Keys: A–E, ↑↓,
+            Space, ←→, Esc
           </p>
         </aside>
 
@@ -341,7 +638,8 @@ export function ExploreStage() {
           <div className="stage-label" id="stage-label">
             {isExplore ? (
               <>
-                TOWER {selectedTower} / LEVEL {floor === 0 ? 'STILT' : String(floor).padStart(2, '0')} /{' '}
+                TOWER {selectedTower} / LEVEL {floor === 0 ? 'STILT' : String(floor).padStart(2, '0')}{' '}
+                {floorExtracted && spread > 0.6 ? '/ EXTRACTED ' : ''}/{' '}
                 {modelSource === 'blender-glb' ? 'BLENDER GLB SCHEMATIC' : 'SCHEMATIC MASSING'}
               </>
             ) : (

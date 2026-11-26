@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import projectJson from '../data/project.json';
 import geoContextJson from '../data/geo-context.json';
 import descentPathJson from '../data/descent-path.json';
+import { getFloorUnitSlots } from '../data/towerSlots';
 import type {
   CameraMode,
   DescentPathData,
@@ -106,7 +107,7 @@ export function parseSceneFromSearch(search: string): Partial<SerializableSceneS
   }
 
   const rawCam = params.get('cam');
-  if (rawCam === 'master' || rawCam === 'tower') {
+  if (rawCam === 'master' || rawCam === 'tower' || rawCam === 'extracted') {
     result.cameraMode = rawCam;
   }
 
@@ -132,11 +133,15 @@ interface ElevateStoreState extends SerializableSceneState {
   activeStage: number;
   cityLoaded: boolean;
   sector59Loaded: boolean;
+  floorExtracted: boolean;
+  hoveredUnitIndex: number | null;
   resetCounter: number;
 
   selectTower: (id: TowerId) => void;
   setFloor: (floor: number) => void;
   selectTowerAndFloor: (id: TowerId, floor: number) => void;
+  setFloorExtracted: (id: TowerId, floor: number, extracted: boolean) => void;
+  setHoveredUnitIndex: (index: number | null) => void;
   setSpread: (spread: number) => void;
   setSlotIndex: (index: number | null) => void;
   setCameraMode: (mode: CameraMode) => void;
@@ -167,41 +172,87 @@ export const useElevateStore = create<ElevateStoreState>((set) => ({
   activeStage: 1,
   cityLoaded: false,
   sector59Loaded: false,
+  floorExtracted: false,
+  hoveredUnitIndex: null,
   resetCounter: 0,
 
   selectTower: (id) =>
-    set((state) => ({
-      tower: id,
-      floor: clampFloorForTower(id, state.floor),
-      slotIndex: null,
-    })),
+    set((state) => {
+      const nextFloor = clampFloorForTower(id, state.floor);
+      const validSlots = getFloorUnitSlots(id, nextFloor);
+      return {
+        tower: id,
+        floor: nextFloor,
+        slotIndex: null,
+        hoveredUnitIndex: null,
+        floorExtracted: nextFloor > 0 ? state.floorExtracted : false,
+        cameraMode:
+          state.cameraMode === 'extracted' && nextFloor === 0
+            ? 'tower'
+            : validSlots.length === 0 && state.cameraMode === 'extracted'
+              ? 'tower'
+              : state.cameraMode,
+      };
+    }),
 
   setFloor: (floor) =>
-    set((state) => ({
-      floor: clampFloorForTower(state.tower, floor),
-    })),
+    set((state) => {
+      const nextFloor = clampFloorForTower(state.tower, floor);
+      const validSlots = getFloorUnitSlots(state.tower, nextFloor);
+      const keepSlot =
+        state.slotIndex !== null && state.slotIndex < validSlots.length ? state.slotIndex : null;
+      return {
+        floor: nextFloor,
+        slotIndex: keepSlot,
+        floorExtracted: nextFloor > 0 ? state.floorExtracted : false,
+        cameraMode:
+          nextFloor === 0 && state.cameraMode === 'extracted' ? 'tower' : state.cameraMode,
+      };
+    }),
 
   selectTowerAndFloor: (id, floor) =>
-    set(() => ({
-      tower: id,
-      floor: clampFloorForTower(id, floor),
-      slotIndex: null,
-    })),
+    set(() => {
+      const nextFloor = clampFloorForTower(id, floor);
+      return {
+        tower: id,
+        floor: nextFloor,
+        slotIndex: null,
+        hoveredUnitIndex: null,
+      };
+    }),
+
+  setFloorExtracted: (id, floor, extracted) =>
+    set((state) => {
+      const nextFloor = clampFloorForTower(id, floor);
+      const validSlots = getFloorUnitSlots(id, nextFloor);
+      const nextSlot =
+        id === state.tower && state.slotIndex !== null && state.slotIndex < validSlots.length
+          ? state.slotIndex
+          : null;
+      return {
+        tower: id,
+        floor: nextFloor,
+        floorExtracted: extracted && nextFloor > 0,
+        slotIndex: extracted ? nextSlot : null,
+        hoveredUnitIndex: null,
+      };
+    }),
+
+  setHoveredUnitIndex: (hoveredUnitIndex) => set({ hoveredUnitIndex }),
 
   setSpread: (spread) =>
-    set(() => ({
-      spread: Math.max(0, Math.min(1, spread)),
-    })),
+    set((state) => {
+      const clamped = Math.max(0, Math.min(1, spread));
+      return {
+        spread: clamped,
+        floorExtracted: clamped > 0.15 && state.floor > 0 ? state.floorExtracted || clamped > 0.4 : clamped > 0.05 && state.floorExtracted,
+      };
+    }),
 
   setSlotIndex: (slotIndex) =>
     set((state) => {
-      const tower = getTowerRecord(state.tower);
-      if (
-        slotIndex === null ||
-        tower.typicalSlots === null ||
-        slotIndex < 0 ||
-        slotIndex >= tower.typicalSlots.length
-      ) {
+      const slots = getFloorUnitSlots(state.tower, state.floor);
+      if (slotIndex === null || slotIndex < 0 || slotIndex >= slots.length) {
         return { slotIndex: null };
       }
       return { slotIndex };
@@ -243,6 +294,9 @@ export const useElevateStore = create<ElevateStoreState>((set) => ({
   resetView: () =>
     set((state) => ({
       spread: 0,
+      slotIndex: null,
+      hoveredUnitIndex: null,
+      floorExtracted: false,
       cameraMode: 'master',
       journeyProgress: 1,
       activeStage: 7,
@@ -262,15 +316,21 @@ export const useElevateStore = create<ElevateStoreState>((set) => ({
 
     set((state) => {
       const nextTower = parsed.tower ?? state.tower;
+      const nextFloor =
+        parsed.floor !== undefined
+          ? clampFloorForTower(nextTower, parsed.floor)
+          : clampFloorForTower(nextTower, state.floor);
+      const nextSpread = parsed.spread ?? state.spread;
+      const nextCam = parsed.cameraMode ?? state.cameraMode;
+      const isExtracted =
+        nextFloor > 0 && (nextCam === 'extracted' || nextSpread >= 0.45);
       return {
         tower: nextTower,
-        floor:
-          parsed.floor !== undefined
-            ? clampFloorForTower(nextTower, parsed.floor)
-            : clampFloorForTower(nextTower, state.floor),
-        spread: parsed.spread ?? state.spread,
+        floor: nextFloor,
+        spread: nextSpread,
         slotIndex: parsed.slotIndex !== undefined ? parsed.slotIndex : state.slotIndex,
-        cameraMode: parsed.cameraMode ?? state.cameraMode,
+        cameraMode: nextCam,
+        floorExtracted: isExtracted,
         lightingMode: parsed.lightingMode ?? state.lightingMode,
         webglAvailable: parsed.forceNoWebgl ? false : state.webglAvailable,
         journeyProgress: jumpExplore ? 1 : state.journeyProgress,
@@ -280,3 +340,9 @@ export const useElevateStore = create<ElevateStoreState>((set) => ({
     });
   },
 }));
+
+// Hydrate URL parameters synchronously on module load in browser contexts so
+// child effects (like URL persistence) never race ahead of initial search state.
+if (typeof window !== 'undefined' && window.location.search) {
+  useElevateStore.getState().hydrateFromSearch(window.location.search);
+}

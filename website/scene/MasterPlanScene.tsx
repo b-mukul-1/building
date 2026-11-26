@@ -5,7 +5,12 @@ import type { ThreeEvent } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import type { ModelLod, TowerId } from '../data/types';
+import {
+  computeFloorLateralExtraction,
+  computeFloorVerticalPosition,
+} from '../data/towerSlots';
 import { projectData, useElevateStore } from '../store/useElevateStore';
+import { cancelDisassemblyAnimation, playExtractFloorSequence } from './disassemblyController';
 import {
   floorElevationMeters,
   LIGHTING_PROFILES,
@@ -26,39 +31,142 @@ interface FloorEntry {
   meshes: THREE.Mesh[];
   baseY: number;
   baseX: number;
+  baseZ: number;
+}
+
+interface MaterialPools {
+  illuminatedMap: Map<string, THREE.Material>;
+  fadedSameTowerMap: Map<string, THREE.Material>;
+  fadedOtherTowerMap: Map<string, THREE.Material>;
+  disposables: THREE.Material[];
 }
 
 const FLOOR_NAME_PATTERN = /^TW_([A-E])_F(\d{2})$/;
+const WARM_GLOW_COLOR = new THREE.Color('#8e6e38');
 
-function useFloorAnimation(entries: FloorEntry[]) {
-  const selectedTower = useElevateStore((s) => s.tower);
-  const selectedFloor = useElevateStore((s) => s.floor);
-  const spread = useElevateStore((s) => s.spread);
-  const reducedMotion = useElevateStore((s) => s.reducedMotion);
+function createMaterialPools(entries: FloorEntry[]): MaterialPools {
+  const illuminatedMap = new Map<string, THREE.Material>();
+  const fadedSameTowerMap = new Map<string, THREE.Material>();
+  const fadedOtherTowerMap = new Map<string, THREE.Material>();
+  const disposables: THREE.Material[] = [];
 
+  for (const entry of entries) {
+    for (const mesh of entry.meshes) {
+      const orig = mesh.userData.originalMaterial as THREE.Material | undefined;
+      if (!orig) continue;
+      const key = orig.uuid;
+      if (!illuminatedMap.has(key)) {
+        const illum = orig.clone() as THREE.MeshStandardMaterial;
+        if ('emissive' in illum) {
+          illum.emissive = WARM_GLOW_COLOR.clone();
+          illum.emissiveIntensity = 0.28;
+        }
+        illuminatedMap.set(key, illum);
+        disposables.push(illum);
+
+        const sameFaded = orig.clone() as THREE.MeshStandardMaterial;
+        sameFaded.transparent = true;
+        sameFaded.opacity = 1.0;
+        sameFaded.depthWrite = true;
+        fadedSameTowerMap.set(key, sameFaded);
+        disposables.push(sameFaded);
+
+        const otherFaded = orig.clone() as THREE.MeshStandardMaterial;
+        otherFaded.transparent = true;
+        otherFaded.opacity = 1.0;
+        otherFaded.depthWrite = true;
+        fadedOtherTowerMap.set(key, otherFaded);
+        disposables.push(otherFaded);
+      }
+    }
+  }
+
+  return { illuminatedMap, fadedSameTowerMap, fadedOtherTowerMap, disposables };
+}
+
+function useFloorAnimation(entries: FloorEntry[], pools: MaterialPools) {
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
+    const state = useElevateStore.getState();
+    const selectedTower = state.tower;
+    const selectedFloor = state.floor;
+    const spread = state.spread;
+    const reducedMotion = state.reducedMotion;
+    const isDissolved = spread > 0.04;
+
+    // Fade opacities driven cleanly by disassembly spread
+    const targetSameTowerOpacity = Math.max(0.16, 1.0 - spread * 0.84);
+    const targetOtherTowerOpacity = Math.max(0.24, 1.0 - spread * 0.76);
+    const targetEmissiveIntensity = spread > 0.05 ? 0.34 + spread * 0.38 : 0.22;
+
+    for (const mat of pools.fadedSameTowerMap.values()) {
+      const std = mat as THREE.MeshStandardMaterial;
+      std.opacity = reducedMotion
+        ? targetSameTowerOpacity
+        : THREE.MathUtils.damp(std.opacity, targetSameTowerOpacity, 10, dt);
+      std.depthWrite = std.opacity > 0.85;
+    }
+
+    for (const mat of pools.fadedOtherTowerMap.values()) {
+      const std = mat as THREE.MeshStandardMaterial;
+      std.opacity = reducedMotion
+        ? targetOtherTowerOpacity
+        : THREE.MathUtils.damp(std.opacity, targetOtherTowerOpacity, 10, dt);
+      std.depthWrite = std.opacity > 0.85;
+    }
+
+    for (const mat of pools.illuminatedMap.values()) {
+      const std = mat as THREE.MeshStandardMaterial;
+      if ('emissiveIntensity' in std) {
+        std.emissiveIntensity = reducedMotion
+          ? targetEmissiveIntensity
+          : THREE.MathUtils.damp(std.emissiveIntensity, targetEmissiveIntensity, 10, dt);
+      }
+    }
+
     for (const entry of entries) {
       const isSelectedTower = entry.towerId === selectedTower;
       const isSelectedFloor = isSelectedTower && entry.floor === selectedFloor;
 
+      const desiredWorldY = computeFloorVerticalPosition(
+        entry.floor,
+        selectedFloor,
+        isSelectedTower,
+        spread,
+      );
+      const [extX, extZ] = computeFloorLateralExtraction(
+        entry.towerId,
+        entry.floor,
+        selectedFloor,
+        isSelectedTower,
+        spread,
+      );
+
+      // Note: floor nodes live under Tower_X; keep relative offset from base position
       const targetY =
-        entry.baseY + (isSelectedTower ? (entry.floor - selectedFloor) * spread * 2.1 : 0);
-      const targetX = entry.baseX + (isSelectedFloor ? spread * 18 : 0);
+        desiredWorldY + (entry.baseY - (entry.floor === 0 ? 0 : 9.0 + (entry.floor - 1) * 3.35));
+      const targetX = entry.baseX + extX;
+      const targetZ = entry.baseZ + extZ;
 
       if (reducedMotion) {
-        entry.group.position.y = targetY;
-        entry.group.position.x = targetX;
+        entry.group.position.set(targetX, targetY, targetZ);
       } else {
-        entry.group.position.y = THREE.MathUtils.damp(entry.group.position.y, targetY, 8, dt);
-        entry.group.position.x = THREE.MathUtils.damp(entry.group.position.x, targetX, 7, dt);
+        entry.group.position.x = THREE.MathUtils.damp(entry.group.position.x, targetX, 9, dt);
+        entry.group.position.y = THREE.MathUtils.damp(entry.group.position.y, targetY, 9, dt);
+        entry.group.position.z = THREE.MathUtils.damp(entry.group.position.z, targetZ, 9, dt);
       }
 
       for (const mesh of entry.meshes) {
+        const orig = mesh.userData.originalMaterial as THREE.Material | undefined;
+        if (!orig) continue;
         if (isSelectedFloor) {
-          mesh.material = STUDIO_MATERIALS.activeGold;
-        } else if (mesh.userData.originalMaterial) {
-          mesh.material = mesh.userData.originalMaterial;
+          mesh.material = pools.illuminatedMap.get(orig.uuid) ?? STUDIO_MATERIALS.activeGold;
+        } else if (isDissolved) {
+          mesh.material = isSelectedTower
+            ? pools.fadedSameTowerMap.get(orig.uuid) ?? orig
+            : pools.fadedOtherTowerMap.get(orig.uuid) ?? orig;
+        } else {
+          mesh.material = orig;
         }
       }
     }
@@ -67,7 +175,18 @@ function useFloorAnimation(entries: FloorEntry[]) {
 
 function usePickHandler() {
   const pointerDownPos = useRef<[number, number] | null>(null);
-  const selectTowerAndFloor = useElevateStore((s) => s.selectTowerAndFloor);
+
+  const onPointerOver = (e: ThreeEvent<PointerEvent>) => {
+    const hit = e.object.userData as { towerId?: TowerId; floor?: number };
+    if (hit.towerId && typeof hit.floor === 'number') {
+      e.stopPropagation();
+      document.body.style.cursor = 'pointer';
+    }
+  };
+
+  const onPointerOut = () => {
+    document.body.style.cursor = '';
+  };
 
   const onPointerDown = (e: ThreeEvent<PointerEvent>) => {
     pointerDownPos.current = [e.clientX, e.clientY];
@@ -85,11 +204,12 @@ function usePickHandler() {
     const hit = e.object.userData as { towerId?: TowerId; floor?: number };
     if (hit.towerId && typeof hit.floor === 'number') {
       e.stopPropagation();
-      selectTowerAndFloor(hit.towerId, hit.floor);
+      cancelDisassemblyAnimation();
+      playExtractFloorSequence(hit.towerId, hit.floor, { jumpToExplore: true });
     }
   };
 
-  return { onPointerDown, onPointerUp };
+  return { onPointerOver, onPointerOut, onPointerDown, onPointerUp };
 }
 
 function BlenderMasterPlan() {
@@ -98,9 +218,9 @@ function BlenderMasterPlan() {
   const sector59Loaded = useElevateStore((s) => s.sector59Loaded);
   const gltf = useGLTF(LOD_MODEL_PATHS[deferredLod]);
   const setModelSource = useElevateStore((s) => s.setModelSource);
-  const { onPointerDown, onPointerUp } = usePickHandler();
+  const { onPointerOver, onPointerOut, onPointerDown, onPointerUp } = usePickHandler();
 
-  const { clonedScene, floorEntries, horizonObj } = useMemo(() => {
+  const { clonedScene, floorEntries, pools, horizonObj } = useMemo(() => {
     const clone = gltf.scene.clone(true);
     const entries: FloorEntry[] = [];
     let horizon: THREE.Object3D | null = null;
@@ -132,12 +252,28 @@ function BlenderMasterPlan() {
           meshes,
           baseY: obj.position.y,
           baseX: obj.position.x,
+          baseZ: obj.position.z,
         });
       }
     });
 
-    return { clonedScene: clone, floorEntries: entries, horizonObj: horizon as THREE.Object3D | null };
+    const materialPools = createMaterialPools(entries);
+    return {
+      clonedScene: clone,
+      floorEntries: entries,
+      pools: materialPools,
+      horizonObj: horizon as THREE.Object3D | null,
+    };
   }, [gltf.scene]);
+
+  useEffect(() => {
+    return () => {
+      document.body.style.cursor = '';
+      for (const m of pools.disposables) {
+        m.dispose();
+      }
+    };
+  }, [pools]);
 
   useEffect(() => {
     if (horizonObj) {
@@ -149,11 +285,13 @@ function BlenderMasterPlan() {
     setModelSource(floorEntries.length > 0 ? 'blender-glb' : 'procedural-fallback');
   }, [floorEntries.length, setModelSource]);
 
-  useFloorAnimation(floorEntries);
+  useFloorAnimation(floorEntries, pools);
 
   return (
     <primitive
       object={clonedScene}
+      onPointerOver={onPointerOver}
+      onPointerOut={onPointerOut}
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
     />
@@ -162,9 +300,9 @@ function BlenderMasterPlan() {
 
 function ProceduralMasterPlan() {
   const setModelSource = useElevateStore((s) => s.setModelSource);
-  const { onPointerDown, onPointerUp } = usePickHandler();
+  const { onPointerOver, onPointerOut, onPointerDown, onPointerUp } = usePickHandler();
 
-  const { proceduralRoot, floorEntries } = useMemo(() => {
+  const { proceduralRoot, floorEntries, pools } = useMemo(() => {
     const root = new THREE.Group();
     root.name = 'ProceduralDemonstrationRoot';
 
@@ -228,6 +366,7 @@ function ProceduralMasterPlan() {
         const width = isWide ? 38.8 : isStepped ? 13.5 : 26.0;
         const depth = isWide ? 24.0 : 22.0;
         const height = n === 0 ? 7.2 : 2.75;
+        const glassMat = n === 0 ? STUDIO_MATERIALS.stilt : STUDIO_MATERIALS.glass;
 
         const core = addBox(
           floorGroup,
@@ -237,7 +376,7 @@ function ProceduralMasterPlan() {
           0,
           0,
           0,
-          n === 0 ? STUDIO_MATERIALS.stilt : STUDIO_MATERIALS.glass,
+          glassMat,
           `${floorGroup.name}_Core`,
         );
         const slab = addBox(
@@ -254,7 +393,11 @@ function ProceduralMasterPlan() {
 
         const meshes: THREE.Mesh[] = [core, slab];
         for (const m of meshes) {
-          m.userData = { towerId: tower.id, floor: n };
+          m.userData = {
+            towerId: tower.id,
+            floor: n,
+            originalMaterial: m.material,
+          };
         }
 
         entries.push({
@@ -264,22 +407,32 @@ function ProceduralMasterPlan() {
           meshes,
           baseY,
           baseX,
+          baseZ: 0,
         });
       }
     }
 
-    return { proceduralRoot: root, floorEntries: entries };
+    const materialPools = createMaterialPools(entries);
+    return { proceduralRoot: root, floorEntries: entries, pools: materialPools };
   }, []);
+
+  useEffect(() => {
+    return () => {
+      for (const m of pools.disposables) m.dispose();
+    };
+  }, [pools]);
 
   useEffect(() => {
     setModelSource('procedural-fallback');
   }, [setModelSource]);
 
-  useFloorAnimation(floorEntries);
+  useFloorAnimation(floorEntries, pools);
 
   return (
     <primitive
       object={proceduralRoot}
+      onPointerOver={onPointerOver}
+      onPointerOut={onPointerOut}
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
     />
@@ -313,7 +466,6 @@ export function LightingRig() {
     const fog = fogRef.current;
     if (!fog) return;
     const p = useElevateStore.getState().journeyProgress;
-    // Wide city visibility at high altitude -> intimate atmospheric depth in courtyard/explore
     const targetNear = THREE.MathUtils.lerp(2400, 280, Math.pow(p, 0.72));
     const targetFar = THREE.MathUtils.lerp(11500, 1450, Math.pow(p, 0.65));
     const dt = Math.min(delta, 0.05);

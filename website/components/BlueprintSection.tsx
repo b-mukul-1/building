@@ -1,6 +1,7 @@
+import { getFloorUnitSlots } from '../data/towerSlots';
 import { getTowerRecord, projectData, useElevateStore } from '../store/useElevateStore';
 import layoutsJson from '../data/apartment-layouts.json';
-import type { DetailedLayoutRecord, LayoutId, LayoutRecord } from '../data/types';
+import type { DetailedLayoutRecord, LayoutRecord } from '../data/types';
 
 const detailedLayouts = layoutsJson.layouts as DetailedLayoutRecord[];
 
@@ -65,21 +66,15 @@ export function BlueprintSection() {
     towerRecord.steppedSetbackFloor !== null &&
     floor > towerRecord.steppedSetbackFloor;
 
-  const activeFloorSlots: LayoutId[] =
-    floor === 0
-      ? []
-      : inUpperSetback && towerRecord.upperWingSlots
-        ? towerRecord.upperWingSlots
-        : towerRecord.typicalSlots ?? [];
+  const activeFloorSlots = getFloorUnitSlots(selectedTower, floor);
 
   const clampedSlotIdx =
     slotIndex !== null && slotIndex < activeFloorSlots.length ? slotIndex : null;
 
-  const selectedLayoutId =
+  const selectedSlotSpec =
     clampedSlotIdx !== null ? activeFloorSlots[clampedSlotIdx] : null;
-  const selectedLayout = selectedLayoutId
-    ? projectData.layouts.find((l) => l.id === selectedLayoutId) ?? null
-    : null;
+  const selectedLayoutId = selectedSlotSpec ? selectedSlotSpec.layoutId : null;
+  const selectedLayout = selectedSlotSpec ? selectedSlotSpec.layout : null;
   const detailedRecord = selectedLayoutId
     ? detailedLayouts.find((l) => l.id === selectedLayoutId) ?? null
     : null;
@@ -94,14 +89,14 @@ export function BlueprintSection() {
       </p>
 
       <div className="slots" role="group" aria-label="Floor slot configurations">
-        {activeFloorSlots.map((layoutId, index) => (
+        {activeFloorSlots.map((slot) => (
           <button
-            key={`${towerRecord.id}-${floor}-${index}-${layoutId}`}
+            key={`${towerRecord.id}-${floor}-${slot.slotIndex}-${slot.layoutId}`}
             type="button"
-            aria-pressed={clampedSlotIdx === index}
-            onClick={() => setSlotIndex(index)}
+            aria-pressed={clampedSlotIdx === slot.slotIndex}
+            onClick={() => setSlotIndex(slot.slotIndex)}
           >
-            Typical slot {index + 1} · {layoutId}
+            Typical slot {slot.slotIndex + 1} · {slot.layoutId} ({slot.wingCode})
           </button>
         ))}
       </div>
@@ -116,11 +111,11 @@ export function BlueprintSection() {
               inspect residential configurations.
             </p>
           </div>
-        ) : selectedLayout && detailedRecord ? (
+        ) : selectedLayout && detailedRecord && selectedSlotSpec ? (
           <>
             <div>
               <strong>
-                {selectedLayout.name} · Type {selectedLayout.id}
+                {selectedLayout.name} · Type {selectedLayout.id} ({selectedSlotSpec.wingLabel})
               </strong>
               <p>
                 {selectedLayout.superSqft.toLocaleString()} sq ft super area ·{' '}
@@ -129,8 +124,9 @@ export function BlueprintSection() {
               </p>
               <p className="notice">
                 Tower {towerRecord.id} · Level {String(floor).padStart(2, '0')} (
-                {inUpperSetback ? 'stepped upper wing' : 'typical floor plate'}). Official flat unit
-                numbers remain unresolved pending developer allocation schedule.{' '}
+                {inUpperSetback ? 'stepped upper wing' : 'typical floor plate'}).{' '}
+                {selectedSlotSpec.provenanceDetail} Official flat unit numbers remain unresolved
+                pending developer allocation schedule.{' '}
                 <a
                   className="detail-link"
                   href={towerRecord.phase === 2 ? projectData.sources.phase2 : projectData.sources.brochure}

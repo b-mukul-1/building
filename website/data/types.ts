@@ -1,6 +1,6 @@
 export type TowerId = 'A' | 'B' | 'C' | 'D' | 'E';
 export type LayoutId = '3A' | '3B' | '3C' | '4';
-export type CameraMode = 'master' | 'tower';
+export type CameraMode = 'master' | 'tower' | 'extracted';
 export type LightingMode = 'daylight' | 'dusk';
 export type ModelLod = 'detailed' | 'medium' | 'lightweight';
 
