@@ -1,18 +1,25 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { StudioHeader } from './components/StudioHeader';
 import { ExploreStage } from './components/ExploreStage';
 import { BlueprintSection } from './components/BlueprintSection';
 import { Interior3CStage } from './components/Interior3CStage';
 import { WalkthroughStage } from './components/WalkthroughStage';
-import { AdvisoryPlatformSection } from './components/AdvisoryPlatformSection';
 import { CinemaTransitionOverlay } from './components/CinemaTransitionOverlay';
 import { SalesGalleryOverlay } from './components/SalesGalleryOverlay';
-import { AdminConsole } from './components/AdminConsole';
 import { SiteFooter } from './components/SiteFooter';
 import { useElevateStore } from './store/useElevateStore';
 import { useWalkthroughStore } from './store/useWalkthroughStore';
 import { useInteriorCustomizerStore } from './store/useInteriorCustomizerStore';
 import { usePlatformStore } from './store/usePlatformStore';
+
+const AdvisoryPlatformSection = lazy(() =>
+  import('./components/AdvisoryPlatformSection').then((m) => ({
+    default: m.AdvisoryPlatformSection,
+  })),
+);
+const AdminConsole = lazy(() =>
+  import('./components/AdminConsole').then((m) => ({ default: m.AdminConsole })),
+);
 
 export function App() {
   const hydrateFromSearch = useElevateStore((s) => s.hydrateFromSearch);
@@ -41,7 +48,11 @@ export function App() {
   }, [hydrateFromSearch, hydrateTourFromSearch, setReducedMotion]);
 
   if (adminMode) {
-    return <AdminConsole />;
+    return (
+      <Suspense fallback={<div className="admin-loading">Loading Sales Admin Console…</div>}>
+        <AdminConsole />
+      </Suspense>
+    );
   }
 
   return (
@@ -52,7 +63,9 @@ export function App() {
         <BlueprintSection />
         <Interior3CStage />
         <WalkthroughStage />
-        <AdvisoryPlatformSection />
+        <Suspense fallback={null}>
+          <AdvisoryPlatformSection />
+        </Suspense>
       </main>
       <CinemaTransitionOverlay />
       <SalesGalleryOverlay />

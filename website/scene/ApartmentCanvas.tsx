@@ -5,6 +5,7 @@ import type { ApartmentBlueprintData } from '../data/types';
 import { useApartmentStore } from '../store/useApartmentStore';
 import { ApartmentInteriorScene } from './ApartmentInteriorScene';
 import { detectWebGLSupport } from './ElevateCanvas';
+import { StudioEnvironment } from './StudioEnvironment';
 import { BlueprintSvg3C } from '../components/BlueprintSvg3C';
 
 const BLUEPRINT_DATA = blueprintRaw as unknown as ApartmentBlueprintData;
@@ -36,7 +37,7 @@ export function ApartmentCanvas() {
       (entries) => {
         if (entries[0]) setNearViewport(entries[0].isIntersecting);
       },
-      { rootMargin: '500px 0px' },
+      { rootMargin: '120px 0px' },
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -46,6 +47,7 @@ export function ApartmentCanvas() {
   const hoveredRoomId = useApartmentStore((s) => s.hoveredRoomId);
   const buildProgress = useApartmentStore((s) => s.buildProgress);
   const emptyMode = useApartmentStore((s) => s.emptyMode);
+  const lightingPreset = useApartmentStore((s) => s.lightingPreset);
   const setSelectedRoomId = useApartmentStore((s) => s.setSelectedRoomId);
   const setHoveredRoomId = useApartmentStore((s) => s.setHoveredRoomId);
 
@@ -77,6 +79,10 @@ export function ApartmentCanvas() {
         gl={{ antialias: true, powerPreference: 'high-performance', localClippingEnabled: true }}
       >
         <Suspense fallback={null}>
+          <StudioEnvironment
+            mood={lightingPreset === 'evening' ? 'evening' : 'daylight'}
+            intensity={lightingPreset === 'evening' ? 0.55 : 0.72}
+          />
           <ApartmentInteriorScene pinContainerRef={pinContainerRef} />
         </Suspense>
       </Canvas>

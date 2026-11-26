@@ -97,7 +97,9 @@ export function CameraRig() {
     samplePiecewiseSpline(targetCurve, times, p, scratchTarget);
 
     const stage6Factor = Math.max(0, 1 - Math.abs(p - 0.84) / 0.10);
-    const targetFov = 38 + stage6Factor * 4;
+    const aspect = size.width / Math.max(1, size.height);
+    const portraitBoost = aspect < 0.9 ? (0.9 - aspect) * 24 : 0;
+    const targetFov = 38 + stage6Factor * 4 + portraitBoost;
     const persp = camera as THREE.PerspectiveCamera;
     if (persp.isPerspectiveCamera && Math.abs(persp.fov - targetFov) > 0.08) {
       persp.fov = state.reducedMotion
@@ -140,9 +142,12 @@ export function CameraRig() {
     wasExploreRef.current = true;
     killActiveTween();
 
+    const aspect = size.width / Math.max(1, size.height);
+    const portraitBoost = aspect < 0.9 ? (0.9 - aspect) * 24 : 0;
+    const exploreFov = 38 + portraitBoost;
     const persp = camera as THREE.PerspectiveCamera;
-    if (persp.isPerspectiveCamera && Math.abs(persp.fov - 38) > 0.08) {
-      persp.fov = 38;
+    if (persp.isPerspectiveCamera && Math.abs(persp.fov - exploreFov) > 0.08) {
+      persp.fov = exploreFov;
       persp.updateProjectionMatrix();
     }
 
@@ -150,8 +155,7 @@ export function CameraRig() {
       return;
     }
 
-    const isCompactViewport = size.width < 680;
-    const distanceScale = isCompactViewport ? 1.28 : 1;
+    const distanceScale = aspect < 0.85 ? 1.48 : size.width < 1060 ? 1.18 : 1;
     const record = getTowerRecord(tower);
     const [tx, tz] = record.schematicPosition;
     const [dirX, , dirZ] = getTowerExtractDirection(tower);

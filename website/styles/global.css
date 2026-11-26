@@ -105,6 +105,45 @@ a {
   cursor: pointer;
 }
 
+.header-mobile-btn {
+  display: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(216, 189, 138, 0.35);
+  background: rgba(216, 189, 138, 0.12);
+  color: #f4e6cb;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mobile-nav-sheet {
+  position: fixed;
+  top: 58px;
+  left: 0;
+  right: 0;
+  background: rgba(13, 18, 22, 0.98);
+  border-bottom: 1px solid rgba(216, 189, 138, 0.3);
+  padding: 14px 4vw 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 46;
+}
+
+.mobile-nav-sheet a,
+.mobile-nav-sheet button {
+  padding: 9px 12px;
+  border-radius: 7px;
+  border: 1px solid rgba(244, 240, 234, 0.12);
+  background: rgba(244, 240, 234, 0.04);
+  color: #f0ece2;
+  font-size: 12.5px;
+  justify-content: flex-start;
+  text-align: left;
+  cursor: pointer;
+}
+
 .concept-pill {
   font-size: 10px;
   letter-spacing: 1.5px;
@@ -726,6 +765,25 @@ input:focus-visible {
   }
 }
 
+@media (max-width: 1140px) {
+  .wordmark span,
+  .header-jump,
+  .header-admin-pill {
+    display: none;
+  }
+
+  .header-mobile-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-nav a[href='#plans'],
+  .header-nav a[href='#advisory'] {
+    display: none;
+  }
+}
+
 @media (max-width: 820px) {
   .studio-header {
     padding: 12px 4vw;
@@ -733,13 +791,6 @@ input:focus-visible {
 
   .wordmark {
     font-size: 16px;
-  }
-
-  .wordmark span,
-  .concept-pill,
-  .header-jump,
-  .header-admin-pill {
-    display: none;
   }
 
   .stage {
@@ -1554,6 +1605,7 @@ input:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .wt-track,
   .interior-3c-track {
     height: auto;
@@ -1826,6 +1878,45 @@ input:focus-visible {
 /* ===========================
  * Interior Customizer, 3D Measure & Save/Tour Controls
  * =========================== */
+.apt3c-studio-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.apt3c-studio-tabs button {
+  padding: 7px 6px;
+  border-radius: 7px;
+  border: 1px solid rgba(244, 240, 234, 0.14);
+  background: rgba(244, 240, 234, 0.03);
+  color: #b7c0b6;
+  font-size: 11px;
+  font-weight: 600;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.apt3c-studio-tabs button.is-active {
+  border-color: #d8bd8a;
+  background: rgba(216, 189, 138, 0.22);
+  color: #f9eed9;
+}
+
+.cust-theme-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.admin-loading {
+  padding: 64px 5vw;
+  color: #d8bd8a;
+  font-size: 14px;
+}
+
 .cust-block {
   display: flex;
   flex-direction: column;
@@ -2594,6 +2685,7 @@ input:focus-visible {
 }
 
 @media (max-width: 960px) {
+
   .adv-grid-wide,
   .adv-grid-three,
   .admin-grid,

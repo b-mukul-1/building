@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { descentPathData, useElevateStore } from '../store/useElevateStore';
 import { useCinemaStore } from '../store/useCinemaStore';
 import { usePlatformStore } from '../store/usePlatformStore';
@@ -37,6 +38,7 @@ export function scrollWindowToProgress(journeyProgress: number, spreadOverride?:
 }
 
 export function StudioHeader() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const activeStage = useElevateStore((s) => s.activeStage);
   const drawerOpen = useCinemaStore((s) => s.drawerOpen);
   const setDrawerOpen = useCinemaStore((s) => s.setDrawerOpen);
@@ -103,7 +105,40 @@ export function StudioHeader() {
         >
           Sales Admin
         </button>
+        <button
+          type="button"
+          id="mobile-nav-btn"
+          className="header-mobile-btn"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-nav-sheet"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        >
+          {mobileMenuOpen ? 'Close ×' : 'Menu ☰'}
+        </button>
       </nav>
+
+      {mobileMenuOpen && (
+        <div id="mobile-nav-sheet" className="mobile-nav-sheet" role="dialog" aria-label="Mobile Navigation">
+          <button type="button" onClick={() => { setMobileMenuOpen(false); scrollWindowToProgress(0, 0); }}>
+            01 · City Aerial Descent
+          </button>
+          <button type="button" onClick={() => { setMobileMenuOpen(false); scrollWindowToProgress(stages[stages.length - 1].progress, 0); }}>
+            07 · Interactive Five Towers
+          </button>
+          <a href="#interior-3c" onClick={() => setMobileMenuOpen(false)}>03 · 3C Theme &amp; Material Customizer</a>
+          <a href="#walkthrough" onClick={() => setMobileMenuOpen(false)}>04 · Photorealistic Walkthrough</a>
+          <a href="#advisory" onClick={() => setMobileMenuOpen(false)}>06 · Comparison, EMI &amp; Enquiry</a>
+          <button type="button" onClick={() => { setMobileMenuOpen(false); setDrawerOpen(true); }}>
+            Cinematics Director (13 Scenes) ▸
+          </button>
+          <button type="button" onClick={() => { setMobileMenuOpen(false); openPresentationMode(); }}>
+            Fullscreen Sales-Gallery Mode ⛶
+          </button>
+          <button type="button" onClick={() => { setMobileMenuOpen(false); setAdminMode(true); }}>
+            Developer Sales Admin ↗
+          </button>
+        </div>
+      )}
     </header>
   );
 }

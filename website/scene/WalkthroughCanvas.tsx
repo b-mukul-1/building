@@ -5,6 +5,7 @@ import type { ApartmentBlueprintData } from '../data/types';
 import { BlueprintSvg3C } from '../components/BlueprintSvg3C';
 import { useWalkthroughStore } from '../store/useWalkthroughStore';
 import { detectWebGLSupport } from './ElevateCanvas';
+import { StudioEnvironment } from './StudioEnvironment';
 import { WalkthroughScene } from './WalkthroughScene';
 
 const BLUEPRINT_DATA = blueprintRaw as unknown as ApartmentBlueprintData;
@@ -19,6 +20,7 @@ export function WalkthroughCanvas({ minimapFovRef }: WalkthroughCanvasProps) {
   const [nearViewport, setNearViewport] = useState(false);
 
   const currentRoomId = useWalkthroughStore((s) => s.currentRoomId);
+  const timeOfDay = useWalkthroughStore((s) => s.timeOfDay);
   const navigateToRoom = useWalkthroughStore((s) => s.navigateToRoom);
 
   useEffect(() => {
@@ -31,7 +33,7 @@ export function WalkthroughCanvas({ minimapFovRef }: WalkthroughCanvasProps) {
       (entries) => {
         if (entries[0]) setNearViewport(entries[0].isIntersecting);
       },
-      { rootMargin: '500px 0px' },
+      { rootMargin: '120px 0px' },
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -63,6 +65,7 @@ export function WalkthroughCanvas({ minimapFovRef }: WalkthroughCanvasProps) {
         gl={{ antialias: true, powerPreference: 'high-performance' }}
       >
         <Suspense fallback={null}>
+          <StudioEnvironment mood={timeOfDay} intensity={timeOfDay === 'nighttime' ? 0.45 : 0.72} />
           <WalkthroughScene minimapFovRef={minimapFovRef} />
         </Suspense>
       </Canvas>

@@ -130,8 +130,11 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
   }, [gltf.scene]);
 
   useEffect(() => {
+    if (nodesByName.Apt3C_Ceiling) {
+      nodesByName.Apt3C_Ceiling.visible = false;
+    }
     applyFinishesToApartmentScene(clonedScene, finishes);
-  }, [clonedScene, finishes]);
+  }, [clonedScene, nodesByName, finishes]);
 
   useEffect(() => {
     return () => {

@@ -174,6 +174,8 @@ const manifest = {
     fileRecord('DB-SCHEMA', 'database/schema.sql', 'schema', 'verified_source_ledger', 'PostgreSQL/SQLite compatible reusable multi-developer schema'),
     fileRecord('DB-SEED', 'database/seed_elevate.sql', 'schema', 'verified_source_ledger', 'Elevate Sector 59 public archive SQL seed'),
     fileRecord('PLATFORM-DOC', 'docs/PLATFORM_ARCHITECTURE.md', 'documentation', 'verified_source_ledger', 'Multi-developer reusable property platform architecture guide'),
+    fileRecord('DEPLOY-DOC', 'docs/DEPLOYMENT.md', 'documentation', 'verified_source_ledger', 'Clean build, MIME/cache, database, and static deployment guide'),
+    fileRecord('AUDIT-REPORT', 'docs/FINAL_AUDIT_REPORT.md', 'documentation', 'verified_source_ledger', 'Independent jury audit defect register and verified check matrix'),
   ],
   externalAcquisitionPipeline: [
     {

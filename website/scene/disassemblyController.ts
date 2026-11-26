@@ -2,6 +2,9 @@ import gsap from 'gsap';
 import type { TowerId } from '../data/types';
 import { useElevateStore } from '../store/useElevateStore';
 
+// Ensure disassembly timelines stay locked to wall-clock time even during initial GPU shader upload
+gsap.ticker.lagSmoothing(0);
+
 let activeDisassemblyTimeline: gsap.core.Timeline | null = null;
 const spreadProxy = { value: 0 };
 

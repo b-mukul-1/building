@@ -1,7 +1,7 @@
 {
   "project": "Conscient × Hines Elevate, Sector 59, Gurugram (Independent Visualization Study)",
   "schemaVersion": "1.6.0",
-  "generatedAt": "2026-11-26T15:01:29.237Z",
+  "generatedAt": "2026-11-26T15:43:21.492Z",
   "provenanceNotice": "All spatial geometry generated in this session is procedural demonstration massing calibrated to HRERA A-01, A-32..A-45, OCs, historical brochure plates, OpenStreetMap Overpass, and Open-Meteo Copernicus DEM 90m. No official developer CAD/BIM, live inventory, or unverified flat numbers are included.",
   "generatedAssets": [
     {
@@ -340,8 +340,8 @@
       "category": "data",
       "status": "verified_source_ledger",
       "exists": true,
-      "bytes": 56012,
-      "sha256": "9021da12dca243c3dc4daa162960e1c1d9c5c829c515ccaa53fc639c0b5998ff",
+      "bytes": 56013,
+      "sha256": "d04e2fbd5d6e495eb4d2a23d4ac0163c07b4a9669b82c6d574bfffb671696ee1",
       "notes": "Shared Type 3C metric coordinate dataset driving SVG blueprint & 3D interior pipeline"
     },
     {
@@ -613,6 +613,26 @@
       "bytes": 4038,
       "sha256": "3bcca5b8e0d694b606098f2f2ce6a395c54ccbd9aaf8a4f044b12b574e0bcd0f",
       "notes": "Multi-developer reusable property platform architecture guide"
+    },
+    {
+      "id": "DEPLOY-DOC",
+      "path": "docs/DEPLOYMENT.md",
+      "category": "documentation",
+      "status": "verified_source_ledger",
+      "exists": true,
+      "bytes": 3513,
+      "sha256": "e07c7a57e516f6b374336f8e1c625066d667951a71526619d25fe14cffb89b2b",
+      "notes": "Clean build, MIME/cache, database, and static deployment guide"
+    },
+    {
+      "id": "AUDIT-REPORT",
+      "path": "docs/FINAL_AUDIT_REPORT.md",
+      "category": "documentation",
+      "status": "verified_source_ledger",
+      "exists": true,
+      "bytes": 8330,
+      "sha256": "0e511c024caa95195fc9914a628354b816d7bd27c91253644f9eaabfa362eaa0",
+      "notes": "Independent jury audit defect register and verified check matrix"
     }
   ],
   "externalAcquisitionPipeline": [

@@ -6,6 +6,7 @@ import { CameraRig } from './CameraRig';
 import { FloorUnitOverlays } from './FloorUnitOverlays';
 import { GeoEnvironmentScene } from './GeoEnvironmentScene';
 import { LightingRig, MasterPlanScene } from './MasterPlanScene';
+import { StudioEnvironment } from './StudioEnvironment';
 
 export function detectWebGLSupport(): boolean {
   if (typeof window === 'undefined') return true;
@@ -28,6 +29,8 @@ export function ElevateCanvas() {
   const webglAvailable = useElevateStore((s) => s.webglAvailable);
   const setWebglAvailable = useElevateStore((s) => s.setWebglAvailable);
 
+  const lightingMode = useElevateStore((s) => s.lightingMode);
+
   useEffect(() => {
     setWebglAvailable(detectWebGLSupport());
   }, [setWebglAvailable]);
@@ -39,7 +42,7 @@ export function ElevateCanvas() {
       (entries) => {
         if (entries[0]) setInView(entries[0].isIntersecting);
       },
-      { rootMargin: '400px 0px' },
+      { rootMargin: '120px 0px' },
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -58,6 +61,7 @@ export function ElevateCanvas() {
         camera={{ fov: 38, near: 1.5, far: 18000, position: [-1120, 680, 1720] }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
       >
+        <StudioEnvironment mood={lightingMode === 'dusk' ? 'dusk' : 'daylight'} intensity={0.78} />
         <LightingRig />
         <GeoEnvironmentScene />
         <MasterPlanScene />

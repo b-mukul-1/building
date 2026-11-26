@@ -3,6 +3,64 @@ import { resolveFinishOption } from '../data/interiorThemes';
 import type { FinishSelection } from '../data/types';
 
 const canvasTextureCache = new Map<string, THREE.CanvasTexture>();
+const bumpTextureCache = new Map<string, THREE.CanvasTexture>();
+
+function getOrCreateBumpTexture(
+  pattern: 'marble' | 'wood' | 'stone' | 'weave' | undefined,
+): THREE.CanvasTexture | null {
+  if (!pattern || typeof document === 'undefined') return null;
+  const existing = bumpTextureCache.get(pattern);
+  if (existing) return existing;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  ctx.fillStyle = '#808080';
+  ctx.fillRect(0, 0, 256, 256);
+
+  if (pattern === 'wood') {
+    for (let y = 0; y < 256; y += 32) {
+      ctx.fillStyle = '#404040';
+      ctx.fillRect(0, y, 256, 2);
+      ctx.fillStyle = '#929292';
+      for (let g = 4; g < 30; g += 5) {
+        ctx.fillRect(0, y + g, 256, 1);
+      }
+    }
+  } else if (pattern === 'marble') {
+    ctx.strokeStyle = '#6c6c6c';
+    ctx.lineWidth = 1.2;
+    for (let i = 0; i < 8; i += 1) {
+      ctx.beginPath();
+      const y0 = i * 32;
+      ctx.moveTo(0, y0);
+      ctx.bezierCurveTo(84, y0 + 16, 172, y0 - 16, 256, y0 + 12);
+      ctx.stroke();
+    }
+  } else if (pattern === 'stone') {
+    for (let i = 0; i < 360; i += 1) {
+      ctx.fillStyle = i % 2 === 0 ? '#9c9c9c' : '#646464';
+      ctx.fillRect((i * 53) % 254, (i * 97) % 254, 2, 2);
+    }
+  } else if (pattern === 'weave') {
+    ctx.fillStyle = '#a0a0a0';
+    for (let i = 0; i < 256; i += 6) {
+      ctx.fillRect(i, 0, 2, 256);
+      ctx.fillRect(0, i, 256, 2);
+    }
+  }
+
+  const bump = new THREE.CanvasTexture(canvas);
+  bump.wrapS = THREE.RepeatWrapping;
+  bump.wrapT = THREE.RepeatWrapping;
+  bump.repeat.set(3, 3);
+  bump.needsUpdate = true;
+  bumpTextureCache.set(pattern, bump);
+  return bump;
+}
 
 function getOrCreateProceduralTexture(
   pattern: 'marble' | 'wood' | 'stone' | 'weave' | undefined,
@@ -86,9 +144,13 @@ export function applyFinishesToApartmentScene(root: THREE.Object3D, finishes: Fi
   const lightOpt = resolveFinishOption('lighting', finishes.lighting);
 
   const floorTex = getOrCreateProceduralTexture(floorOpt.pattern, floorOpt.albedoHex, floorOpt.secondaryHex);
+  const floorBump = getOrCreateBumpTexture(floorOpt.pattern);
   const counterTex = getOrCreateProceduralTexture(counterOpt.pattern, counterOpt.albedoHex, counterOpt.secondaryHex);
+  const counterBump = getOrCreateBumpTexture(counterOpt.pattern);
   const cabTex = getOrCreateProceduralTexture(cabOpt.pattern, cabOpt.albedoHex, cabOpt.secondaryHex);
+  const cabBump = getOrCreateBumpTexture(cabOpt.pattern);
   const fabricTex = getOrCreateProceduralTexture(furnOpt.pattern, furnOpt.albedoHex, furnOpt.secondaryHex);
+  const fabricBump = getOrCreateBumpTexture(furnOpt.pattern);
 
   root.traverse((obj) => {
     const mesh = obj as THREE.Mesh;
@@ -105,9 +167,11 @@ export function applyFinishesToApartmentScene(root: THREE.Object3D, finishes: Fi
         mat.roughness = floorOpt.roughness;
         mat.metalness = floorOpt.metalness;
         mat.map = floorTex;
+        mat.bumpMap = floorBump;
+        mat.bumpScale = floorOpt.pattern === 'wood' ? 0.015 : 0.006;
+        mat.envMapIntensity = 1.05;
         mat.needsUpdate = true;
       } else if (name === 'Mat_EuropeanOak') {
-        // Blend primary flooring selection into oak/timber floors when non-marble selected, or harmonize warmth
         const bedFloorHex =
           floorOpt.id === 'charcoal_slate'
             ? '#474548'
@@ -118,27 +182,37 @@ export function applyFinishesToApartmentScene(root: THREE.Object3D, finishes: Fi
                 : '#8f6944';
         mat.color.set(bedFloorHex);
         mat.roughness = Math.max(0.32, floorOpt.roughness);
+        mat.bumpMap = getOrCreateBumpTexture('wood');
+        mat.bumpScale = 0.014;
         mat.needsUpdate = true;
       } else if (name === 'Mat_AptWallInt' || name === 'Mat_AptWallExt') {
         mat.color.set(wallOpt.albedoHex);
         mat.roughness = wallOpt.roughness;
+        mat.envMapIntensity = 0.65;
       } else if (name === 'Mat_TaupeLacquer') {
         mat.color.set(cabOpt.albedoHex);
         mat.roughness = cabOpt.roughness;
         mat.metalness = cabOpt.metalness;
         mat.map = cabTex;
+        mat.bumpMap = cabBump;
+        mat.bumpScale = 0.008;
         mat.needsUpdate = true;
       } else if (name === 'Mat_CalacattaQuartz') {
         mat.color.set(counterOpt.albedoHex);
         mat.roughness = counterOpt.roughness;
         mat.metalness = counterOpt.metalness;
         mat.map = counterTex;
+        mat.bumpMap = counterBump;
+        mat.bumpScale = 0.005;
+        mat.envMapIntensity = 1.15;
         mat.needsUpdate = true;
       } else if (name === 'Mat_BoucleLinen') {
         mat.color.set(furnOpt.albedoHex);
         mat.roughness = furnOpt.roughness;
         mat.metalness = furnOpt.metalness;
         mat.map = fabricTex;
+        mat.bumpMap = fabricBump;
+        mat.bumpScale = 0.018;
         mat.needsUpdate = true;
       } else if (name === 'Mat_SageVelvet') {
         mat.color.set(furnOpt.secondaryHex ?? '#4f5d4e');

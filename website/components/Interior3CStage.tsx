@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import blueprintRaw from '../data/apartment-3c-blueprint.json';
 import type { ApartmentBlueprintData } from '../data/types';
 import { ApartmentCanvas } from '../scene/ApartmentCanvas';
@@ -60,6 +60,7 @@ export function scrollToInteriorStage(progressOrStage: number, isStageId = false
 export function Interior3CStage() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const lastScrollYRef = useRef(-1);
+  const [studioTab, setStudioTab] = useState<'build' | 'themes' | 'tools'>('build');
 
   const reducedMotion = useElevateStore((s) => s.reducedMotion);
   const webglAvailable = useElevateStore((s) => s.webglAvailable);
@@ -234,168 +235,194 @@ export function Interior3CStage() {
             />
           </label>
 
-          <div className="apt3c-stage-grid" role="tablist" aria-label="10 construction sequence stages">
-            {INTERIOR_STAGES.map((st) => (
+          <div className="apt3c-studio-tabs" role="tablist" aria-label="Interior studio workspaces">
+            {(
+              [
+                ['build', 'Build & Rooms'],
+                ['themes', 'Themes & Finishes'],
+                ['tools', 'Measure & Save'],
+              ] as const
+            ).map(([tid, label]) => (
               <button
-                key={st.id}
+                key={tid}
                 type="button"
                 role="tab"
-                aria-selected={activeStageId === st.id}
-                className={activeStageId === st.id ? 'is-active' : undefined}
-                title={st.title}
-                onClick={() => scrollToInteriorStage(st.id, true)}
+                data-studio-tab={tid}
+                aria-selected={studioTab === tid}
+                className={studioTab === tid ? 'is-active' : undefined}
+                onClick={() => setStudioTab(tid)}
               >
-                <span>{String(st.id).padStart(2, '0')}</span>
-                <small>{st.title.split(' ')[0].replace(/,$/, '')}</small>
+                {label}
               </button>
             ))}
           </div>
 
-          <div className="apt3c-control-group">
-            <span className="group-label">Architectural Walls & Staging</span>
-            <div className="segmented">
-              {(['all', 'cutaway', 'hidden'] as const).map((mode) => (
-                <button
-                  key={mode}
-                  type="button"
-                  aria-pressed={wallMode === mode}
-                  onClick={() => setWallMode(mode)}
-                >
-                  {mode === 'all' ? 'Full Walls' : mode === 'cutaway' ? 'Cutaway' : 'Hide Walls'}
-                </button>
-              ))}
-            </div>
-            <div className="segmented">
-              <button
-                type="button"
-                aria-pressed={!emptyMode}
-                onClick={() => {
-                  setEmptyMode(false);
-                  useInteriorCustomizerStore.getState().setEmptyCompareMode('off');
-                }}
-              >
-                Furnished
-              </button>
-              <button
-                type="button"
-                aria-pressed={emptyMode}
-                onClick={() => {
-                  setEmptyMode(true);
-                  useInteriorCustomizerStore.getState().setEmptyCompareMode('empty');
-                }}
-              >
-                Empty Apt
-              </button>
-            </div>
-          </div>
+          {studioTab === 'build' && (
+            <>
+              <div className="apt3c-stage-grid" role="tablist" aria-label="10 construction sequence stages">
+                {INTERIOR_STAGES.map((st) => (
+                  <button
+                    key={st.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeStageId === st.id}
+                    className={activeStageId === st.id ? 'is-active' : undefined}
+                    title={st.title}
+                    onClick={() => scrollToInteriorStage(st.id, true)}
+                  >
+                    <span>{String(st.id).padStart(2, '0')}</span>
+                    <small>{st.title.split(' ')[0].replace(/,$/, '')}</small>
+                  </button>
+                ))}
+              </div>
 
-          <InteriorCustomizerControls />
-
-          <div className="apt3c-control-group">
-            <span className="group-label">Camera & Atmosphere</span>
-            <div className="segmented">
-              <button
-                type="button"
-                aria-pressed={cameraPreset === 'cinematic'}
-                onClick={() => {
-                  setSelectedRoomId(null, false);
-                  setCameraPreset('cinematic');
-                }}
-              >
-                360° Orbit
-              </button>
-              <button
-                type="button"
-                aria-pressed={cameraPreset === 'top'}
-                onClick={() => {
-                  setSelectedRoomId(null, false);
-                  setCameraPreset('top');
-                }}
-              >
-                Top Plan
-              </button>
-              <button
-                type="button"
-                aria-pressed={lightingPreset === 'evening'}
-                onClick={() =>
-                  setLightingPreset(lightingPreset === 'daylight' ? 'evening' : 'daylight')
-                }
-              >
-                {lightingPreset === 'daylight' ? 'Daylight ☀' : 'Warm Glow ✦'}
-              </button>
-            </div>
-          </div>
-
-          <div className="apt3c-control-group">
-            <div className="apt3c-section-row">
-              <span className="group-label">Live Section Plane Clipping</span>
-              <button
-                type="button"
-                className={sectionEnabled ? 'toggle-pill is-on' : 'toggle-pill'}
-                aria-pressed={sectionEnabled}
-                onClick={() => setSectionEnabled(!sectionEnabled)}
-              >
-                {sectionEnabled ? 'Section ON' : 'Section OFF'}
-              </button>
-            </div>
-            {sectionEnabled && (
-              <div className="apt3c-section-controls">
+              <div className="apt3c-control-group">
+                <span className="group-label">Architectural Walls & Staging</span>
+                <div className="segmented">
+                  {(['all', 'cutaway', 'hidden'] as const).map((mode) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      aria-pressed={wallMode === mode}
+                      onClick={() => setWallMode(mode)}
+                    >
+                      {mode === 'all' ? 'Full Walls' : mode === 'cutaway' ? 'Cutaway' : 'Hide Walls'}
+                    </button>
+                  ))}
+                </div>
                 <div className="segmented">
                   <button
                     type="button"
-                    aria-pressed={sectionAxis === 'y'}
-                    onClick={() => setSectionAxis('y')}
+                    aria-pressed={!emptyMode}
+                    onClick={() => {
+                      setEmptyMode(false);
+                      useInteriorCustomizerStore.getState().setEmptyCompareMode('off');
+                    }}
                   >
-                    Height Cut (Y)
+                    Furnished
                   </button>
                   <button
                     type="button"
-                    aria-pressed={sectionAxis === 'x'}
-                    onClick={() => setSectionAxis('x')}
+                    aria-pressed={emptyMode}
+                    onClick={() => {
+                      setEmptyMode(true);
+                      useInteriorCustomizerStore.getState().setEmptyCompareMode('empty');
+                    }}
                   >
-                    Cross Slice (X)
+                    Empty Apt
                   </button>
                 </div>
-                <label className="slider-row">
-                  <span>
-                    Cut Plane:{' '}
-                    {sectionAxis === 'y'
-                      ? `${sectionCutValue.toFixed(2)} m above slab`
-                      : `${sectionCutValue.toFixed(2)} m East-West`}
-                  </span>
-                  <input
-                    type="range"
-                    min={sectionAxis === 'y' ? 0.35 : -6.5}
-                    max={sectionAxis === 'y' ? 3.2 : 6.5}
-                    step={0.05}
-                    value={sectionCutValue}
-                    aria-label="Live WebGL section plane cut coordinate"
-                    onChange={(e) => setSectionCutValue(Number(e.target.value))}
-                  />
-                </label>
               </div>
-            )}
-          </div>
 
-          <div className="apt3c-control-group">
-            <span className="group-label">Inspect Room (Click 3D, Blueprint, or Pill)</span>
-            <div className="apt3c-room-pills">
-              {SELECTABLE_ROOM_ORDER.map((rid) => {
-                const rm = BLUEPRINT_DATA.rooms.find((r) => r.id === rid);
-                if (!rm) return null;
-                return (
+              <div className="apt3c-control-group">
+                <span className="group-label">Camera & Atmosphere</span>
+                <div className="segmented">
                   <button
-                    key={rid}
                     type="button"
-                    aria-pressed={selectedRoomId === rid}
-                    onClick={() => setSelectedRoomId(selectedRoomId === rid ? null : rid, true)}
+                    aria-pressed={cameraPreset === 'cinematic'}
+                    onClick={() => {
+                      setSelectedRoomId(null, false);
+                      setCameraPreset('cinematic');
+                    }}
                   >
-                    {rm.name}
+                    360° Orbit
                   </button>
-                );
-              })}
-            </div>
-          </div>
+                  <button
+                    type="button"
+                    aria-pressed={cameraPreset === 'top'}
+                    onClick={() => {
+                      setSelectedRoomId(null, false);
+                      setCameraPreset('top');
+                    }}
+                  >
+                    Top Plan
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={lightingPreset === 'evening'}
+                    onClick={() =>
+                      setLightingPreset(lightingPreset === 'daylight' ? 'evening' : 'daylight')
+                    }
+                  >
+                    {lightingPreset === 'daylight' ? 'Daylight ☀' : 'Warm Glow ✦'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="apt3c-control-group">
+                <div className="apt3c-section-row">
+                  <span className="group-label">Live Section Plane Clipping</span>
+                  <button
+                    type="button"
+                    className={sectionEnabled ? 'toggle-pill is-on' : 'toggle-pill'}
+                    aria-pressed={sectionEnabled}
+                    onClick={() => setSectionEnabled(!sectionEnabled)}
+                  >
+                    {sectionEnabled ? 'Section ON' : 'Section OFF'}
+                  </button>
+                </div>
+                {sectionEnabled && (
+                  <div className="apt3c-section-controls">
+                    <div className="segmented">
+                      <button
+                        type="button"
+                        aria-pressed={sectionAxis === 'y'}
+                        onClick={() => setSectionAxis('y')}
+                      >
+                        Height Cut (Y)
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={sectionAxis === 'x'}
+                        onClick={() => setSectionAxis('x')}
+                      >
+                        Cross Slice (X)
+                      </button>
+                    </div>
+                    <label className="slider-row">
+                      <span>
+                        Cut Plane:{' '}
+                        {sectionAxis === 'y'
+                          ? `${sectionCutValue.toFixed(2)} m above slab`
+                          : `${sectionCutValue.toFixed(2)} m East-West`}
+                      </span>
+                      <input
+                        type="range"
+                        min={sectionAxis === 'y' ? 0.35 : -6.5}
+                        max={sectionAxis === 'y' ? 3.2 : 6.5}
+                        step={0.05}
+                        value={sectionCutValue}
+                        aria-label="Live WebGL section plane cut coordinate"
+                        onChange={(e) => setSectionCutValue(Number(e.target.value))}
+                      />
+                    </label>
+                  </div>
+                )}
+              </div>
+
+              <div className="apt3c-control-group">
+                <span className="group-label">Inspect Room (Click 3D, Blueprint, or Pill)</span>
+                <div className="apt3c-room-pills">
+                  {SELECTABLE_ROOM_ORDER.map((rid) => {
+                    const rm = BLUEPRINT_DATA.rooms.find((r) => r.id === rid);
+                    if (!rm) return null;
+                    return (
+                      <button
+                        key={rid}
+                        type="button"
+                        aria-pressed={selectedRoomId === rid}
+                        onClick={() => setSelectedRoomId(selectedRoomId === rid ? null : rid, true)}
+                      >
+                        {rm.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </>
+          )}
+
+          {studioTab !== 'build' && <InteriorCustomizerControls mode={studioTab} />}
 
           <div className="apt3c-room-readout" aria-live="polite">
             {selectedRoom ? (

@@ -208,7 +208,6 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
   const currentRoomId = useWalkthroughStore((s) => s.currentRoomId);
   const navigateToRoom = useWalkthroughStore((s) => s.navigateToRoom);
   const finishes = useInteriorCustomizerStore((s) => s.finishes);
-  const emptyCompareMode = useInteriorCustomizerStore((s) => s.emptyCompareMode);
 
   const solar = useMemo(() => computeGurugramSolarProfile(timeOfDay), [timeOfDay]);
   const balconyCtx = useMemo(
@@ -263,10 +262,9 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
   }, [clonedApt, finishes]);
 
   useEffect(() => {
-    const empty = emptyCompareMode === 'empty';
-    if (nodes.Apt3C_Furniture) nodes.Apt3C_Furniture.visible = !empty;
-    if (nodes.Apt3C_Decor_Lighting) nodes.Apt3C_Decor_Lighting.visible = !empty;
-  }, [nodes, emptyCompareMode]);
+    if (nodes.Apt3C_Furniture) nodes.Apt3C_Furniture.visible = true;
+    if (nodes.Apt3C_Decor_Lighting) nodes.Apt3C_Decor_Lighting.visible = true;
+  }, [nodes]);
 
   useEffect(() => {
     return () => {

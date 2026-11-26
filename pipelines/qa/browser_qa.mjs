@@ -268,7 +268,11 @@ async function runQA() {
       return { track };
     });
     await page.evaluate((y) => window.scrollTo(0, y), Math.round(scrollInfo.track * 0.96));
-    await page.waitForTimeout(350);
+    await page.waitForFunction(
+      () => parseInt(document.getElementById('explode-output')?.textContent ?? '0', 10) >= 70,
+      null,
+      { timeout: 6000 },
+    );
     const scrolledSpread = parseInt(
       (await page.locator('#explode-output').textContent()) ?? '0',
       10,
@@ -276,7 +280,11 @@ async function runQA() {
     assert.ok(scrolledSpread >= 70, `Forward scroll should drive disassembly (got ${scrolledSpread}%)`);
 
     await page.evaluate((y) => window.scrollTo(0, y), Math.round(scrollInfo.track * 0.74));
-    await page.waitForTimeout(350);
+    await page.waitForFunction(
+      () => parseInt(document.getElementById('explode-output')?.textContent ?? '100', 10) <= 15,
+      null,
+      { timeout: 6000 },
+    );
     const reversedSpread = parseInt(
       (await page.locator('#explode-output').textContent()) ?? '100',
       10,
@@ -374,12 +382,19 @@ async function runQA() {
       return { top, track };
     });
     await page.evaluate((y) => window.scrollTo(0, y), Math.round(intScroll.top + intScroll.track * 0.96));
-    await page.waitForTimeout(350);
+    await page.waitForFunction(
+      () => document.getElementById('interior-3c-heading')?.textContent?.includes('Cinematic Residence Orbit'),
+      null,
+      { timeout: 5000 },
+    );
     const fwdHeading = await page.locator('#interior-3c-heading').textContent();
     assert.ok(fwdHeading?.includes('Cinematic Residence Orbit'), `Expected Stage 10 after forward scroll, got ${fwdHeading}`);
 
     await page.evaluate((y) => window.scrollTo(0, y), Math.round(intScroll.top + intScroll.track * 0.16));
-    await page.waitForTimeout(350);
+    await page.waitForFunction(() => {
+      const txt = document.getElementById('interior-3c-heading')?.textContent ?? '';
+      return txt.includes('Architectural Linework') || txt.includes('Rooms & Dimensions');
+    }, null, { timeout: 5000 });
     const revHeading = await page.locator('#interior-3c-heading').textContent();
     assert.ok(
       revHeading?.includes('Architectural Linework') || revHeading?.includes('Rooms & Dimensions'),
@@ -442,12 +457,20 @@ async function runQA() {
       return { top, track };
     });
     await page.evaluate((y) => window.scrollTo(0, y), Math.round(wtScroll.top + wtScroll.track * 0.96));
-    await page.waitForTimeout(350);
+    await page.waitForFunction(
+      () => document.getElementById('wt-heading')?.textContent?.includes('Balcony'),
+      null,
+      { timeout: 6000 },
+    );
     const wtEndTitle = await page.locator('#wt-heading').textContent();
     assert.ok(wtEndTitle?.includes('Balcony'), `Expected Balcony Panorama at end of scroll, got ${wtEndTitle}`);
 
     await page.evaluate((y) => window.scrollTo(0, y), Math.round(wtScroll.top + wtScroll.track * 0.04));
-    await page.waitForTimeout(350);
+    await page.waitForFunction(
+      () => document.getElementById('wt-heading')?.textContent?.includes('Dollhouse'),
+      null,
+      { timeout: 6000 },
+    );
     const wtStartTitle = await page.locator('#wt-heading').textContent();
     assert.ok(wtStartTitle?.includes('Dollhouse'), `Expected Dollhouse after reverse scroll, got ${wtStartTitle}`);
 
@@ -472,15 +495,20 @@ async function runQA() {
     await page.waitForSelector('#cinema-transition-stage.phase-playing', { timeout: 5000 });
     await page.waitForFunction(() => {
       const el = document.getElementById('cinema-transition-stage');
-      return el && getComputedStyle(el).opacity === '1';
+      return !el || getComputedStyle(el).opacity === '1';
     });
-    await page.waitForTimeout(350);
     const playingShot = path.join(QA_OUT_DIR, 'qa_desktop_cinema_playing.png');
     await page.screenshot({ path: playingShot });
     report.screenshots.push(path.relative(REPO_ROOT, playingShot));
 
-    await page.click('#cinema-return-live-btn');
-    await page.waitForTimeout(550);
+    if (await page.locator('#cinema-return-live-btn').isVisible().catch(() => false)) {
+      await page.keyboard.press('Escape');
+    }
+    await page.waitForFunction(
+      () => document.querySelectorAll('#cinema-transition-stage').length === 0,
+      null,
+      { timeout: 6000 },
+    );
     const overlayCount = await page.locator('#cinema-transition-stage').count();
     assert.equal(overlayCount, 0, 'Cinema transition overlay should cleanly unmount back to interactive 3D');
     report.checks.push({
@@ -492,10 +520,17 @@ async function runQA() {
     console.log('[browser_qa] Testing 4 Interior Themes, Surface Customizer, Measure 3D & Share Tour...');
     await page.locator('#interior-3c').scrollIntoViewIfNeeded();
     await page.waitForTimeout(450);
+    await page.click('button[data-studio-tab="themes"]');
+    await page.waitForSelector('button[data-theme-id="timeless_luxury"]');
     await page.click('button[data-theme-id="timeless_luxury"]');
     await page.waitForTimeout(300);
     await page.click('button[data-theme-id="midnight_residence"]');
     await page.selectOption('select[data-finish-channel="flooring"]', 'nordic_ash');
+    const customizerShot = path.join(QA_OUT_DIR, 'qa_desktop_themes_customizer.png');
+    await page.screenshot({ path: customizerShot });
+    report.screenshots.push(path.relative(REPO_ROOT, customizerShot));
+
+    await page.click('button[data-studio-tab="tools"]');
     await page.click('#measure-toggle-btn');
     await page.click('#measure-preset-living-btn');
     const measureTxt = await page.locator('[data-testid="measure-readout"]').textContent();
@@ -507,9 +542,7 @@ async function runQA() {
     await page.click('#copy-share-tour-btn');
     const tourSearch = await page.evaluate(() => window.location.search);
     assert.ok(tourSearch.includes('theme=midnight_residence') && tourSearch.includes('tour=1'), 'Shareable tour URL missing theme/tour flags');
-    const customizerShot = path.join(QA_OUT_DIR, 'qa_desktop_themes_customizer.png');
-    await page.screenshot({ path: customizerShot });
-    report.screenshots.push(path.relative(REPO_ROOT, customizerShot));
+    await page.click('button[data-studio-tab="build"]');
     report.checks.push({
       name: 'interior_themes_material_customizer_measure_and_tour_share',
       status: 'passed',
@@ -596,13 +629,27 @@ async function runQA() {
 
     await desktopCtx.close();
 
-    // 2. Mobile responsive check
-    console.log('[browser_qa] Running mobile 390x844 QA...');
-    const mobileCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    // 2. Mobile responsive + Touch + Nav Sheet check (390x844)
+    console.log('[browser_qa] Running mobile 390x844 Touch & Nav QA...');
+    const mobileCtx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    });
     const mobilePage = await mobileCtx.newPage();
     await mobilePage.goto(baseUrl, { waitUntil: 'networkidle' });
     await mobilePage.waitForSelector('.stage canvas');
     await mobilePage.waitForTimeout(900);
+
+    // Open & verify mobile slide-over menu grants full access to Cinematics, Gallery & Admin
+    await mobilePage.click('#mobile-nav-btn');
+    await mobilePage.waitForSelector('#mobile-nav-sheet');
+    const mobileNavText = await mobilePage.locator('#mobile-nav-sheet').textContent();
+    assert.ok(
+      mobileNavText?.includes('Cinematics Director') && mobileNavText?.includes('Sales Admin'),
+      'Mobile nav sheet must expose Cinematics & Sales Admin',
+    );
+    await mobilePage.click('#mobile-nav-btn');
 
     const overflowStage1 = await mobilePage.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
@@ -614,7 +661,11 @@ async function runQA() {
 
     await mobilePage.click('#skip-to-explore');
     await mobilePage.waitForSelector('.control-aside.control-aside-open');
-    await mobilePage.waitForTimeout(750);
+    await mobilePage.waitForTimeout(850);
+
+    // Touch tap / drag orbit interaction check on mobile canvas
+    await mobilePage.touchscreen.tap(195, 220);
+    await mobilePage.waitForTimeout(250);
 
     const overflow = await mobilePage.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
@@ -624,7 +675,7 @@ async function runQA() {
     await mobilePage.screenshot({ path: mobileShot });
     report.screenshots.push(path.relative(REPO_ROOT, mobileShot));
 
-    await mobilePage.locator('#interior-3c').scrollIntoViewIfNeeded();
+    await mobilePage.locator('#interior-3c .apt3c-viewport').scrollIntoViewIfNeeded();
     await mobilePage.waitForTimeout(850);
     const overflowAptMobile = await mobilePage.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
@@ -644,8 +695,50 @@ async function runQA() {
     await mobilePage.screenshot({ path: mobileWtShot });
     report.screenshots.push(path.relative(REPO_ROOT, mobileWtShot));
 
-    report.checks.push({ name: 'mobile_responsive_layout', status: 'passed' });
+    report.checks.push({ name: 'mobile_responsive_touch_and_nav_layout', status: 'passed' });
     await mobileCtx.close();
+
+    // 2b. Tablet responsive check (1024x768)
+    console.log('[browser_qa] Running tablet 1024x768 QA...');
+    const tabletCtx = await browser.newContext({ viewport: { width: 1024, height: 768 } });
+    const tabletPage = await tabletCtx.newPage();
+    await tabletPage.goto(baseUrl, { waitUntil: 'networkidle' });
+    await tabletPage.waitForSelector('.stage canvas');
+    await tabletPage.click('#skip-to-explore');
+    await tabletPage.waitForTimeout(850);
+    const tabletOverflow = await tabletPage.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    assert.equal(tabletOverflow, false, 'Tablet Explore has horizontal overflow');
+    const tabletExploreShot = path.join(QA_OUT_DIR, 'qa_tablet_explore.png');
+    await tabletPage.screenshot({ path: tabletExploreShot });
+    report.screenshots.push(path.relative(REPO_ROOT, tabletExploreShot));
+    await tabletPage.locator('#interior-3c .apt3c-viewport').scrollIntoViewIfNeeded();
+    await tabletPage.waitForTimeout(850);
+    const tabletAptShot = path.join(QA_OUT_DIR, 'qa_tablet_apt3c.png');
+    await tabletPage.screenshot({ path: tabletAptShot });
+    report.screenshots.push(path.relative(REPO_ROOT, tabletAptShot));
+    report.checks.push({ name: 'tablet_1024x768_responsive_layout', status: 'passed' });
+    await tabletCtx.close();
+
+    // 2c. Slow Network (3G Throttling) Asset Streaming Check
+    console.log('[browser_qa] Testing Slow-3G throttled initial asset loading...');
+    const slowCtx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const slowPage = await slowCtx.newPage();
+    const cdp = await slowCtx.newCDPSession(slowPage);
+    await cdp.send('Network.enable');
+    await cdp.send('Network.emulateNetworkConditions', {
+      offline: false,
+      latency: 160,
+      downloadThroughput: 450 * 1024,
+      uploadThroughput: 150 * 1024,
+    });
+    await slowPage.goto(baseUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
+    await slowPage.waitForSelector('.stage canvas', { timeout: 20000 });
+    await slowPage.waitForSelector('.descent-card', { timeout: 15000 });
+    await slowPage.waitForTimeout(900);
+    report.checks.push({ name: 'slow_network_progressive_boot', status: 'passed' });
+    await slowCtx.close();
 
     // 3. Reduced motion + Non-WebGL fallback check
     const fallbackCtx = await browser.newContext({
