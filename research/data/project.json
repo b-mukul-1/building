@@ -69,8 +69,8 @@
       "topRecordedFloor": 31,
       "units": 120,
       "schematicPosition": [
-        32,
-        -42
+        34,
+        -40
       ],
       "typicalSlots": [
         "3B",
@@ -92,7 +92,7 @@
       "topRecordedFloor": 33,
       "units": 128,
       "schematicPosition": [
-        32,
+        34,
         18
       ],
       "typicalSlots": [
@@ -116,7 +116,7 @@
       "units": 60,
       "schematicPosition": [
         0,
-        56
+        58
       ],
       "typicalSlots": [
         "4",
@@ -133,7 +133,7 @@
       "topRecordedFloor": 33,
       "units": 128,
       "schematicPosition": [
-        -32,
+        -34,
         18
       ],
       "typicalSlots": [
@@ -163,8 +163,8 @@
       "topRecordedFloor": 31,
       "units": 120,
       "schematicPosition": [
-        -32,
-        -42
+        -34,
+        -40
       ],
       "typicalSlots": [
         "3B",

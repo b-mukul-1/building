@@ -1,7 +1,7 @@
 # Architectural Validation & Data Provenance Audit
 
 > **Project:** Conscient × Hines Elevate, Sector 59, Gurugram  
-> **Generated:** 2026-11-26 12:22 UTC  
+> **Generated:** 2026-11-26 12:35 UTC  
 > **Method:** Direct inspection of Haryana DTCP Occupation Certificates (`MTMwNw==`, `MTU0Mw==`, `MTY5NA==`), HRERA Phase I (`307`) & Phase II (`1395`) HTML filings and 19 official CAD PDF sheets (`A-01`, `A-32`–`A-45`), 35-page brochure mirror, Conscient / Elevate Homes pages, and OpenStreetMap Overpass queries.
 
 ---
@@ -36,7 +36,7 @@
 ## 3. Approximate / Demonstration Geometry
 
 - **True-North Orientation Reconciliation:** Triangulation across HRERA `A-01`, brochure p.7 compass arrow, and OpenStreetMap Sector 59 road vectors confirms the **60 m Sector Road + 12 m Service Road (`153.76 m` frontage)** sits along the **North / North-North-West (`-Z`)** boundary, with Towers E & A flanking the North Social Club (`G+1`), Towers D & B flanking the Central Water Spine & Pool (`47.95 m` + `25.4 m`), and Tower C closing the South end of the courtyard.
-- **3D Scene Coordinates:** Current 3D tower centroids (`±32 m` E-W, `-42 / +18 / +56 m` N-S) and stepped wing blocks in `models/source/elevate_master_schematic.blend` are **calibrated demonstration geometry** matching `A-01` proportions and real `3.35 m` floor heights, NOT survey-grade DWG/BIM coordinates.
+- **3D Scene Coordinates & Procedural Modeling Approximations:** Current 3D tower centroids (`±34 m` E-W, `-40 / +18 / +58 m` N-S), articulated H-wing setbacks (`A-01`/`A-32`/`A-40`), `1.8 m` L-shaped balcony cantilevers, `1.2 m` glass railings, RBTA `4.55 m` portal crowns, stone-clad arcade, Social/Active clubs, water spine, sports courts, and procedural palm/canopy flora in `models/source/elevate_master_{detailed,medium,lightweight}.blend` are **demonstration geometry calibrated to HRERA CAD & brochure plates**, NOT as-built survey DWG/BIM meshes. Interior room partitions inside the tower massing remain unmodeled until Phase II interior modeling (`UNIT-3C`).
 - **OpenStreetMap Context (`research/osm/sector59_context.geojson`):** Contains 156 features across Sector 59 arterials (Golf Course Extension Road, Golf Course Road, Maidawas Road, Samrat Nagbhatt Gurjar Road), with 57 generic building ways mapped; Elevate's 5 towers are unmapped in OSM.
 
 ---

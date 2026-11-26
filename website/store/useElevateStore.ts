@@ -3,6 +3,7 @@ import projectJson from '../data/project.json';
 import type {
   CameraMode,
   LightingMode,
+  ModelLod,
   ProjectData,
   SerializableSceneState,
   TowerId,
@@ -102,6 +103,7 @@ interface ElevateStoreState extends SerializableSceneState {
   reducedMotion: boolean;
   webglAvailable: boolean;
   modelSource: 'blender-glb' | 'procedural-fallback';
+  modelLod: ModelLod;
   resetCounter: number;
 
   selectTower: (id: TowerId) => void;
@@ -111,6 +113,7 @@ interface ElevateStoreState extends SerializableSceneState {
   setSlotIndex: (index: number | null) => void;
   setCameraMode: (mode: CameraMode) => void;
   setLightingMode: (mode: LightingMode) => void;
+  setModelLod: (lod: ModelLod) => void;
   setReducedMotion: (reduced: boolean) => void;
   setWebglAvailable: (available: boolean) => void;
   setModelSource: (source: 'blender-glb' | 'procedural-fallback') => void;
@@ -128,6 +131,7 @@ export const useElevateStore = create<ElevateStoreState>((set) => ({
   reducedMotion: false,
   webglAvailable: true,
   modelSource: 'procedural-fallback',
+  modelLod: 'medium',
   resetCounter: 0,
 
   selectTower: (id) =>
@@ -170,6 +174,7 @@ export const useElevateStore = create<ElevateStoreState>((set) => ({
 
   setCameraMode: (cameraMode) => set({ cameraMode }),
   setLightingMode: (lightingMode) => set({ lightingMode }),
+  setModelLod: (modelLod) => set({ modelLod }),
   setReducedMotion: (reducedMotion) => set({ reducedMotion }),
   setWebglAvailable: (webglAvailable) => set({ webglAvailable }),
   setModelSource: (modelSource) => set({ modelSource }),

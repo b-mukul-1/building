@@ -1,38 +1,36 @@
 # PROGRESS.md — Studio Execution & Milestone Log
 
 ## Session 1 — 2026-11-26 (Environment Setup & Vertical Pipeline Verification)
-- Audited hardware/binaries (`Node v24.18.0`, `Git 2.50.1`, `Python 3.9.6 / 3.12.15 / Blender 3.13.13`, `Blender 5.3.0`, `FFmpeg 7.1` via `imageio-ffmpeg`, `Brave Browser 156.1.98.63`).
-- Established `research/`, `models/`, `cinematic/`, `textures/`, `website/`, `public/`, and `pipelines/` directories.
-- Migrated starter to React 19, TypeScript 7, Vite 8, Three.js, React Three Fiber 9, Drei 10, GSAP 3, Zustand 5, and Vitest 5 (`milestone-1-r3f-stack`).
-- Built & verified Blender headless modeling/render, `@gltf-transform` Draco optimization, FFmpeg video/WebP encoding, and Playwright visual QA (`milestone-2-pipelines-qa`).
+- Audited binaries (`Node v24.18.0`, `Git 2.50.1`, `Python 3.9.6 / 3.12.15 / Blender 3.13.13`, `Blender 5.3.0`, `FFmpeg 7.1` via `imageio-ffmpeg`, `Brave Browser 156.1.98.63`).
+- Created studio directory hierarchy and migrated web app to React 19, TypeScript 7, Vite 8, Three.js, React Three Fiber 9, Drei 10, GSAP 3, Zustand 5, and Vitest 5 (`milestone-1-r3f-stack`).
+- Established Blender CLI, `@gltf-transform` Draco optimization, FFmpeg video/WebP encoding, and Playwright visual QA (`milestone-2-pipelines-qa`).
+
+## Session 2 — 2026-11-26 (Primary Architectural Research & Data Reconciliation)
+- Collected and extracted primary sources from Conscient, Elevate Homes, HRERA Phase I (`307`) & Phase II (`1395`), 3 DTCP Occupation Certificates, 19 official HRERA CAD PDFs (`A-01`, `A-31`–`A-45`), 35-page brochure mirror, and OpenStreetMap Overpass (`milestone-3-architectural-research`).
+- Produced `project.json`, `towers.json`, `apartment-layouts.json`, `amenities.json`, `sources.json`, `sector59_context.geojson`, and `architectural-validation.md`.
 
 ---
 
-## Session 2 — 2026-11-26 (Primary Architectural Research, Extraction & Demonstration Massing Upgrade)
+## Session 3 — 2026-11-26 (Procedural Blender Architectural Pipeline, Multi-LOD GLBs & 6-View Cycles QA)
 
-### 1. Primary Source Acquisition & Document Extraction
-- Retrieved public HTTP 200 documents from `conscient.in/elevate/`, `elevatehomes.co.in/projects-elevate/`, `haryanarera.gov.in` Phase I (`307`) & Phase II (`1395`), all three DTCP Occupation Certificates (`MTMwNw==`, `MTU0Mw==`, `MTY5NA==`), the 35-page brochure mirror, and OpenStreetMap Overpass (`1,012` local elements + `1.2 km` arterial network including Golf Course Extension Road, Golf Course Road, Maidawas Road, and Samrat Nagbhatt Gurjar Road).
-- Recorded `https://www.hines.com/properties/elevate` as `HTTP 403` (WAF-protected; not bypassed; corroborated via public search summaries).
-- Downloaded and rendered 19 official HRERA CAD PDF sheets (`A-01`, `A-31`–`A-45`, demarcation, zoning) and all 3 scanned OCs using `PyMuPDF` (`fitz`) inside `.venv`.
+### 1. Modular Blender Python Architecture (`pipelines/blender/`)
+- `materials.py`: Procedural PBR material suite (`Mat_IvoryPlaster`, `Mat_TravertineStone`, `Mat_StiltStone`, `Mat_BronzeFrame`, `Mat_ArchGlass`, `Mat_BalconyGlass`, `Mat_GRCJaali`, `Mat_TimberDeck`, `Mat_WaterSurface`, `Mat_PaverStone`, `Mat_LawnTurf`, `Mat_PalmFoliage`, `Mat_JacarandaBloom`, `Mat_TreeBark`, `Mat_AsphaltRoad`, `Mat_SportsTurf`, `Mat_TennisCourt`, `Mat_TerrainEarth`) tuned for both Cycles procedural bump and WebGL/glTF 2.0 base-color fidelity.
+- `geometry_utils.py`: Reusable BMesh primitives, annular rotonda courts, two-tier arching Royal Palms, and layered canopy/Jacaranda trees.
+- `tower_builder.py`: Parametric H-wing 4-unit towers (`A, B, D, E`) and twin-wing panoramic Tower C (`49'3"` front decks), projecting `1.8 m` L-shaped balconies, `1.2 m` tinted glass balustrades, recessed dark UPVC glazing, vertical GRC Jaali core screens, double-height travertine stilt podiums (`+9.0 m`), stepped setbacks (`S+29/S+31`, `S+31/S+33`), and `4.55 m` RBTA rooftop portal crowns across `163` individually addressable `TW_{id}_F{00..NN}` nodes.
+- `landscape_builder.py`: Angled North `60 m` Sector Road & `12 m` Service Road frontage, West `6 m` Revenue Rasta, Rotonda arrival court & basement ramps, colonnaded stone-clad Arcade (`Mat_TimberDeck` soffit), Social Club (`G+1`), Central Water Spine (`47.95 m`) + Cascading Waterfall + Active Club Pool (`15×25.4 m`) + double-height glass gym, Amphitheatre, Football & Tennis courts, Commercial (`G+1`), EWS (`S+6`), palm avenues, and Sector 59 / Aravalli backdrop terrain.
+- `lod_exporter.py`: Automated `detailed` (LOD0), `medium` (LOD1), and `lightweight` (LOD2) `.blend` & raw `.glb` exports.
+- `cycles_renderer.py`: Automated physical sky (`MULTIPLE_SCATTERING`) + golden-hour sun + pavilion interior glow rendering across **6 reference-aligned Cycles CPU viewpoints** (`1280×720`, 28 denoised samples, `8.57s`–`18.19s`/frame).
 
-### 2. Architectural Breakthroughs & Reconciliations
-- **True-North Orientation & Site Layout:** Reconciled HRERA `A-01`, brochure p.7 compass, and OSM road vectors—confirming the `60 m` Sector Road + `12 m` Service Road (`153.76 m` frontage) bounds the **North / North-North-West (`-Z`)** edge, flanked by Towers E/A (North), Social Club (`G+1`), Central Water Spine (`47.945 m`) + Pool (`15×25.4 m`), Towers D/B (Mid), and Tower C (South).
-- **Tower D & Tower E Floor-Type Resolution:** Extracted `A-32`/`A-33`/`A-34` (Tower D) and `A-40`/`A-41`/`A-42` (Tower E) and reconciled exact unit counts from HRERA `1395` (`Tower D: 31×3A + 64×3B + 33×3C = 128`; `Tower E: 31×3A + 29×3B + 60×3C = 120`) and stepped wing heights (`+1.00 m` ground, `+5.65 m` service, `+9.00 m` 1st floor, `3.35 m` floor-to-floor, up to `+128.55 m` Tower D water tank / `+121.85 m` Tower E water tank).
-- **Structured Research Deliverables:** Generated via `pipelines/research/build_research_datasets.py`:
-  - `research/data/project.json`, `towers.json`, `apartment-layouts.json`, `amenities.json`, `sources.json`
-  - `research/osm/sector59_context.geojson`
-  - `research/architectural-validation.md`
+### 2. Iterative Visual Critique & Fixes Applied
+1. Diagnosed headless Cycles Metal stall vs Cycles CPU (`0.31s` smoke, `8.5–18.2s` full 720p denoised render) and standardized on Cycles CPU.
+2. Corrected `view_01`/`view_06` framing to capture full stepped rooftop portal crowns, lowered `view_02` camera lens to `18.5 mm` to include the Central Water Spine foreground + Tower C full height, repositioned `view_03` onto Tower A's 7th-floor balcony behind the glass balustrade, cleared pier occlusion in `view_04`, and refined `view_05` pool/waterfall/Active Club framing.
+3. Replaced flat horizontal palm bars with sculpted two-tier arching fronds and recessed Tower C's vertical GRC Jaali center spine.
+4. Fixed glTF 2.0 Base Color export for procedural PBR shaders (unlinked `Base Color` default tints while preserving Cycles procedural noise Bump) so WebGL rendering matches Cycles colors 1:1.
 
-### 3. Demonstration Geometry & QA Verification
-- Upgraded `pipelines/blender/generate_elevate_master.py` and `website/` to 1:1 metric demonstration massing with true-north orientation, stepped upper setbacks (`S+29/S+31`, `S+31/S+33`), EWS (`S+6`), Commercial (`G+1`), Social Club (`G+1`), and room-dimension schedules in `BlueprintSection.tsx`.
-- **Verification Results:**
-  - `npm run pipeline:blender`: Built `elevate_master_schematic.blend` & raw GLB (`119,224` bytes, `5` towers, `163` floor nodes); rendered `elevate_master_hero.png` (`1,530,808` bytes, `0.88s` via `BLENDER_EEVEE`).
-  - `npm run pipeline:optimize`: Compressed GLB (`110,764` bytes, `7.1%` reduction) synced to `public/assets/models/elevate_master_schematic.glb`.
-  - `npm run pipeline:video` & `pipeline:manifest`: Updated MP4 (`451,326` bytes), WebM (`170,270` bytes), WebP poster (`68,976` bytes), and `ASSET_MANIFEST.json`.
-  - `npm run typecheck`: Passed (`0` errors).
-  - `npm test`: Passed (`6/6` Vitest tests reconciling `556` main units, all floor schedules, room tables, and store invariants).
-  - `npm run build` & `npm run qa:browser`: Passed (`5/5` Playwright checks; `0` console/page/network errors; screenshots visually verified).
-
-### 4. Next Planned Steps
-1. **GEO-01 & City Flyover:** Build attributed Gurugram Sector 59 fly-in camera path using `research/osm/sector59_context.geojson` road vectors (`Golf Course Extension Road` → `12 m` service road → arrival rotunda).
-2. **Type 3C Animated SVG Blueprint & 3D Construction Stage:** Build interactive Type 3C room/wall/glazing/furniture GLB + SVG assembly keyed strictly to extracted HRERA `A-32`/`A-40` millimeter room dimensions (clearly labeled demonstration interior until developer as-built allocation/interior finish schedules arrive).
+### 3. Verified Outputs & Checks
+- **Optimized LOD GLBs (`optimize_glb.mjs`):**
+  - `elevate_master_detailed.glb`: `654,384` → `126,812` bytes (`80.6%` savings, `5` towers, `163` floors)
+  - `elevate_master_medium.glb`: `512,356` → `110,844` bytes (`78.4%` savings, `5` towers, `163` floors)
+  - `elevate_master_lightweight.glb`: `380,848` → `94,264` bytes (`75.2%` savings, `5` towers, `163` floors)
+- **WebGL LOD Integration:** Added live `Light / Med / Detail` LOD switching in `ExploreStage.tsx` + `useElevateStore.ts` + `MasterPlanScene.tsx`, preserving per-mesh Blender PBR materials while highlighting active floors in champagne gold.
+- **Checks:** `npm run typecheck` (`0` errors), `npm test` (`6/6` passed), `npm run build` (`dist/` built), `npm run qa:browser` (`5/5` passed, `0` console/page/network errors), `ASSET_MANIFEST.json` (`23` tracked assets).

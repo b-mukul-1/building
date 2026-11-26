@@ -1,4 +1,4 @@
-"""CLI orchestrator for headless Blender verification, modeling, and rendering."""
+"""CLI orchestrator for headless Blender verification, multi-LOD modeling, and Cycles rendering."""
 
 from __future__ import annotations
 
@@ -27,35 +27,38 @@ def run_blender_script(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Elevate automated Blender pipeline")
     parser.add_argument("--verify", action="store_true", help="Verify Blender CLI, Cycles/EEVEE, and glTF export")
-    parser.add_argument("--build", action="store_true", help="Generate schematic .blend and raw .glb")
-    parser.add_argument("--render", action="store_true", help="Render hero architectural still")
-    parser.add_argument("--turntable-frames", type=int, default=0, help="Render turntable sequence frames")
-    parser.add_argument("--engine", default="BLENDER_EEVEE", choices=["BLENDER_EEVEE", "CYCLES"])
-    parser.add_argument("--samples", type=int, default=24)
+    parser.add_argument("--build", action="store_true", help="Generate multi-LOD .blend and raw .glb models")
+    parser.add_argument("--lods", default="detailed,medium,lightweight", help="LODs for --build")
+    parser.add_argument("--render", action="store_true", help="Render quick EEVEE hero still")
+    parser.add_argument("--render-views", action="store_true", help="Render 6 Cycles architectural preview viewpoints")
+    parser.add_argument("--cycles-lod", default="detailed", choices=["detailed", "medium", "lightweight"])
+    parser.add_argument("--samples", type=int, default=28)
+    parser.add_argument("--turntable-frames", type=int, default=0)
     args = parser.parse_args()
 
     blender_bin = find_blender_executable()
     blender_dir = Path(__file__).resolve().parent
 
-    if not (args.verify or args.build or args.render):
-        args.verify = True
+    if not (args.verify or args.build or args.render or args.render_views):
         args.build = True
-        args.render = True
+        args.render_views = True
 
     if args.verify:
         run_blender_script(blender_bin, blender_dir / "verify_cli.py")
     if args.build:
-        run_blender_script(blender_bin, blender_dir / "generate_elevate_master.py")
+        run_blender_script(blender_bin, blender_dir / "lod_exporter.py", ["--lods", args.lods])
     if args.render:
-        render_args = [
-            "--engine",
-            args.engine,
-            "--samples",
-            str(args.samples),
-            "--frames",
-            str(args.turntable_frames),
-        ]
-        run_blender_script(blender_bin, blender_dir / "render_turntable.py", render_args)
+        run_blender_script(
+            blender_bin,
+            blender_dir / "render_turntable.py",
+            ["--engine", "BLENDER_EEVEE", "--samples", str(args.samples), "--frames", str(args.turntable_frames)],
+        )
+    if args.render_views:
+        run_blender_script(
+            blender_bin,
+            blender_dir / "cycles_renderer.py",
+            ["--lod", args.cycles_lod, "--samples", str(args.samples)],
+        )
 
 
 if __name__ == "__main__":

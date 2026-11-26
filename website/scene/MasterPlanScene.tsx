@@ -4,7 +4,7 @@ import { useFrame } from '@react-three/fiber';
 import type { ThreeEvent } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
-import type { TowerId } from '../data/types';
+import type { ModelLod, TowerId } from '../data/types';
 import { projectData, useElevateStore } from '../store/useElevateStore';
 import {
   floorElevationMeters,
@@ -12,7 +12,11 @@ import {
   STUDIO_MATERIALS,
 } from './materials';
 
-const MODEL_PATH = '/assets/models/elevate_master_schematic.glb';
+const LOD_MODEL_PATHS: Record<ModelLod, string> = {
+  detailed: '/assets/models/elevate_master_detailed.glb',
+  medium: '/assets/models/elevate_master_medium.glb',
+  lightweight: '/assets/models/elevate_master_lightweight.glb',
+};
 useGLTF.setDecoderPath('/draco/');
 
 interface FloorEntry {
@@ -53,12 +57,8 @@ function useFloorAnimation(entries: FloorEntry[]) {
       for (const mesh of entry.meshes) {
         if (isSelectedFloor) {
           mesh.material = STUDIO_MATERIALS.activeGold;
-        } else if (mesh.name.includes('Slab') || mesh.name.includes('Mullion')) {
-          mesh.material = STUDIO_MATERIALS.stone;
-        } else if (entry.floor === 0) {
-          mesh.material = STUDIO_MATERIALS.stilt;
-        } else {
-          mesh.material = STUDIO_MATERIALS.glass;
+        } else if (mesh.userData.originalMaterial) {
+          mesh.material = mesh.userData.originalMaterial;
         }
       }
     }
@@ -93,7 +93,8 @@ function usePickHandler() {
 }
 
 function BlenderMasterPlan() {
-  const gltf = useGLTF(MODEL_PATH);
+  const modelLod = useElevateStore((s) => s.modelLod);
+  const gltf = useGLTF(LOD_MODEL_PATHS[modelLod]);
   const setModelSource = useElevateStore((s) => s.setModelSource);
   const { onPointerDown, onPointerUp } = usePickHandler();
 
@@ -110,7 +111,11 @@ function BlenderMasterPlan() {
         obj.traverse((child) => {
           if ((child as THREE.Mesh).isMesh) {
             const mesh = child as THREE.Mesh;
-            mesh.userData = { towerId, floor };
+            mesh.userData = {
+              towerId,
+              floor,
+              originalMaterial: mesh.material,
+            };
             meshes.push(mesh);
           }
         });
@@ -294,7 +299,8 @@ export function LightingRig() {
   return (
     <>
       <color attach="background" args={[profile.background]} />
-      <fog attach="fog" args={[profile.fogColor, 380, 920]} />
+      <fog attach="fog" args={[profile.fogColor, 260, 620]} />
+      <ambientLight intensity={0.42} />
       <hemisphereLight
         args={[profile.hemiSky, profile.hemiGround, profile.hemiIntensity]}
       />

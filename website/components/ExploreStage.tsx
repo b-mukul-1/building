@@ -17,6 +17,7 @@ export function ExploreStage() {
   const slotIndex = useElevateStore((s) => s.slotIndex);
   const cameraMode = useElevateStore((s) => s.cameraMode);
   const lightingMode = useElevateStore((s) => s.lightingMode);
+  const modelLod = useElevateStore((s) => s.modelLod);
   const reducedMotion = useElevateStore((s) => s.reducedMotion);
   const modelSource = useElevateStore((s) => s.modelSource);
 
@@ -25,6 +26,7 @@ export function ExploreStage() {
   const setSpread = useElevateStore((s) => s.setSpread);
   const setCameraMode = useElevateStore((s) => s.setCameraMode);
   const setLightingMode = useElevateStore((s) => s.setLightingMode);
+  const setModelLod = useElevateStore((s) => s.setModelLod);
   const resetView = useElevateStore((s) => s.resetView);
 
   const towerRecord = getTowerRecord(selectedTower);
@@ -159,6 +161,19 @@ export function ExploreStage() {
             >
               Dusk study
             </button>
+          </div>
+
+          <div className="segmented" role="group" aria-label="Model detail level">
+            {(['lightweight', 'medium', 'detailed'] as const).map((lodOption) => (
+              <button
+                key={lodOption}
+                type="button"
+                aria-pressed={modelLod === lodOption}
+                onClick={() => setModelLod(lodOption)}
+              >
+                {lodOption === 'lightweight' ? 'Light' : lodOption === 'medium' ? 'Med' : 'Detail'}
+              </button>
+            ))}
           </div>
 
           <div className="action-row">
