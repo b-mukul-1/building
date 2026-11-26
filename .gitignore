@@ -1,0 +1,32 @@
+# OS & editors
+.DS_Store
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+
+# Node / Vite / TypeScript
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Blender backups
+*.blend1
+*.blend2
+*.blend@
+
+# Transient QA screenshots & large intermediate frame sequences
+pipelines/qa/output/
+cinematic/renders/frames/
+*.tmp
+
+# Local secrets / env
+.env
+.env.local
+.env.*.local

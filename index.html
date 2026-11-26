@@ -1,1 +1,17 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Elevate | Unofficial visualization study</title></head><body><header><a href="#start" class="wordmark">elevate<span> / spatial study</span></a><a href="#explore">Explore towers ↓</a></header><main id="start"><section class="intro"><div class="eyebrow">SECTOR 59 / GURUGRAM / INDEPENDENT CONCEPT</div><h1>From the city<br>to your sanctuary.</h1><p>Five towers. One continuous architectural journey.</p><a class="cta" href="#explore">Begin exploration ↗</a><div class="stats"><span><b>5</b> towers</span><span><b>556</b> residences</span><span><b>7.78</b> acres (marketed)</span></div></section><section id="explore" class="experience"><div class="stage"><div id="canvas" aria-label="Schematic 3D development model"></div><aside><div class="eyebrow">01 / SELECT AN ELEVATION</div><h2>Discover<br>your floor.</h2><p class="notice">Illustrative geometry, not an as-built model. Floor selection is a study of recorded levels, not saleable inventory.</p><div id="towers" class="choices"></div><label for="floor">Recorded level <output id="level"></output></label><input id="floor" type="range" min="0" value="12" max="31"><label for="explode">Disassembly <output id="amount">0%</output></label><input id="explode" type="range" min="0" max="100" value="0"><button id="reset">Return to master plan</button><p id="info"></p><p class="hint">Drag to orbit · scroll page to separate floors</p></aside><div class="stage-label" id="stageLabel">MASTER PLAN / SCHEMATIC</div></div></section><section class="plans" id="plans"><div class="eyebrow">02 / APARTMENT DISCOVERY</div><h2>Inside the residence.</h2><p>Historical typical layouts, not a verified floor-specific unit allocation.</p><div id="slots" class="slots"></div><div id="detail" class="detail" aria-live="polite"></div></section><footer>Independent visualization concept. Not commissioned by, affiliated with or endorsed by Conscient or Hines. No live pricing, availability or booking. <a href="https://conscient.in/elevate/">Developer information ↗</a></footer></main><script type="module" src="/src/main.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111a18'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%23cbb68e' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <title>Elevate | Unofficial Spatial Visualization Study</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/website/main.tsx"></script>
+  </body>
+</html>
