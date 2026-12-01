@@ -1,7 +1,7 @@
 {
   "project": "Conscient × Hines Elevate, Sector 59, Gurugram (Independent Visualization Study)",
   "schemaVersion": "1.6.0",
-  "generatedAt": "2026-11-26T20:10:29.482Z",
+  "generatedAt": "2026-12-01T18:28:39.036Z",
   "provenanceNotice": "All spatial geometry generated in this session is procedural demonstration massing calibrated to HRERA A-01, A-32..A-45, OCs, historical brochure plates, OpenStreetMap Overpass, and Open-Meteo Copernicus DEM 90m. No official developer CAD/BIM, live inventory, or unverified flat numbers are included.",
   "generatedAssets": [
     {
@@ -491,7 +491,7 @@
       "status": "verified_source_ledger",
       "exists": true,
       "bytes": 33878,
-      "sha256": "48925eafc078d97b2fb8d2f6b3223a60a7f6033f117bd30d183ff556dfed678c",
+      "sha256": "4a1471616866c3b77c5f970f801a3a3e666d6c3775014f8a512a8af487d736a2",
       "notes": "Complete 13-scene cinematic sequence manifest tracking keyframes, Flow prompts, inspection & FFmpeg outputs"
     },
     {
@@ -810,8 +810,8 @@
       "category": "documentation",
       "status": "verified_source_ledger",
       "exists": true,
-      "bytes": 8330,
-      "sha256": "0e511c024caa95195fc9914a628354b816d7bd27c91253644f9eaabfa362eaa0",
+      "bytes": 10089,
+      "sha256": "31c868e0465b5e07850004be3f81ac5e13daa178e2658ffe73c145369bccf820",
       "notes": "Independent jury audit defect register and verified check matrix"
     }
   ],

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { attachWebGLContextLossHandler, getHardwareProfile } from '../utils/deviceTier';
 
 type EnvMood =
   | 'daylight'
@@ -186,21 +187,24 @@ export function StudioEnvironment({
       scene.background = new THREE.Color(isDark ? '#141a28' : isWarm ? '#6e584a' : '#c6d4e0');
     }
 
-    const cancelSkyLoad = loadEquirectSkyTexture(url, (skyTex) => {
-      let targetRT = pmremMap.get(url);
-      if (!targetRT) {
-        targetRT = pmrem.fromEquirectangular(skyTex);
-        pmremMap.set(url, targetRT);
-      }
-      activeTex = targetRT.texture;
-      scene.environment = activeTex;
-      applyBgTexture(skyTex);
-      if (fallbackRT) {
-        fallbackRT.dispose();
-        fallbackRT = null;
-      }
-      invalidate();
-    });
+    const cancelSkyLoad =
+      getHardwareProfile().skipEquirectPmrem && !applyBackground
+        ? () => {}
+        : loadEquirectSkyTexture(url, (skyTex) => {
+            let targetRT = pmremMap.get(url);
+            if (!targetRT) {
+              targetRT = pmrem.fromEquirectangular(skyTex);
+              pmremMap.set(url, targetRT);
+            }
+            activeTex = targetRT.texture;
+            scene.environment = activeTex;
+            applyBgTexture(skyTex);
+            if (fallbackRT) {
+              fallbackRT.dispose();
+              fallbackRT = null;
+            }
+            invalidate();
+          });
 
     return () => {
       cancelSkyLoad();
@@ -222,6 +226,20 @@ export function StudioEnvironment({
       pmrem.dispose();
     };
   }, [gl, scene, invalidate, mood, intensity, applyBackground]);
+
+  return null;
+}
+
+/**
+ * Lives INSIDE R3F's `<Canvas>` tree so React unmounts and detaches the `webglcontextlost`
+ * listener BEFORE R3F tears down the WebGLRenderer and calls `gl.forceContextLoss()`.
+ */
+export function CanvasContextLossGuard({ onContextLost }: { onContextLost: () => void }) {
+  const { gl } = useThree();
+
+  useEffect(() => {
+    return attachWebGLContextLossHandler(gl, onContextLost);
+  }, [gl, onContextLost]);
 
   return null;
 }

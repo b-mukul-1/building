@@ -451,6 +451,9 @@ export interface LeadAppointment {
   status: LeadStatus;
   advisorNote: string;
   createdAt: string;
+  syncStatus?: 'webhook_synced' | 'local_queue' | 'webhook_failed';
+  lastSyncAttemptAt?: string;
+  syncEndpointLabel?: string;
 }
 
 export interface DeveloperProjectPack {

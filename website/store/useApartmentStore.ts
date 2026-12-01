@@ -3,12 +3,14 @@ import type {
   InteriorCameraPreset,
   InteriorLightingPreset,
   InteriorWallMode,
+  LayoutId,
 } from '../data/types';
 
 export interface InteriorStageMeta {
   id: number;
   range: [number, number];
   eyebrow: string;
+  shortLabel: string;
   title: string;
   caption: string;
 }
@@ -18,13 +20,15 @@ export const INTERIOR_STAGES: InteriorStageMeta[] = [
     id: 1,
     range: [0.0, 0.1],
     eyebrow: 'Stage 01 · Detach',
+    shortLabel: 'Detach',
     title: 'Floor-Plate Separation',
-    caption: 'The selected Type 3C bay separates cleanly above the podium & typical floor plate.',
+    caption: 'The selected bay separates cleanly above the podium & typical floor plate.',
   },
   {
     id: 2,
     range: [0.1, 0.22],
     eyebrow: 'Stage 02 · Blueprint',
+    shortLabel: 'Blueprint',
     title: 'Architectural Linework',
     caption: 'Shared metric CAD grid draws 200 mm external walls, 100 mm partitions, and openings.',
   },
@@ -32,6 +36,7 @@ export const INTERIOR_STAGES: InteriorStageMeta[] = [
     id: 3,
     range: [0.22, 0.32],
     eyebrow: 'Stage 03 · Annotation',
+    shortLabel: 'Rooms',
     title: 'Rooms & Dimensions',
     caption: 'Verified HRERA A-32/A-40 millimeter spans and Brochure p.29 labels annotate every space.',
   },
@@ -39,6 +44,7 @@ export const INTERIOR_STAGES: InteriorStageMeta[] = [
     id: 4,
     range: [0.32, 0.45],
     eyebrow: 'Stage 04 · Structure',
+    shortLabel: 'Walls',
     title: 'Walls & Columns Rise',
     caption: 'Structural RC columns and masonry walls extrude to 3.13 m clear floor-to-soffit height.',
   },
@@ -46,6 +52,7 @@ export const INTERIOR_STAGES: InteriorStageMeta[] = [
     id: 5,
     range: [0.45, 0.56],
     eyebrow: 'Stage 05 · Envelopes',
+    shortLabel: 'Glazing',
     title: 'Doors & Glazing',
     caption: 'Brushed bronze sliding terrace panels, corner windows, and walnut doors seat into openings.',
   },
@@ -53,13 +60,15 @@ export const INTERIOR_STAGES: InteriorStageMeta[] = [
     id: 6,
     range: [0.56, 0.66],
     eyebrow: 'Stage 06 · Materiality',
+    shortLabel: 'Finishes',
     title: 'Stone, Timber & Plaster',
-    caption: 'Indicative Botticino marble, European oak bedroom flooring, and deck finishes materialize.',
+    caption: 'Botticino marble, European oak bedroom flooring, and deck finishes materialize across rooms.',
   },
   {
     id: 7,
     range: [0.66, 0.76],
     eyebrow: 'Stage 07 · Fit-Out',
+    shortLabel: 'Kitchen',
     title: 'Kitchen & Baths',
     caption: 'Quartz worktops, 4-burner hob & chimney, vanities, wall-hung WCs, and shower glass assemble.',
   },
@@ -67,6 +76,7 @@ export const INTERIOR_STAGES: InteriorStageMeta[] = [
     id: 8,
     range: [0.76, 0.86],
     eyebrow: 'Stage 08 · Staging',
+    shortLabel: 'Furnish',
     title: 'Furnishings Arrive',
     caption: 'Sectional sofa, OLED media wall, 6-seater dining table, bedrooms, and walk-in closet settle in.',
   },
@@ -74,6 +84,7 @@ export const INTERIOR_STAGES: InteriorStageMeta[] = [
     id: 9,
     range: [0.86, 0.94],
     eyebrow: 'Stage 09 · Atmosphere',
+    shortLabel: 'Lighting',
     title: 'Lighting & Drapery',
     caption: 'Side-gathered sheer drapes, linear brass chandelier, lamps, and balcony palms complete the home.',
   },
@@ -81,6 +92,7 @@ export const INTERIOR_STAGES: InteriorStageMeta[] = [
     id: 10,
     range: [0.94, 1.0],
     eyebrow: 'Stage 10 · Explore',
+    shortLabel: 'Orbit',
     title: 'Cinematic Residence Orbit',
     caption: 'Inspect freely at 360° — click any room, slice live section planes, hide walls, or view empty floor.',
   },
@@ -103,6 +115,7 @@ export function rangeProgress(progress: number, start: number, end: number): num
 }
 
 interface ApartmentStoreState {
+  activeLayoutId: LayoutId;
   buildProgress: number;
   selectedRoomId: string | null;
   hoveredRoomId: string | null;
@@ -118,6 +131,7 @@ interface ApartmentStoreState {
   userInteracting: boolean;
   revision: number;
 
+  setActiveLayoutId: (layoutId: LayoutId) => void;
   setBuildProgress: (progress: number, cancelAutoPlay?: boolean) => void;
   jumpToStage: (stageId: number) => void;
   setSelectedRoomId: (roomId: string | null, focusCamera?: boolean) => void;
@@ -136,6 +150,7 @@ interface ApartmentStoreState {
 }
 
 export const useApartmentStore = create<ApartmentStoreState>((set) => ({
+  activeLayoutId: '3C',
   buildProgress: 1.0,
   selectedRoomId: null,
   hoveredRoomId: null,
@@ -150,6 +165,16 @@ export const useApartmentStore = create<ApartmentStoreState>((set) => ({
   autoPlaying: false,
   userInteracting: false,
   revision: 0,
+
+  setActiveLayoutId: (activeLayoutId) =>
+    set((s) => ({
+      activeLayoutId,
+      selectedRoomId: null,
+      hoveredRoomId: null,
+      cameraPreset: 'cinematic',
+      autoPlaying: false,
+      revision: s.revision + 1,
+    })),
 
   setBuildProgress: (progress, cancelAutoPlay = true) =>
     set((s) => ({

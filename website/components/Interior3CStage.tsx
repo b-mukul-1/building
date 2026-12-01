@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import blueprintRaw from '../data/apartment-3c-blueprint.json';
-import type { ApartmentBlueprintData } from '../data/types';
+import {
+  ALL_LAYOUT_IDS,
+  getBlueprintForLayout,
+} from '../data/apartmentLayoutsBlueprint';
 import { ApartmentCanvas } from '../scene/ApartmentCanvas';
 import {
   INTERIOR_STAGES,
@@ -12,11 +14,11 @@ import { useElevateStore } from '../store/useElevateStore';
 import { useInteriorCustomizerStore } from '../store/useInteriorCustomizerStore';
 import { BlueprintSvg3C } from './BlueprintSvg3C';
 import { InteriorCustomizerControls } from './InteriorCustomizerControls';
-
-const BLUEPRINT_DATA = blueprintRaw as unknown as ApartmentBlueprintData;
+import { ScrollMouseCue } from './ScrollMouseCue';
 
 const SELECTABLE_ROOM_ORDER = [
   'living_dining',
+  'dining_room',
   'lounge',
   'master_bedroom',
   'master_closet',
@@ -24,7 +26,9 @@ const SELECTABLE_ROOM_ORDER = [
   'kitchen',
   'bedroom_2',
   'bedroom_3',
+  'bedroom_4',
   'balcony_main',
+  'rear_balcony',
   'foyer',
 ];
 
@@ -65,6 +69,7 @@ export function Interior3CStage() {
 
   const reducedMotion = useElevateStore((s) => s.reducedMotion);
   const webglAvailable = useElevateStore((s) => s.webglAvailable);
+  const activeLayoutId = useApartmentStore((s) => s.activeLayoutId);
   const buildProgress = useApartmentStore((s) => s.buildProgress);
   const selectedRoomId = useApartmentStore((s) => s.selectedRoomId);
   const hoveredRoomId = useApartmentStore((s) => s.hoveredRoomId);
@@ -78,6 +83,7 @@ export function Interior3CStage() {
   const blueprintExpanded = useApartmentStore((s) => s.blueprintExpanded);
   const autoPlaying = useApartmentStore((s) => s.autoPlaying);
 
+  const setActiveLayoutId = useApartmentStore((s) => s.setActiveLayoutId);
   const setBuildProgress = useApartmentStore((s) => s.setBuildProgress);
   const setSelectedRoomId = useApartmentStore((s) => s.setSelectedRoomId);
   const setHoveredRoomId = useApartmentStore((s) => s.setHoveredRoomId);
@@ -91,6 +97,11 @@ export function Interior3CStage() {
   const setBlueprintExpanded = useApartmentStore((s) => s.setBlueprintExpanded);
   const setAutoPlaying = useApartmentStore((s) => s.setAutoPlaying);
   const resetInteriorView = useApartmentStore((s) => s.resetInteriorView);
+
+  const blueprintData = useMemo(
+    () => getBlueprintForLayout(activeLayoutId),
+    [activeLayoutId],
+  );
 
   // Bidirectional scroll synchronization for #interior-3c sticky section
   useEffect(() => {
@@ -122,8 +133,8 @@ export function Interior3CStage() {
   const activeStageId = stageFromBuildProgress(buildProgress);
   const activeStageMeta = INTERIOR_STAGES[activeStageId - 1] ?? INTERIOR_STAGES[0];
   const selectedRoom = useMemo(
-    () => BLUEPRINT_DATA.rooms.find((r) => r.id === selectedRoomId) ?? null,
-    [selectedRoomId],
+    () => blueprintData.rooms.find((r) => r.id === selectedRoomId) ?? null,
+    [blueprintData, selectedRoomId],
   );
 
   // Synchronized SVG progress with 3D stages 2 & 3 (stays crisp in full inspect mode when finished)
@@ -153,14 +164,24 @@ export function Interior3CStage() {
               </span>
               <h2 id="interior-3c-heading">{activeStageMeta.title}</h2>
               <p>{activeStageMeta.caption}</p>
+              <div className="tap-guide-pill">
+                Tap any room in 3D or blueprint · Switch Type 3A–4 &amp; Stages 01–10 →
+              </div>
             </div>
           </div>
+
+          <ScrollMouseCue
+            compact
+            testId="interior-scroll-cue"
+            label="Scroll anywhere"
+            sublabel="Walkthrough below"
+          />
 
           {/* Synchronized CAD SVG Blueprint Overlay synced directly from shared JSON */}
           {webglAvailable && (
             <div className={blueprintExpanded ? 'apt3c-cad-drawer is-open' : 'apt3c-cad-drawer'}>
               <div className="apt3c-cad-header">
-                <span>Shared CAD · Type 3C ({BLUEPRINT_DATA.meta.superSqft.toLocaleString()} sq ft)</span>
+                <span>CAD · Type {activeLayoutId} · {blueprintData.meta.superSqft.toLocaleString()} ft²</span>
                 <button
                   type="button"
                   aria-expanded={blueprintExpanded}
@@ -172,7 +193,7 @@ export function Interior3CStage() {
               {blueprintExpanded && (
                 <div className="apt3c-cad-body">
                   <BlueprintSvg3C
-                    data={BLUEPRINT_DATA}
+                    data={blueprintData}
                     selectedRoomId={selectedRoomId}
                     hoveredRoomId={hoveredRoomId}
                     onSelectRoom={(id) => setSelectedRoomId(selectedRoomId === id ? null : id, true)}
@@ -194,19 +215,19 @@ export function Interior3CStage() {
               className="dock-reopen-pill"
               onClick={() => setPanelCollapsed(false)}
             >
-              3C Studio ⊞
+              {activeLayoutId} Studio ⊞
             </button>
           )}
         </div>
 
         <aside
           className={panelCollapsed ? 'apt3c-panel apt3c-panel-collapsed' : 'apt3c-panel'}
-          aria-label="Type 3C Blueprint-to-Reality Controls"
+          aria-label={`Type ${activeLayoutId} Blueprint-to-Reality Controls`}
           aria-hidden={panelCollapsed}
         >
           <div className="apt3c-panel-head">
             <div className="dock-head-row">
-              <span className="eyebrow">03 / BLUEPRINT TO REALITY · TYPE 3C</span>
+              <span className="eyebrow apt3c-panel-eyebrow">03 / RESIDENCE {activeLayoutId} · STUDIO</span>
               <button
                 type="button"
                 id="toggle-apt3c-dock-btn"
@@ -217,12 +238,30 @@ export function Interior3CStage() {
                 Hide ✕
               </button>
             </div>
-            <strong>{BLUEPRINT_DATA.meta.name}</strong>
+            <strong>{blueprintData.meta.name}</strong>
             <small>
-              {BLUEPRINT_DATA.meta.superSqft.toLocaleString()} sq ft super ·{' '}
-              {BLUEPRINT_DATA.meta.carpetSqft.toLocaleString()} sq ft carpet ·{' '}
-              {BLUEPRINT_DATA.meta.balconySqft} sq ft balcony
+              {blueprintData.meta.superSqft.toLocaleString()} sq ft super ·{' '}
+              {blueprintData.meta.carpetSqft.toLocaleString()} sq ft carpet ·{' '}
+              {blueprintData.meta.balconySqft} sq ft balcony
             </small>
+            <div className="apt3c-typology-row" role="group" aria-label="Select residence layout">
+              {ALL_LAYOUT_IDS.map((lid) => {
+                const bp = getBlueprintForLayout(lid);
+                return (
+                  <button
+                    key={lid}
+                    type="button"
+                    data-testid={`layout-pill-${lid}`}
+                    className={activeLayoutId === lid ? 'is-active' : undefined}
+                    aria-pressed={activeLayoutId === lid}
+                    onClick={() => setActiveLayoutId(lid)}
+                  >
+                    <span>Type {lid}</span>
+                    <small>{bp.meta.superSqft.toLocaleString()} ft²</small>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div className="apt3c-playback">
@@ -297,7 +336,7 @@ export function Interior3CStage() {
                     onClick={() => scrollToInteriorStage(st.id, true)}
                   >
                     <span>{String(st.id).padStart(2, '0')}</span>
-                    <small>{st.title.split(' ')[0].replace(/,$/, '')}</small>
+                    <small>{st.shortLabel}</small>
                   </button>
                 ))}
               </div>
@@ -430,7 +469,7 @@ export function Interior3CStage() {
                 <span className="group-label">Inspect Room (Click 3D, Blueprint, or Pill)</span>
                 <div className="apt3c-room-pills">
                   {SELECTABLE_ROOM_ORDER.map((rid) => {
-                    const rm = BLUEPRINT_DATA.rooms.find((r) => r.id === rid);
+                    const rm = blueprintData.rooms.find((r) => r.id === rid);
                     if (!rm) return null;
                     return (
                       <button
@@ -466,9 +505,9 @@ export function Interior3CStage() {
               <>
                 <strong>Provenance & Architectural Notice</strong>
                 <small>
-                  Room coordinates calibrated to Brochure p.29 & HRERA A-32/A-40. Structural RC
-                  columns, millwork textures, ceiling lights & furnishings are illustrative studio
-                  staging and not as-built contractual deliverables.
+                  {activeLayoutId === '3C'
+                    ? 'Type 3C combines verified Brochure p.29 & HRERA A-32/A-40 coordinates with bespoke furnished GLB staging. Textures & furnishings are illustrative studio staging.'
+                    : `Type ${activeLayoutId} renders parametric CAD zone massing calibrated directly to verified ${blueprintData.meta.provenance}. Indicative furnishing blocks only.`}
                 </small>
               </>
             )}

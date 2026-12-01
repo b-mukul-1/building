@@ -10,6 +10,7 @@ import {
   getTowerExtractDirection,
 } from '../data/towerSlots';
 import { descentPathData, getTowerRecord, useElevateStore } from '../store/useElevateStore';
+import { attachFullScreenCanvasWheelScroll } from '../utils/deviceTier';
 
 function samplePiecewiseSpline(
   curve: THREE.CatmullRomCurve3,
@@ -38,7 +39,7 @@ export function CameraRig() {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const tweenRef = useRef<gsap.core.Tween | null>(null);
   const userInterruptedRef = useRef(false);
-  const { camera, size, invalidate } = useThree();
+  const { camera, gl, size, invalidate } = useThree();
 
   const tower = useElevateStore((s) => s.tower);
   const floor = useElevateStore((s) => s.floor);
@@ -276,6 +277,22 @@ export function CameraRig() {
     };
   }, [isExplore, camera, cameraMode, floor, floorExtracted, reducedMotion, resetCounter, size.width, tower, invalidate]);
 
+  useEffect(() => {
+    const dom = gl.domElement;
+    dom.style.touchAction = 'pan-y';
+    const onWheelCapture = (ev: WheelEvent) => {
+      if (controlsRef.current) {
+        controlsRef.current.enableZoom = ev.ctrlKey || ev.metaKey;
+      }
+    };
+    dom.addEventListener('wheel', onWheelCapture, { capture: true, passive: true });
+    const detachScroll = attachFullScreenCanvasWheelScroll(dom);
+    return () => {
+      detachScroll();
+      dom.removeEventListener('wheel', onWheelCapture, { capture: true });
+    };
+  }, [gl]);
+
   return (
     <OrbitControls
       ref={controlsRef}
@@ -283,6 +300,7 @@ export function CameraRig() {
       enabled={isExplore}
       enableDamping
       dampingFactor={0.075}
+      enableZoom={false}
       enablePan={false}
       minDistance={28}
       maxDistance={460}

@@ -62,9 +62,13 @@ export function CinemaTransitionOverlay() {
           </div>
 
           <div className="cinema-stats-bar">
-            <span>{cinematicManifest.counts.totalScenes} Prepared Scenes (26 Keyframes)</span>
-            <span>{cinematicManifest.counts.googleFlowVerified} Google Flow Verified</span>
-            <span>{cinematicManifest.counts.cyclesBaselineFallback} Cycles + FFmpeg Baseline</span>
+            <span>{cinematicManifest.counts.totalScenes} Locked-Camera Film Sequences (26+ Keyframes)</span>
+            <span>{cinematicManifest.counts.cyclesBaselineFallback} Studio Cycles Renders Active</span>
+            <span>
+              {cinematicManifest.counts.googleFlowVerified > 0
+                ? `${cinematicManifest.counts.googleFlowVerified} AI Enhanced Active`
+                : 'AI Video Enhancement Slot: Ready'}
+            </span>
           </div>
 
           <div className="cinema-scene-grid">
@@ -74,10 +78,9 @@ export function CinemaTransitionOverlay() {
                   <img
                     src={sc.posterUrl}
                     alt={`${sc.title} architectural start keyframe`}
-                    loading="lazy"
                   />
                   <span className="cinema-scene-badge">
-                    {sc.id} · {sc.sourceStatus === 'google_flow_verified' ? 'Flow AI Verified' : 'Cycles Baseline'}
+                    {sc.id} · {sc.sourceStatus === 'google_flow_verified' ? 'AI Film Verified' : 'Studio Cycles'}
                   </span>
                 </div>
                 <div className="cinema-card-body">
@@ -134,8 +137,8 @@ export function CinemaTransitionOverlay() {
               <span className="eyebrow">
                 SCENE {activeScene.id} ·{' '}
                 {activeScene.sourceStatus === 'google_flow_verified'
-                  ? 'GOOGLE FLOW CONSISTENCY VERIFIED'
-                  : 'CYCLES + FFMPEG ARCHITECTURAL BASELINE'}
+                  ? 'AI FILM CONSISTENCY VERIFIED'
+                  : 'STUDIO CYCLES ARCHITECTURAL SEQUENCE'}
               </span>
               <h3>{activeScene.title}</h3>
               <p>

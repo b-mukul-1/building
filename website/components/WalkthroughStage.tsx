@@ -12,6 +12,7 @@ import { useElevateStore } from '../store/useElevateStore';
 import { useCinemaStore } from '../store/useCinemaStore';
 import { useWalkthroughStore } from '../store/useWalkthroughStore';
 import { BlueprintSvg3C } from './BlueprintSvg3C';
+import { ScrollMouseCue } from './ScrollMouseCue';
 
 const BLUEPRINT_DATA = blueprintRaw as unknown as ApartmentBlueprintData;
 
@@ -161,9 +162,22 @@ export function WalkthroughStage() {
             <p>
               <b>Tower {balconyCtx.towerId} · Level {String(balconyCtx.floor).padStart(2, '0')}</b>{' '}
               (+{balconyCtx.heightAboveRoadM.toFixed(1)} m / {balconyCtx.elevationAmslM.toFixed(1)} m AMSL) ·{' '}
-              {solar.istTime} · Sun {solar.azimuthDeg}° az / {solar.elevationDeg}° el
+              {solar.istTime} ·{' '}
+              <span className="wt-solar-nowrap">
+                Solar Az {solar.azimuthDeg}° · Alt {solar.elevationDeg}°
+              </span>
             </p>
+            <div className="tap-guide-pill">
+              Tap any room on Interactive Plan (bottom-left) to walk · Tap Step to Balcony →
+            </div>
           </div>
+
+          <ScrollMouseCue
+            compact
+            testId="walkthrough-scroll-cue"
+            label="Scroll anywhere"
+            sublabel="Plans & Enquiry below"
+          />
 
           {/* Interactive Miniature Floor Plan with Real-Time Position & Viewing Cone */}
           {webglAvailable && (

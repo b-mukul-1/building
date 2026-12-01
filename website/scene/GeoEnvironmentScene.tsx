@@ -8,6 +8,7 @@ import { applyExteriorPBRMaterials } from './masterMaterialEngine';
 
 const CITY_GLB_PATH = '/assets/models/elevate_city_gurugram.glb';
 const SECTOR59_GLB_PATH = '/assets/models/elevate_sector59_context.glb';
+useGLTF.setDecoderPath('/draco/');
 
 class GeoLayerBoundary extends Component<
   { children: ReactNode },

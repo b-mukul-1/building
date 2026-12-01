@@ -32,6 +32,7 @@ import {
   useInteriorCustomizerStore,
 } from '../store/useInteriorCustomizerStore';
 import { getActiveProjectPack, usePlatformStore } from '../store/usePlatformStore';
+import { getBlueprintForLayout } from '../data/apartmentLayoutsBlueprint';
 import { ELEVATE_PROJECT_PACK } from '../platform/developerAdapters';
 import { validateDeveloperPack } from '../platform/platformSchema';
 import { generatePersonalizedBrochureHtml } from '../utils/brochureGenerator';
@@ -429,11 +430,42 @@ describe('Elevate Zustand state store', () => {
       savedConfigSummary: 'Timeless Luxury',
     });
     expect(lead.status).toBe('pending_developer_contact');
+    expect(lead.syncStatus).toBe('local_queue');
     plat.updateLeadStatus(lead.id, 'contacted', 'Called visitor');
     expect(usePlatformStore.getState().leads.find((l) => l.id === lead.id)?.status).toBe('contacted');
+
+    // CSV export includes lead & sanitizes leading formula prefixes
+    plat.setCrmWebhookUrl('/api/enquiries');
+    expect(usePlatformStore.getState().crmWebhookUrl).toBe('/api/enquiries');
+    plat.setCrmWebhookUrl(null);
+    const csv = plat.exportLeadsCsv();
+    expect(csv).toContain('Aarav');
+    expect(csv).toContain(lead.id);
 
     // Reusable developer pack validator
     expect(validateDeveloperPack(ELEVATE_PROJECT_PACK).valid).toBe(true);
     expect(validateDeveloperPack({ id: 'bad' }).valid).toBe(false);
+  });
+
+  it('provides interactive CAD blueprints & 3D studio state for all residences (3A, 3B, 3C, 4)', () => {
+    const bp3a = getBlueprintForLayout('3A');
+    const bp3b = getBlueprintForLayout('3B');
+    const bp3c = getBlueprintForLayout('3C');
+    const bp4 = getBlueprintForLayout('4');
+
+    expect(bp3a.meta.superSqft).toBe(2095);
+    expect(bp3b.meta.superSqft).toBe(2295);
+    expect(bp3c.meta.superSqft).toBe(2595);
+    expect(bp4.meta.superSqft).toBe(3395);
+
+    expect(bp3a.rooms.length).toBeGreaterThanOrEqual(9);
+    expect(bp3b.rooms.some((r) => r.id === 'powder_room')).toBe(true);
+    expect(bp4.rooms.some((r) => r.id === 'bedroom_4')).toBe(true);
+
+    const apt = useApartmentStore.getState();
+    apt.setActiveLayoutId('4');
+    expect(useApartmentStore.getState().activeLayoutId).toBe('4');
+    apt.setActiveLayoutId('3C');
+    expect(useApartmentStore.getState().activeLayoutId).toBe('3C');
   });
 });

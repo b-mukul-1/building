@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { LightingMode } from '../data/types';
+import { getHardwareProfile } from '../utils/deviceTier';
 
 export interface PbrChannelUrls {
   color?: string;
@@ -259,7 +260,22 @@ export function applyExteriorPBRMaterials(
       const std = m as THREE.MeshStandardMaterial;
       const name = std.name || '';
 
-      if (name === 'Mat_ArchGlass' || name === 'Mat_ContextCommercial') {
+      if (name === 'Mat_ContextCommercial') {
+        const isDusk = lightingMode === 'dusk';
+        std.map = null;
+        std.emissiveMap = null;
+        std.roughnessMap = null;
+        std.color.set(isDusk ? '#6b7e90' : '#bcc9d3');
+        std.emissive.set(isDusk ? '#4a5d6e' : '#6c7e8c');
+        std.emissiveIntensity = isDusk ? 0.35 : 0.24;
+        std.roughness = isDusk ? 0.18 : 0.26;
+        std.metalness = 0.14;
+        std.envMapIntensity = 1.4;
+        std.needsUpdate = true;
+        return;
+      }
+
+      if (name === 'Mat_ArchGlass') {
         const isDusk = lightingMode === 'dusk';
         if (std.userData.pbrLightingMode === lightingMode && std.userData.pbrArchBound) {
           return;
@@ -287,20 +303,23 @@ export function applyExteriorPBRMaterials(
         });
         // Keep diffuse/emissive/roughness maps permanently bound across lighting presets so
         // dusk <-> daylight transitions only mutate uniform scalars and never recompile WebGL shaders.
+        const hw = getHardwareProfile();
         const hadBoundMaps = Boolean(std.userData.pbrArchBound);
         if (winCol && std.map !== winCol) std.map = winCol;
         if (winEm && std.emissiveMap !== winEm) std.emissiveMap = winEm;
-        if (winRough && std.roughnessMap !== winRough) std.roughnessMap = winRough;
+        if (!hw.skipNormalRoughnessMaps && winRough && std.roughnessMap !== winRough) {
+          std.roughnessMap = winRough;
+        }
         if (isDusk) {
           std.emissive.set('#ffc884');
-          std.emissiveIntensity = name === 'Mat_ArchGlass' ? 1.35 : 0.85;
+          std.emissiveIntensity = 1.35;
           std.color.set('#8ba2b4');
           std.roughness = 0.09;
           std.metalness = 0.38;
         } else {
-          std.emissive.set(name === 'Mat_ArchGlass' ? '#4a6b82' : '#3a4a58');
-          std.emissiveIntensity = name === 'Mat_ArchGlass' ? 0.28 : 0.14;
-          std.color.set(name === 'Mat_ArchGlass' ? '#9cb6c9' : '#8596a6');
+          std.emissive.set('#4a6b82');
+          std.emissiveIntensity = 0.28;
+          std.color.set('#9cb6c9');
           std.roughness = 0.14;
           std.metalness = 0.22;
         }
@@ -341,6 +360,7 @@ export function applyExteriorPBRMaterials(
       const recipe = EXTERIOR_PBR_RECIPES[name];
       if (!recipe || std.userData.pbrHydrated) return;
 
+      const hw = getHardwareProfile();
       if (recipe.color) {
         const cTex = getSharedPbrTexture(recipe.color, { isColor: true, repeat: recipe.repeat ?? 1 }, () => {
           std.needsUpdate = true;
@@ -348,7 +368,7 @@ export function applyExteriorPBRMaterials(
         });
         if (cTex) std.map = cTex;
       }
-      if (recipe.normal) {
+      if (!hw.skipNormalRoughnessMaps && recipe.normal) {
         const nTex = getSharedPbrTexture(recipe.normal, { isColor: false, repeat: recipe.repeat ?? 1 }, () => {
           std.needsUpdate = true;
           onTextureLoaded?.();
@@ -359,7 +379,7 @@ export function applyExteriorPBRMaterials(
           std.normalScale = new THREE.Vector2(ns, ns);
         }
       }
-      if (recipe.roughness) {
+      if (!hw.skipNormalRoughnessMaps && recipe.roughness) {
         const rTex = getSharedPbrTexture(recipe.roughness, { isColor: false, repeat: recipe.repeat ?? 1 }, () => {
           std.needsUpdate = true;
           onTextureLoaded?.();

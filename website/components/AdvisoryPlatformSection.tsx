@@ -30,6 +30,7 @@ export function AdvisoryPlatformSection() {
   const toggleCompareLayout = usePlatformStore((s) => s.toggleCompareLayout);
   const setEmiInputs = usePlatformStore((s) => s.setEmiInputs);
   const submitSiteVisitEnquiry = usePlatformStore((s) => s.submitSiteVisitEnquiry);
+  const leads = usePlatformStore((s) => s.leads);
 
   const activePack = useMemo(
     () => getActiveProjectPack({ activeProjectId, customPacks, whatsappByProject }),
@@ -542,15 +543,24 @@ export function AdvisoryPlatformSection() {
             </button>
           </form>
 
-          {enquirySubmitted && (
-            <div className="adv-enquiry-receipt" data-testid="enquiry-receipt" role="status">
-              <strong>Recorded in Advisory Queue ({enquirySubmitted.id})</strong>
-              <p>
-                Status: <code>{enquirySubmitted.status}</code>. No appointment is confirmed yet —
-                accessible inside Sales Admin for follow-up.
-              </p>
-            </div>
-          )}
+          {enquirySubmitted && (() => {
+            const liveLead = leads.find((l) => l.id === enquirySubmitted.id) ?? enquirySubmitted;
+            const syncLabel =
+              liveLead.syncStatus === 'webhook_synced'
+                ? `Synced to ${liveLead.syncEndpointLabel ?? 'CRM webhook'}`
+                : liveLead.syncStatus === 'webhook_failed'
+                  ? 'Saved in Local Queue (CRM retry pending)'
+                  : 'Saved in Local Advisory Queue';
+            return (
+              <div className="adv-enquiry-receipt" data-testid="enquiry-receipt" role="status">
+                <strong>Recorded in Advisory Queue ({liveLead.id})</strong>
+                <p>
+                  Status: <code>{liveLead.status}</code> · {syncLabel}. No appointment is confirmed
+                  yet — accessible inside Sales Admin for follow-up.
+                </p>
+              </div>
+            );
+          })()}
         </article>
       </div>
 

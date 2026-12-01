@@ -1,64 +1,62 @@
-import React, { Suspense, useEffect, useRef, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
-import blueprintRaw from '../data/apartment-3c-blueprint.json';
-import type { ApartmentBlueprintData } from '../data/types';
-import { useApartmentStore } from '../store/useApartmentStore';
-import { ApartmentInteriorScene } from './ApartmentInteriorScene';
-import { detectWebGLSupport } from './ElevateCanvas';
-import { StudioEnvironment } from './StudioEnvironment';
+import React, { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { BlueprintSvg3C } from '../components/BlueprintSvg3C';
+import { getBlueprintForLayout } from '../data/apartmentLayoutsBlueprint';
+import { useApartmentStore } from '../store/useApartmentStore';
+import {
+  detectWebGLSupport,
+  getHardwareProfile,
+  useViewportCanvasActive,
+} from '../utils/deviceTier';
 
-const BLUEPRINT_DATA = blueprintRaw as unknown as ApartmentBlueprintData;
+const LazyApartmentCanvasStage = lazy(() =>
+  import('./ApartmentCanvasStage').then((m) => ({ default: m.ApartmentCanvasStage })),
+);
 
 const KEY_PIN_ROOM_IDS = new Set([
   'master_bedroom',
   'living_dining',
+  'dining_room',
   'lounge',
   'kitchen',
   'bedroom_2',
   'bedroom_3',
+  'bedroom_4',
   'balcony_main',
   'master_closet',
+  'servant_room',
 ]);
 
 export function ApartmentCanvas() {
   const shellRef = useRef<HTMLDivElement | null>(null);
   const pinContainerRef = useRef<HTMLDivElement | null>(null);
   const webglOk = React.useMemo(() => detectWebGLSupport(), []);
-  const [hasMountedOnce, setHasMountedOnce] = useState(false);
+  const [contextLost, setContextLost] = useState(false);
 
-  useEffect(() => {
-    const el = shellRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setHasMountedOnce(true);
-      return;
-    }
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setHasMountedOnce(true);
-          obs.disconnect();
-        }
-      },
-      { rootMargin: '40px 0px' },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
+  const hw = useMemo(() => getHardwareProfile(), []);
+  const active = useViewportCanvasActive(shellRef, hw.offscreenRootMargin, false);
 
+  const activeLayoutId = useApartmentStore((s) => s.activeLayoutId);
+  const blueprintData = useMemo(() => getBlueprintForLayout(activeLayoutId), [activeLayoutId]);
   const selectedRoomId = useApartmentStore((s) => s.selectedRoomId);
   const hoveredRoomId = useApartmentStore((s) => s.hoveredRoomId);
   const buildProgress = useApartmentStore((s) => s.buildProgress);
   const emptyMode = useApartmentStore((s) => s.emptyMode);
-  const lightingPreset = useApartmentStore((s) => s.lightingPreset);
   const setSelectedRoomId = useApartmentStore((s) => s.setSelectedRoomId);
   const setHoveredRoomId = useApartmentStore((s) => s.setHoveredRoomId);
 
-  if (!webglOk) {
+  if (!webglOk || contextLost) {
     return (
       <div className="apt3c-fallback-wrap" data-testid="apt3c-fallback">
+        {contextLost && (
+          <div className="canvas-lost-banner">
+            <span>3D memory reduced on this device — interactive CAD blueprint remains active.</span>
+            <button type="button" onClick={() => setContextLost(false)}>
+              Reload 3D View
+            </button>
+          </div>
+        )}
         <BlueprintSvg3C
-          data={BLUEPRINT_DATA}
+          data={blueprintData}
           selectedRoomId={selectedRoomId}
           hoveredRoomId={hoveredRoomId}
           onSelectRoom={(id) => setSelectedRoomId(selectedRoomId === id ? null : id, false)}
@@ -73,28 +71,18 @@ export function ApartmentCanvas() {
 
   return (
     <div ref={shellRef} className="apt3c-canvas-shell">
-      {hasMountedOnce ? (
-        <Canvas
-          aria-label="Interactive 3D Type 3C blueprint-to-reality apartment showcase"
-          frameloop="demand"
-          dpr={[1, 1.5]}
-          shadows
-          camera={{ fov: 36, near: 0.25, far: 160, position: [-11.5, 11.2, 12.6] }}
-          gl={{ antialias: true, powerPreference: 'high-performance', localClippingEnabled: true }}
-        >
-          <Suspense fallback={null}>
-            <StudioEnvironment
-              mood={lightingPreset === 'evening' ? 'evening' : 'daylight'}
-              intensity={lightingPreset === 'evening' ? 0.55 : 0.72}
-            />
-            <ApartmentInteriorScene pinContainerRef={pinContainerRef} />
-          </Suspense>
-        </Canvas>
+      {active ? (
+        <Suspense fallback={<div className="canvas-boot-veil">Loading Residence 3D Studio…</div>}>
+          <LazyApartmentCanvasStage
+            pinContainerRef={pinContainerRef}
+            onContextLost={() => setContextLost(true)}
+          />
+        </Suspense>
       ) : null}
 
       {/* Screen-space projected Room Name & Verified Dimension Pins (Zero Drei Html Portals) */}
       <div id="apt-room-pins" ref={pinContainerRef} className="apt-room-pins-layer" aria-hidden="true">
-        {BLUEPRINT_DATA.rooms
+        {blueprintData.rooms
           .filter((r) => KEY_PIN_ROOM_IDS.has(r.id) || r.id === selectedRoomId)
           .map((rm) => {
             const isSel = selectedRoomId === rm.id;

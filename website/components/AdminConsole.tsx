@@ -25,13 +25,20 @@ export function AdminConsole() {
   const activeProjectId = usePlatformStore((s) => s.activeProjectId);
   const customPacks = usePlatformStore((s) => s.customPacks);
   const whatsappByProject = usePlatformStore((s) => s.whatsappByProject);
+  const crmWebhookUrl = usePlatformStore((s) => s.crmWebhookUrl);
+  const crmLastSyncNote = usePlatformStore((s) => s.crmLastSyncNote);
   const unitOverrides = usePlatformStore((s) => s.unitOverrides);
   const leads = usePlatformStore((s) => s.leads);
+  const [crmDraft, setCrmDraft] = useState(() => crmWebhookUrl ?? '');
 
   const setAdminMode = usePlatformStore((s) => s.setAdminMode);
   const switchActiveProject = usePlatformStore((s) => s.switchActiveProject);
   const importProjectPackJson = usePlatformStore((s) => s.importProjectPackJson);
   const setWhatsappE164 = usePlatformStore((s) => s.setWhatsappE164);
+  const setCrmWebhookUrl = usePlatformStore((s) => s.setCrmWebhookUrl);
+  const syncLeadToCrm = usePlatformStore((s) => s.syncLeadToCrm);
+  const retryPendingLeadSync = usePlatformStore((s) => s.retryPendingLeadSync);
+  const exportLeadsCsv = usePlatformStore((s) => s.exportLeadsCsv);
   const upsertUnitOverride = usePlatformStore((s) => s.upsertUnitOverride);
   const clearUnitOverride = usePlatformStore((s) => s.clearUnitOverride);
   const updateLeadStatus = usePlatformStore((s) => s.updateLeadStatus);
@@ -355,7 +362,56 @@ export function AdminConsole() {
 
         {activeTab === 'leads' && (
           <article className="admin-panel">
-            <h2>Submitted Customer Enquiries &amp; Appointments ({leads.length})</h2>
+            <h2>Submitted Customer Enquiries &amp; CRM Sync ({leads.length})</h2>
+            <div className="admin-crm-bar">
+              <div className="admin-inline-row">
+                <input
+                  id="admin-crm-webhook-input"
+                  type="url"
+                  placeholder="CRM Webhook URL (e.g. /api/enquiries on Vercel or https://hooks.zapier.com/...)"
+                  value={crmDraft}
+                  onChange={(e) => setCrmDraft(e.target.value)}
+                />
+                <button
+                  type="button"
+                  id="admin-save-crm-btn"
+                  className="adv-primary-btn"
+                  onClick={() => setCrmWebhookUrl(crmDraft)}
+                >
+                  Save Webhook
+                </button>
+                <button
+                  type="button"
+                  id="admin-retry-crm-btn"
+                  className="adv-ghost-btn"
+                  onClick={() => void retryPendingLeadSync()}
+                >
+                  Retry Pending Sync
+                </button>
+                <button
+                  type="button"
+                  id="admin-export-csv-btn"
+                  className="adv-ghost-btn"
+                  onClick={() => {
+                    const csv = exportLeadsCsv();
+                    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `elevate-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                  }}
+                >
+                  Export CSV
+                </button>
+              </div>
+              {crmLastSyncNote && (
+                <p className="admin-status-msg" data-testid="crm-sync-note">
+                  {crmLastSyncNote}
+                </p>
+              )}
+            </div>
             {leads.length === 0 ? (
               <p className="muted-cell">
                 No customer enquiries captured yet. Any visit request submitted on `#advisory`
@@ -370,6 +426,7 @@ export function AdminConsole() {
                     <th>Contact</th>
                     <th>Selection &amp; Theme</th>
                     <th>Status</th>
+                    <th>CRM Sync</th>
                     <th>Advisor Update</th>
                   </tr>
                 </thead>
@@ -387,6 +444,20 @@ export function AdminConsole() {
                       </td>
                       <td>
                         <code>{ld.status}</code>
+                      </td>
+                      <td>
+                        <div className="admin-sync-cell">
+                          <code>{ld.syncStatus ?? 'local_queue'}</code>
+                          {crmWebhookUrl && ld.syncStatus !== 'webhook_synced' && (
+                            <button
+                              type="button"
+                              className="adv-ghost-btn"
+                              onClick={() => void syncLeadToCrm(ld.id)}
+                            >
+                              Sync
+                            </button>
+                          )}
+                        </div>
                       </td>
                       <td>
                         <select

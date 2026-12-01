@@ -124,7 +124,7 @@ async function runQA() {
     await page.goto(baseUrl, { waitUntil: 'networkidle' });
     await page.waitForSelector('canvas');
     await page.waitForFunction(
-      () => document.getElementById('stage-label')?.textContent?.includes('BLENDER GLB'),
+      () => document.getElementById('stage-label')?.getAttribute('data-model-source') === 'blender-glb',
       null,
       { timeout: 12000 },
     );
@@ -171,7 +171,10 @@ async function runQA() {
     // Advance into Stage 7 (Interactive Explore)
     await page.click('#skip-to-explore');
     await page.waitForFunction(
-      () => document.getElementById('stage-label')?.textContent?.includes('BLENDER GLB SCHEMATIC'),
+      () => {
+        const el = document.getElementById('stage-label');
+        return el?.getAttribute('data-model-source') === 'blender-glb' && el?.textContent?.includes('ARCHITECTURAL 3D');
+      },
       null,
       { timeout: 10000 },
     );
@@ -186,6 +189,12 @@ async function runQA() {
     const desktopMasterShot = path.join(QA_OUT_DIR, 'qa_desktop_master.png');
     await page.screenshot({ path: desktopMasterShot });
     report.screenshots.push(path.relative(REPO_ROOT, desktopMasterShot));
+
+    assert.equal(
+      await page.locator('[data-testid="explore-scroll-cue"]').count(),
+      1,
+      'Visible scroll mouse cue missing in Stage 7 Explore',
+    );
 
     // Signature GSAP Disassembly + Overhead Perspective + Selectable Floor Units
     await page.click('button[data-tower="B"]');
@@ -261,6 +270,17 @@ async function runQA() {
     );
     await page.mouse.up();
 
+    // Full-screen wheel scroll over LEFT 3D canvas must scroll page vertically cleanly
+    await page.mouse.move(canvasBox.x + canvasBox.width * 0.28, canvasBox.y + canvasBox.height * 0.5);
+    const wheelBeforeExplore = await page.evaluate(() => window.scrollY);
+    await page.mouse.wheel(0, 420);
+    await page.waitForTimeout(550);
+    const wheelAfterExplore = await page.evaluate(() => window.scrollY);
+    assert.ok(
+      wheelAfterExplore > wheelBeforeExplore + 120,
+      `Expected wheel over left 3D canvas to scroll page vertically (${wheelBeforeExplore} -> ${wheelAfterExplore})`,
+    );
+
     // Forward & Reverse deterministic scroll check inside disassembly track
     const scrollInfo = await page.evaluate(() => {
       const sec = document.getElementById('explore');
@@ -280,11 +300,20 @@ async function runQA() {
     assert.ok(scrolledSpread >= 70, `Forward scroll should drive disassembly (got ${scrolledSpread}%)`);
 
     await page.evaluate((y) => window.scrollTo(0, y), Math.round(scrollInfo.track * 0.74));
-    await page.waitForFunction(
-      () => parseInt(document.getElementById('explode-output')?.textContent ?? '100', 10) <= 15,
-      null,
-      { timeout: 6000 },
-    );
+    try {
+      await page.waitForFunction(
+        () => parseInt(document.getElementById('explode-output')?.textContent ?? '100', 10) <= 15,
+        null,
+        { timeout: 6000 },
+      );
+    } catch (err) {
+      const diag = await page.evaluate(() => ({
+        sy: window.scrollY,
+        exp: document.getElementById('explode-output')?.textContent,
+        stage: document.getElementById('stage-label')?.textContent,
+      }));
+      throw new Error(`Reverse scroll timeout: ${JSON.stringify(diag)} (${err.message})`);
+    }
     const reversedSpread = parseInt(
       (await page.locator('#explode-output').textContent()) ?? '100',
       10,
@@ -400,6 +429,27 @@ async function runQA() {
       revHeading?.includes('Architectural Linework') || revHeading?.includes('Rooms & Dimensions'),
       `Expected Stage 2/3 after reverse scroll, got ${revHeading}`,
     );
+
+    // Multi-typology 3D & CAD layout switch + full-screen wheel scroll over interior canvas
+    await page.click('[data-testid="layout-pill-4"]');
+    await page.waitForTimeout(300);
+    const panel4Txt = await page.locator('#interior-3c .apt3c-panel-head').textContent();
+    assert.ok(panel4Txt?.includes('3,395 sq ft'), `Expected Type 4 sq ft in studio panel, got ${panel4Txt}`);
+    await page.click('[data-testid="layout-pill-3C"]');
+    await page.waitForTimeout(250);
+
+    const aptBox = await page.locator('#interior-3c .apt3c-canvas-shell').boundingBox();
+    assert.ok(aptBox, 'Interior canvas bounding box missing');
+    await page.mouse.move(aptBox.x + aptBox.width * 0.28, aptBox.y + aptBox.height * 0.5);
+    const wheelBeforeInt = await page.evaluate(() => window.scrollY);
+    await page.mouse.wheel(0, 420);
+    await page.waitForTimeout(550);
+    const wheelAfterInt = await page.evaluate(() => window.scrollY);
+    assert.ok(
+      wheelAfterInt > wheelBeforeInt + 120,
+      `Expected wheel over Interior 3D canvas to scroll vertically (${wheelBeforeInt} -> ${wheelAfterInt})`,
+    );
+
     report.checks.push({
       name: 'type3c_blueprint_to_reality_and_reversible_scroll',
       status: 'passed',
@@ -441,14 +491,19 @@ async function runQA() {
     await page.locator('.wt-wing-strip button', { hasText: 'NW' }).click();
     await page.locator('#walkthrough').getByRole('button', { name: 'Morning 07:30' }).click();
     await page.locator('#walkthrough').getByRole('button', { name: /Step to Balcony/i }).click();
-    await page.waitForTimeout(1800);
+    await page.waitForFunction(
+      () => document.getElementById('wt-heading')?.textContent?.includes('Balcony'),
+      null,
+      { timeout: 12000 },
+    );
+    await page.waitForTimeout(450);
     const balconyHeading = await page.locator('#wt-heading').textContent();
     assert.ok(balconyHeading?.includes('Balcony'), `Expected camera to reach Balcony, got ${balconyHeading}`);
     const wtBalconyShot = path.join(QA_OUT_DIR, 'qa_desktop_wt_balcony.png');
     await page.screenshot({ path: wtBalconyShot });
     report.screenshots.push(path.relative(REPO_ROOT, wtBalconyShot));
 
-    // Walkthrough bidirectional scroll check
+    // Walkthrough bidirectional scroll & full-screen wheel over left canvas
     await page.locator('#walkthrough').getByRole('button', { name: 'Guided Scroll Cruise' }).click();
     const wtScroll = await page.evaluate(() => {
       const el = document.getElementById('walkthrough');
@@ -456,6 +511,19 @@ async function runQA() {
       const track = Math.max(1, (el?.offsetHeight ?? 3600) - window.innerHeight);
       return { top, track };
     });
+    await page.evaluate((y) => window.scrollTo(0, y), Math.round(wtScroll.top + wtScroll.track * 0.25));
+    await page.waitForTimeout(200);
+    const wtBox = await page.locator('#walkthrough .wt-canvas-shell').boundingBox();
+    assert.ok(wtBox, 'Walkthrough canvas box missing');
+    await page.mouse.move(wtBox.x + wtBox.width * 0.28, wtBox.y + wtBox.height * 0.5);
+    const wheelBeforeWt = await page.evaluate(() => window.scrollY);
+    await page.mouse.wheel(0, 420);
+    await page.waitForTimeout(550);
+    const wheelAfterWt = await page.evaluate(() => window.scrollY);
+    assert.ok(
+      wheelAfterWt > wheelBeforeWt + 120,
+      `Expected wheel over Walkthrough 3D canvas to scroll vertically (${wheelBeforeWt} -> ${wheelAfterWt})`,
+    );
     await page.evaluate((y) => window.scrollTo(0, y), Math.round(wtScroll.top + wtScroll.track * 0.96));
     await page.waitForFunction(
       () => document.getElementById('wt-heading')?.textContent?.includes('Balcony'),
@@ -483,7 +551,15 @@ async function runQA() {
     console.log('[browser_qa] Testing Cinema Director & Matched Video↔3D Transitions...');
     await page.click('#cinema-drawer-btn');
     await page.waitForSelector('#cinema-director-drawer');
-    await page.waitForTimeout(350);
+    await page.waitForFunction(
+      () =>
+        Array.from(document.querySelectorAll<HTMLImageElement>('#cinema-director-drawer img'))
+          .slice(0, 8)
+          .every((img) => img.complete && img.naturalWidth > 0),
+      null,
+      { timeout: 8000 },
+    );
+    await page.waitForTimeout(300);
     const sceneCardsCount = await page.locator('#cinema-director-drawer .cinema-card').count();
     assert.equal(sceneCardsCount, 13, `Expected all 13 cinematic scenes in drawer, got ${sceneCardsCount}`);
     const drawerShot = path.join(QA_OUT_DIR, 'qa_desktop_cinema_drawer.png');
@@ -615,6 +691,13 @@ async function runQA() {
     await page.click('button[data-admin-tab="leads"]');
     const adminLeadsTxt = await page.locator('#sales-admin-console').textContent();
     assert.ok(adminLeadsTxt?.includes('Aarav Mehta'), 'Submitted enquiry missing from Admin Leads tab');
+    await page.fill('#admin-crm-webhook-input', '/api/enquiries');
+    await page.click('#admin-save-crm-btn');
+    const crmNote = await page.locator('[data-testid="crm-sync-note"]').textContent();
+    assert.ok(crmNote?.includes('/api/enquiries'), `Expected CRM webhook confirmation, got ${crmNote}`);
+    assert.equal(await page.locator('#admin-export-csv-btn').count(), 1, 'Export CSV button missing');
+    await page.fill('#admin-crm-webhook-input', '');
+    await page.click('#admin-save-crm-btn');
     await page.click('button[data-admin-tab="assets"]');
     await page.waitForTimeout(450);
     const adminShot = path.join(QA_OUT_DIR, 'qa_desktop_admin_console.png');

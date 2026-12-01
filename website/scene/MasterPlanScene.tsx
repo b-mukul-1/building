@@ -10,6 +10,7 @@ import {
   computeFloorVerticalPosition,
 } from '../data/towerSlots';
 import { projectData, useElevateStore } from '../store/useElevateStore';
+import { getHardwareProfile } from '../utils/deviceTier';
 import { cancelDisassemblyAnimation, playExtractFloorSequence } from './disassemblyController';
 import {
   floorElevationMeters,
@@ -240,10 +241,20 @@ function usePickHandler() {
 function BlenderMasterPlan() {
   const { invalidate } = useThree();
   const modelLod = useElevateStore((s) => s.modelLod);
+  const userLodOverride = useElevateStore((s) => s.userLodOverride);
   const deferredLod = useDeferredValue(modelLod);
+  const hw = useMemo(() => getHardwareProfile(), []);
+  const resolvedLod: ModelLod =
+    userLodOverride || hw.allowDetailedLod
+      ? deferredLod
+      : hw.isLowSpec
+        ? 'lightweight'
+        : deferredLod === 'detailed'
+          ? 'medium'
+          : deferredLod;
   const sector59Loaded = useElevateStore((s) => s.sector59Loaded);
   const lightingMode = useElevateStore((s) => s.lightingMode);
-  const gltf = useGLTF(LOD_MODEL_PATHS[deferredLod]);
+  const gltf = useGLTF(LOD_MODEL_PATHS[resolvedLod]);
   const setModelSource = useElevateStore((s) => s.setModelSource);
   const { onPointerOver, onPointerOut, onPointerDown, onPointerUp } = usePickHandler();
 

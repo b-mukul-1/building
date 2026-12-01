@@ -18,6 +18,7 @@ import { useWalkthroughStore } from '../store/useWalkthroughStore';
 import { useInteriorCustomizerStore } from '../store/useInteriorCustomizerStore';
 import { applyExteriorPBRMaterials } from './masterMaterialEngine';
 import { applyFinishesToApartmentScene, isSoftwareWebGL, normalizeArchitecturalGlass } from './themeMaterialEngine';
+import { attachFullScreenCanvasWheelScroll, getHardwareProfile } from '../utils/deviceTier';
 
 const BLUEPRINT_DATA = blueprintRaw as unknown as ApartmentBlueprintData;
 const APARTMENT_GLB = '/assets/models/elevate_apartment_3c.glb';
@@ -366,6 +367,7 @@ interface WalkthroughSceneProps {
 export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
   const { camera, gl, setDpr, invalidate } = useThree();
   const gltf = useGLTF(APARTMENT_GLB);
+  const hw = useMemo(() => getHardwareProfile(), []);
 
   useEffect(() => {
     if (isSoftwareWebGL(gl)) {
@@ -531,11 +533,14 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
     };
 
     dom.addEventListener('pointerdown', onPointerDown);
+    const detachScroll = attachFullScreenCanvasWheelScroll(dom);
+    dom.style.touchAction = 'pan-y';
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     return () => {
+      detachScroll();
       dom.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
@@ -793,7 +798,7 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
       <hemisphereLight
         color={solar.hemiSkyColor}
         groundColor={solar.hemiGroundColor}
-        intensity={solar.hemiIntensity}
+        intensity={solar.hemiIntensity * 1.12}
       />
 
       <directionalLight
@@ -801,8 +806,8 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
         position={[localSunDir[0] * 38, Math.max(4, localSunDir[1] * 38), localSunDir[2] * 38]}
         intensity={solar.sunIntensity}
         color={solar.sunColor}
-        castShadow
-        shadow-mapSize={[512, 512]}
+        castShadow={hw.shadows}
+        shadow-mapSize={[hw.shadowMapSize, hw.shadowMapSize]}
         shadow-bias={-0.0007}
         shadow-normalBias={0.028}
         shadow-camera-left={-11}
@@ -811,25 +816,34 @@ export function WalkthroughScene({ minimapFovRef }: WalkthroughSceneProps) {
         shadow-camera-bottom={-11}
       />
 
-      {/* Warm interior fixtures ramping naturally at sunset and night */}
+      {/* Soft architectural cove bounce fill (no shadow map cost) + warm luminaire glow */}
+      <pointLight
+        position={[0.2, 2.72, -0.4]}
+        color={isNight ? '#ffdfba' : '#fff3e2'}
+        intensity={isNight ? 16 * warmMult : 12 + warmMult * 8}
+        distance={20}
+        decay={1.2}
+      />
       <pointLight position={[-0.6, 2.55, -1.8]} color="#ffe2b0" intensity={18 * warmMult} distance={14} decay={1.45} />
       <pointLight position={[1.4, 2.50, 1.8]} color="#ffdfa6" intensity={14 * warmMult} distance={13} decay={1.45} />
 
       {/* Floor-specific verified exterior site horizon aligned below L-balcony */}
-      <group ref={horizonGroupRef} visible={false}>
-        <Suspense fallback={null}>
-          <VerifiedExteriorHorizon
-            towerId={balconyCtx.towerId}
-            floor={balconyCtx.floor}
-            wingOffsetXZ={balconyCtx.worldOffsetXZ}
-            heightAboveRoadM={balconyCtx.heightAboveRoadM}
-            bearingDeg={balconyCtx.bearingDeg}
-            usesFallbackBay={balconyCtx.usesFallbackBay}
-            visible
-            lightingMode={isNight || timeOfDay === 'sunset' ? 'dusk' : 'daylight'}
-          />
-        </Suspense>
-      </group>
+      {hw.allowHorizonInWalkthrough && (
+        <group ref={horizonGroupRef} visible={false}>
+          <Suspense fallback={null}>
+            <VerifiedExteriorHorizon
+              towerId={balconyCtx.towerId}
+              floor={balconyCtx.floor}
+              wingOffsetXZ={balconyCtx.worldOffsetXZ}
+              heightAboveRoadM={balconyCtx.heightAboveRoadM}
+              bearingDeg={balconyCtx.bearingDeg}
+              usesFallbackBay={balconyCtx.usesFallbackBay}
+              visible
+              lightingMode={isNight || timeOfDay === 'sunset' ? 'dusk' : 'daylight'}
+            />
+          </Suspense>
+        </group>
+      )}
 
       {/* Main Type 3C Apartment with Clickable Walk-To Floor Planes */}
       <group>

@@ -25,9 +25,29 @@ sys.path.insert(0, str(REPO_ROOT / "pipelines" / "blender"))
 from common import find_ffmpeg_executable  # noqa: E402
 
 CINE_GEN_DIR = REPO_ROOT / "CINEMATIC_GENERATION"
+PRODUCTION_KF_DIR = REPO_ROOT / "cinematic-production" / "keyframes"
 PROMPTS_JSON = CINE_GEN_DIR / "cinematic_prompts.json"
 RAW_CLIPS_DIR = CINE_GEN_DIR / "raw_clips"
 KEYFRAMES_DIR = CINE_GEN_DIR / "keyframes"
+
+# Map all 13 website cinema sequences onto the validated 1600x900 (24-spp denoised Cycles)
+# camera anchors in cinematic-production/keyframes/ when present so thumbnails and transitions
+# never serve earlier blocked/low-contrast preview frames.
+PRODUCTION_SCENE_KEYFRAMES: dict[str, tuple[str, str, str | None]] = {
+    "01": ("01_gurugram_wide_aerial_desktop.png", "02_sector59_neighbourhood_desktop.png", None),
+    "02": ("02_sector59_neighbourhood_desktop.png", "03_elevate_development_approach_desktop.png", None),
+    "03": ("03_elevate_development_approach_desktop.png", "04_complete_five_tower_reveal_desktop.png", None),
+    "04": ("04_complete_five_tower_reveal_desktop.png", "08_selected_tower_exterior_desktop.png", "05_main_entrance_desktop.png"),
+    "05": ("05_main_entrance_desktop.png", "06_central_landscaped_water_spine_desktop.png", None),
+    "06": ("06_central_landscaped_water_spine_desktop.png", "07_tower_facade_from_ground_level_desktop.png", None),
+    "07": ("11_furnished_apartment_dollhouse_desktop.png", "12_living_room_entry_desktop.png", "10_extracted_apartment_architectural_model_desktop.png"),
+    "08": ("12_living_room_entry_desktop.png", "13_living_and_dining_area_desktop.png", None),
+    "09": ("13_living_and_dining_area_desktop.png", "14_kitchen_desktop.png", None),
+    "10": ("16_master_bedroom_desktop.png", "18_bathroom_desktop.png", None),
+    "11": ("15_lounge_desktop.png", "17_additional_bedrooms_desktop.png", None),
+    "12": ("19_balcony_entrance_desktop.png", "20_panoramic_balcony_view_desktop.png", None),
+    "13": ("21_evening_residence_desktop.png", "21_evening_residence_desktop.png", "04_complete_five_tower_reveal_desktop.png"),
+}
 
 PUBLIC_CINE_DIR = REPO_ROOT / "public" / "assets" / "cinematic" / "sequences"
 WEBSITE_DATA_OUT = REPO_ROOT / "website" / "data" / "cinematic-manifest.json"
@@ -194,6 +214,7 @@ def build_optimized_outputs(
     start_kf: Path,
     end_kf: Path,
     approved_raw: Path | None,
+    mid_kf_override: Path | None = None,
 ) -> dict:
     """Transcode approved raw Flow clip or synthesize Blender-anchored motion preview."""
     stem = f"{scene['id']}_{scene['slug']}"
@@ -229,22 +250,22 @@ def build_optimized_outputs(
         if proc.returncode != 0:
             raise RuntimeError(f"FFmpeg optimize failed for {stem}:\n{proc.stderr}")
     else:
-        mid_kf = KEYFRAMES_DIR / f"{stem}_mid.png"
+        mid_kf = mid_kf_override if (mid_kf_override and mid_kf_override.is_file()) else (KEYFRAMES_DIR / f"{stem}_mid.png")
         if mid_kf.is_file():
             # Three-anchor 3D Cycles perspective glide (start -> true 3D midpoint -> end)
             fc = (
-                "[0:v]scale=1920:1080,zoompan=z='min(zoom+0.0011,1.05)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=50:s=1280x720:fps=24,format=yuv420p[s0];"
-                "[1:v]scale=1920:1080,zoompan=z='min(zoom+0.0010,1.04)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=52:s=1280x720:fps=24,format=yuv420p[s1];"
-                "[2:v]scale=1920:1080,zoompan=z='max(1.05-0.0010*in,1.0)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=50:s=1280x720:fps=24,format=yuv420p[s2];"
+                "[0:v]scale=1920:1080,zoompan=z='min(zoom+0.0011,1.05)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=50:s=1280x720:fps=24,eq=contrast=1.04:saturation=1.06,format=yuv420p[s0];"
+                "[1:v]scale=1920:1080,zoompan=z='min(zoom+0.0010,1.04)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=52:s=1280x720:fps=24,eq=contrast=1.04:saturation=1.06,format=yuv420p[s1];"
+                "[2:v]scale=1920:1080,zoompan=z='max(1.05-0.0010*in,1.0)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=50:s=1280x720:fps=24,eq=contrast=1.04:saturation=1.06,format=yuv420p[s2];"
                 "[s0][s1]xfade=transition=dissolve:duration=0.85:offset=1.15[m01];"
                 "[m01][s2]xfade=transition=dissolve:duration=0.85:offset=2.45,format=yuv420p[v]"
             )
             inputs = ["-i", str(start_kf), "-i", str(mid_kf), "-i", str(end_kf)]
         else:
-            # Synthesize crisp 4.2-second Blender architectural transition clip (start -> gentle push -> smooth blend to end)
+            # Synthesize crisp 4.4-second Blender architectural transition clip (start -> gentle push -> smooth blend to end)
             fc = (
-                "[0:v]scale=1920:1080,zoompan=z='min(zoom+0.0014,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=65:s=1280x720:fps=24,format=yuv420p[s0];"
-                "[1:v]scale=1920:1080,zoompan=z='max(1.06-0.0011*in,1.0)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=65:s=1280x720:fps=24,format=yuv420p[s1];"
+                "[0:v]scale=1920:1080,zoompan=z='min(zoom+0.0014,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=65:s=1280x720:fps=24,eq=contrast=1.04:saturation=1.06,format=yuv420p[s0];"
+                "[1:v]scale=1920:1080,zoompan=z='max(1.06-0.0011*in,1.0)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=65:s=1280x720:fps=24,eq=contrast=1.04:saturation=1.06,format=yuv420p[s1];"
                 "[s0][s1]xfade=transition=fade:duration=1.1:offset=1.6,format=yuv420p[v]"
             )
             inputs = ["-i", str(start_kf), "-i", str(end_kf)]
@@ -332,8 +353,16 @@ def main() -> None:
 
     for sc in prompts_payload["scenes"]:
         stem = f"{sc['id']}_{sc['slug']}"
-        start_kf = REPO_ROOT / sc["startFrame"]
-        end_kf = REPO_ROOT / sc["endFrame"]
+        prod_pair = PRODUCTION_SCENE_KEYFRAMES.get(sc["id"])
+        prod_mid: Path | None = None
+        if prod_pair and (PRODUCTION_KF_DIR / prod_pair[0]).is_file() and (PRODUCTION_KF_DIR / prod_pair[1]).is_file():
+            start_kf = PRODUCTION_KF_DIR / prod_pair[0]
+            end_kf = PRODUCTION_KF_DIR / prod_pair[1]
+            if prod_pair[2] and (PRODUCTION_KF_DIR / prod_pair[2]).is_file():
+                prod_mid = PRODUCTION_KF_DIR / prod_pair[2]
+        else:
+            start_kf = REPO_ROOT / sc["startFrame"]
+            end_kf = REPO_ROOT / sc["endFrame"]
         if not start_kf.is_file() or not end_kf.is_file():
             raise FileNotFoundError(f"Missing keyframes for scene {stem}: {start_kf}, {end_kf}")
 
@@ -349,7 +378,15 @@ def main() -> None:
             else:
                 rejected_count += 1
 
-        media = build_optimized_outputs(ffmpeg_bin, ffprobe_bin, sc, start_kf, end_kf, approved_raw)
+        media = build_optimized_outputs(
+            ffmpeg_bin,
+            ffprobe_bin,
+            sc,
+            start_kf,
+            end_kf,
+            approved_raw,
+            mid_kf_override=prod_mid,
+        )
         manifest_scenes.append(
             {
                 "id": sc["id"],

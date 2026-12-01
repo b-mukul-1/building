@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { resolveFinishOption } from '../data/interiorThemes';
 import type { FinishSelection } from '../data/types';
+import { getHardwareProfile } from '../utils/deviceTier';
 import { getSharedPbrTexture } from './masterMaterialEngine';
 
 const canvasTextureCache = new Map<string, THREE.CanvasTexture>();
@@ -20,6 +21,7 @@ function applyPbrSet(
     opts.onLoaded?.();
   };
   let anyAttached = false;
+  const hw = getHardwareProfile();
   if (includeColor) {
     const col = getSharedPbrTexture(`${base}/color.webp`, { isColor: true, repeat }, markDirty);
     if (col) {
@@ -27,18 +29,20 @@ function applyPbrSet(
       anyAttached = true;
     }
   }
-  const norm = getSharedPbrTexture(`${base}/normal.webp`, { isColor: false, repeat }, markDirty);
-  if (norm) {
-    mat.normalMap = norm;
-    const ns = opts.normalScale ?? 0.35;
-    mat.normalScale = new THREE.Vector2(ns, ns);
-    mat.bumpMap = null;
-    anyAttached = true;
-  }
-  const rough = getSharedPbrTexture(`${base}/roughness.webp`, { isColor: false, repeat }, markDirty);
-  if (rough) {
-    mat.roughnessMap = rough;
-    anyAttached = true;
+  if (!hw.skipNormalRoughnessMaps) {
+    const norm = getSharedPbrTexture(`${base}/normal.webp`, { isColor: false, repeat }, markDirty);
+    if (norm) {
+      mat.normalMap = norm;
+      const ns = opts.normalScale ?? 0.35;
+      mat.normalScale = new THREE.Vector2(ns, ns);
+      mat.bumpMap = null;
+      anyAttached = true;
+    }
+    const rough = getSharedPbrTexture(`${base}/roughness.webp`, { isColor: false, repeat }, markDirty);
+    if (rough) {
+      mat.roughnessMap = rough;
+      anyAttached = true;
+    }
   }
   return anyAttached;
 }
@@ -346,9 +350,18 @@ export function applyFinishesToApartmentScene(
         applyPbrSet(mat, 'boucle_linen', { repeat: 5, normalScale: 0.32, includeColor: false, onLoaded: onTextureLoaded });
         mat.needsUpdate = true;
       } else if (name === 'Mat_AmericanWalnut') {
-        mat.color.set(furnOpt.trimHex ?? cabOpt.albedoHex);
-        applyPbrSet(mat, 'american_walnut', { repeat: 2, normalScale: 0.36, onLoaded: onTextureLoaded });
-        mat.envMapIntensity = 0.88;
+        const walnutTint =
+          furnOpt.id === 'nordic_serenity'
+            ? '#e5d4be'
+            : furnOpt.id === 'timeless_luxury'
+              ? '#deb887'
+              : furnOpt.id === 'midnight_residence'
+                ? '#7e7670'
+                : '#c6a484';
+        mat.color.set(walnutTint);
+        mat.roughness = 0.36;
+        applyPbrSet(mat, 'american_walnut', { repeat: 2, normalScale: 0.34, onLoaded: onTextureLoaded });
+        mat.envMapIntensity = 1.24;
         mat.needsUpdate = true;
       } else if (name === 'Mat_SheerCurtain') {
         mat.color.set(curtainOpt.albedoHex);
@@ -359,12 +372,14 @@ export function applyFinishesToApartmentScene(
       } else if (name === 'Mat_BrushedBronze') {
         mat.color.set(
           furnOpt.id === 'timeless_luxury'
-            ? '#b59352'
+            ? '#c4a265'
             : furnOpt.id === 'midnight_residence'
-              ? '#4b5059'
-              : '#5e4c3a',
+              ? '#6e737c'
+              : '#8d7252',
         );
-        mat.envMapIntensity = 1.45;
+        mat.roughness = 0.28;
+        mat.metalness = 0.72;
+        mat.envMapIntensity = 1.55;
       } else if (name === 'Mat_WarmBrassLamp') {
         const isWarm = lightOpt.lightPreset === 'evening';
         mat.emissive.set(isWarm ? '#ffca7a' : '#ffe8c2');

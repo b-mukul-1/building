@@ -1,5 +1,6 @@
 import { getFloorUnitSlots } from '../data/towerSlots';
 import { getTowerRecord, projectData, useElevateStore } from '../store/useElevateStore';
+import { useApartmentStore } from '../store/useApartmentStore';
 import layoutsJson from '../data/apartment-layouts.json';
 import type { DetailedLayoutRecord, LayoutRecord } from '../data/types';
 
@@ -136,8 +137,12 @@ export function BlueprintSection() {
                   {towerRecord.phase === 2 ? 'View Phase II HRERA record ↗' : 'View source brochure ↗'}
                 </a>
                 {' · '}
-                <a className="detail-link" href="#interior-3c">
-                  Launch Type 3C Blueprint → 3D Studio ↓
+                <a
+                  className="detail-link"
+                  href="#interior-3c"
+                  onClick={() => useApartmentStore.getState().setActiveLayoutId(selectedLayout.id)}
+                >
+                  Launch Type {selectedLayout.id} in 3D Studio ↓
                 </a>
               </p>
 

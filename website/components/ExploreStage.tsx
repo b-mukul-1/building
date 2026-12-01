@@ -18,6 +18,7 @@ import {
   playExtractFloorSequence,
 } from '../scene/disassemblyController';
 import { DESCENT_END_SCROLL_FRAC, scrollWindowToProgress } from './StudioHeader';
+import { ScrollMouseCue } from './ScrollMouseCue';
 
 const STAGE_SHORT_NAMES = [
   'City',
@@ -408,6 +409,7 @@ export function ExploreStage() {
             </div>
 
             <nav className="chapter-rail" aria-label="Opening descent chapters">
+              <span className="chapter-rail-label">Tap stage</span>
               {descentPathData.stages.map((s) => (
                 <button
                   key={s.stage}
@@ -421,7 +423,23 @@ export function ExploreStage() {
                 </button>
               ))}
             </nav>
+
+            <ScrollMouseCue
+              testId="scroll-mouse-cue"
+              label="Scroll anywhere to descend"
+              sublabel="Tap stage 01–07 on right · or Skip to Explore"
+              onClick={() => jumpToStage(Math.min(7, activeStage + 1))}
+            />
           </div>
+        )}
+
+        {isExplore && (
+          <ScrollMouseCue
+            compact
+            testId="explore-scroll-cue"
+            label="Scroll anywhere"
+            sublabel="Drag 3D to orbit · Ctrl/⌘ + scroll zoom"
+          />
         )}
 
         {isExplore && panelCollapsed && (
@@ -480,6 +498,9 @@ export function ExploreStage() {
             Click any tower level in 3D or use controls below to trigger floor separation &amp;
             overhead inspection. No live availability or unverified flat allocations.
           </p>
+          <div className="tap-guide-pill">
+            Where to tap: Tower A–E buttons · Floor slider · Wing pills · or directly on any 3D tower
+          </div>
 
           <div className="choices" role="group" aria-label="Tower selection">
             {projectData.towers.map((t) => (
@@ -702,30 +723,32 @@ export function ExploreStage() {
             RBTA / Arcop
           </p>
           <p className="hint">
-            Click any 3D floor · scroll forward/back to disassemble/reassemble · Keys: A–E, ↑↓,
-            Space, ←→, Esc
+            Scroll anywhere to navigate · click any 3D floor · Drag to orbit (Ctrl/⌘ + scroll to
+            zoom) · Keys: A–E, ↑↓, Space, Esc
           </p>
         </aside>
 
         <div className={isExplore && !panelCollapsed ? 'stage-hud stage-hud-split' : 'stage-hud'}>
-          <div className="stage-label" id="stage-label">
+          <div className="stage-label" id="stage-label" data-model-source={modelSource}>
             {isExplore ? (
               <>
                 TOWER {selectedTower} / LEVEL {floor === 0 ? 'STILT' : String(floor).padStart(2, '0')}{' '}
                 {floorExtracted && spread > 0.6 ? '/ EXTRACTED ' : ''}/{' '}
-                {modelSource === 'blender-glb' ? 'BLENDER GLB SCHEMATIC' : 'SCHEMATIC MASSING'}
+                {modelSource === 'blender-glb' ? 'ARCHITECTURAL 3D MODEL' : 'SITE MASSING'}
               </>
             ) : (
               <>
-                STAGE {String(activeStage).padStart(2, '0')} / 07 · {stageMeta.slug.toUpperCase()} · LOD{' '}
-                {modelLod.toUpperCase()} · {modelSource === 'blender-glb' ? 'BLENDER GLB SCHEMATIC' : 'MASSING'}
+                STAGE {String(activeStage).padStart(2, '0')} / 07 · {stageMeta.slug.toUpperCase()} ·{' '}
+                {modelSource === 'blender-glb' ? 'ARCHITECTURAL 3D' : 'SITE MASSING'}
               </>
             )}
           </div>
           <div className="geo-attribution" id="geo-attribution">
             © OpenStreetMap contributors (ODbL) · Copernicus DEM GLO-90
             {webglAvailable
-              ? ` · ${cityLoaded ? 'City ✓' : 'City…'} · ${sector59Loaded ? 'Sector 59 ✓' : 'Sector 59…'}`
+              ? !cityLoaded || !sector59Loaded
+                ? ' · Loading Topography…'
+                : ' · Verified Topography'
               : ' · Accessible Matrix'}
           </div>
         </div>

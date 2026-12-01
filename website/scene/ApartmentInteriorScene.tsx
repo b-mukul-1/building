@@ -4,19 +4,293 @@ import { OrbitControls, useGLTF } from '@react-three/drei';
 import gsap from 'gsap';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
-import blueprintRaw from '../data/apartment-3c-blueprint.json';
+import { getBlueprintForLayout } from '../data/apartmentLayoutsBlueprint';
 import { resolveFinishOption } from '../data/interiorThemes';
 import type { ApartmentBlueprintData, BlueprintRoom } from '../data/types';
 import { rangeProgress, useApartmentStore } from '../store/useApartmentStore';
-import { useInteriorCustomizerStore } from '../store/useInteriorCustomizerStore';
+import { useInteriorCustomizerStore, type EmptyCompareMode } from '../store/useInteriorCustomizerStore';
 import { applyFinishesToApartmentScene, isSoftwareWebGL, normalizeArchitecturalGlass } from './themeMaterialEngine';
+import { attachFullScreenCanvasWheelScroll, getHardwareProfile } from '../utils/deviceTier';
 
-const BLUEPRINT_DATA = blueprintRaw as unknown as ApartmentBlueprintData;
 const APARTMENT_GLB = '/assets/models/elevate_apartment_3c.glb';
 
 function easeOutCubic(x: number): number {
   const t = Math.max(0, Math.min(1, x));
   return 1 - (1 - t) ** 3;
+}
+
+interface ParametricResidenceProps {
+  blueprint: ApartmentBlueprintData;
+  finishes: ReturnType<typeof useInteriorCustomizerStore.getState>['finishes'];
+  sectionEnabled: boolean;
+  emptyCompareMode: EmptyCompareMode;
+  clipPlane: THREE.Plane;
+  emptySplitPlane: THREE.Plane;
+  floorGroupRef: React.RefObject<THREE.Group | null>;
+  wallGroupRef: React.RefObject<THREE.Group | null>;
+  furnGroupRef: React.RefObject<THREE.Group | null>;
+}
+
+function ParametricTypologyResidence({
+  blueprint,
+  finishes,
+  sectionEnabled,
+  emptyCompareMode,
+  clipPlane,
+  emptySplitPlane,
+  floorGroupRef,
+  wallGroupRef,
+  furnGroupRef,
+}: ParametricResidenceProps) {
+  const floorSpec = resolveFinishOption('flooring', finishes.flooring);
+  const furnSpec = resolveFinishOption('furnitureStyle', finishes.furnitureStyle);
+  const wallSpec = resolveFinishOption('wallColor', finishes.wallColor);
+  const cabSpec = resolveFinishOption('cabinetry', finishes.cabinetry);
+  const counterSpec = resolveFinishOption('countertop', finishes.countertop);
+  const lightSpec = resolveFinishOption('lighting', finishes.lighting);
+
+  const floorMainColor = floorSpec.albedoHex;
+  const woodColor = furnSpec.secondaryHex ?? furnSpec.albedoHex;
+  const upholsteryColor = furnSpec.albedoHex;
+  const wallPaintColor = wallSpec.albedoHex;
+  const cabinetColor = cabSpec.albedoHex;
+  const counterColor = counterSpec.albedoHex;
+  const bronzeColor = lightSpec.swatchHex;
+
+  const structClips = sectionEnabled ? [clipPlane] : undefined;
+  const furnClips = useMemo(() => {
+    const planes: THREE.Plane[] = [];
+    if (sectionEnabled) planes.push(clipPlane);
+    if (emptyCompareMode === 'split') planes.push(emptySplitPlane);
+    return planes.length > 0 ? planes : undefined;
+  }, [sectionEnabled, emptyCompareMode, clipPlane, emptySplitPlane]);
+
+  const wallSegments = useMemo(() => {
+    return blueprint.walls.map((wall) => {
+      const [x1, z1] = wall.p1;
+      const [x2, z2] = wall.p2;
+      const dx = x2 - x1;
+      const dz = z2 - z1;
+      const len = Math.max(0.08, Math.hypot(dx, dz));
+      const mx = (x1 + x2) * 0.5;
+      const mz = (z1 + z2) * 0.5;
+      const angleY = -Math.atan2(dz, dx);
+      return {
+        id: wall.id,
+        kind: wall.kind,
+        len,
+        thickness: wall.thicknessM,
+        height: wall.heightM,
+        mx,
+        mz,
+        angleY,
+        hasAperture: wall.openings.length > 0,
+      };
+    });
+  }, [blueprint.walls]);
+
+  const keyRooms = useMemo(() => {
+    const byId = new Map(blueprint.rooms.map((r) => [r.id, r]));
+    return {
+      living: byId.get('living_dining') ?? byId.get('lounge') ?? null,
+      dining: byId.get('dining_room') ?? null,
+      master: byId.get('master_bedroom') ?? null,
+      bed2: byId.get('bedroom_2') ?? null,
+      bed3: byId.get('bedroom_3') ?? null,
+      bed4: byId.get('bedroom_4') ?? null,
+      kitchen: byId.get('kitchen') ?? null,
+    };
+  }, [blueprint.rooms]);
+
+  return (
+    <group>
+      {/* Structural Slab Under-Deck */}
+      <mesh receiveShadow position={[0, -0.06, 0]}>
+        <boxGeometry
+          args={[
+            blueprint.meta.boundsM.widthM + 0.45,
+            0.12,
+            blueprint.meta.boundsM.depthM + 0.45,
+          ]}
+        />
+        <meshStandardMaterial
+          color="#23262d"
+          roughness={0.86}
+          clippingPlanes={structClips}
+          clipShadows
+        />
+      </mesh>
+
+      {/* Stage 6: Room Flooring Zones Responsive to Marble / Wood Finishes */}
+      <group ref={floorGroupRef}>
+        {blueprint.rooms.map((rm) => {
+          const isDeck = rm.floorMaterial === 'timber_deck' || rm.category === 'balcony';
+          const isWood = rm.floorMaterial === 'wood_laminate' || rm.category === 'bedroom';
+          const isTile = rm.floorMaterial === 'anti_skid_tile' || rm.floorMaterial === 'vitrified_tile';
+          const col = isDeck
+            ? '#74563a'
+            : isWood
+              ? woodColor
+              : isTile
+                ? '#c9c2b4'
+                : floorMainColor;
+          return (
+            <mesh
+              key={`pf-${rm.id}`}
+              receiveShadow
+              position={[rm.centerXZ[0], 0.015, rm.centerXZ[1]]}
+            >
+              <boxGeometry args={[Math.max(0.3, rm.widthM - 0.02), 0.03, Math.max(0.3, rm.depthM - 0.02)]} />
+              <meshStandardMaterial
+                color={col}
+                roughness={isWood || isDeck ? 0.52 : 0.24}
+                metalness={isTile || isDeck ? 0.04 : 0.08}
+                envMapIntensity={1.15}
+                clippingPlanes={structClips}
+                clipShadows
+              />
+            </mesh>
+          );
+        })}
+      </group>
+
+      {/* Stage 4 & 5: Rising Structural RC Columns, Walls & Bronze Terrace Glazing */}
+      <group ref={wallGroupRef}>
+        {blueprint.columns.map((col) => (
+          <mesh
+            key={`pc-${col.id}`}
+            castShadow
+            receiveShadow
+            position={[col.centerXZ[0], col.sizeM[1] * 0.5, col.centerXZ[1]]}
+          >
+            <boxGeometry args={[col.sizeM[0], col.sizeM[1], col.sizeM[2]]} />
+            <meshStandardMaterial
+              color={wallPaintColor}
+              roughness={0.62}
+              clippingPlanes={structClips}
+              clipShadows
+            />
+          </mesh>
+        ))}
+
+        {wallSegments.map((w) =>
+          w.kind === 'parapet' ? (
+            <group key={`pw-${w.id}`} position={[w.mx, 0, w.mz]} rotation={[0, w.angleY, 0]}>
+              <mesh position={[0, 0.52, 0]}>
+                <boxGeometry args={[w.len, 1.04, 0.04]} />
+                <meshPhysicalMaterial
+                  color="#c9dce6"
+                  transparent
+                  opacity={0.34}
+                  roughness={0.08}
+                  metalness={0.1}
+                  transmission={0.68}
+                  clippingPlanes={structClips}
+                />
+              </mesh>
+              <mesh position={[0, 1.08, 0]}>
+                <boxGeometry args={[w.len + 0.04, 0.06, 0.09]} />
+                <meshStandardMaterial
+                  color={bronzeColor || '#9e845c'}
+                  roughness={0.28}
+                  metalness={0.78}
+                  clippingPlanes={structClips}
+                />
+              </mesh>
+            </group>
+          ) : (
+            <mesh
+              key={`pw-${w.id}`}
+              castShadow
+              receiveShadow
+              position={[w.mx, w.height * 0.5, w.mz]}
+              rotation={[0, w.angleY, 0]}
+            >
+              <boxGeometry args={[w.len, w.height, w.thickness]} />
+              <meshStandardMaterial
+                color={w.kind === 'external' ? wallPaintColor : wallPaintColor}
+                roughness={0.68}
+                envMapIntensity={0.85}
+                clippingPlanes={structClips}
+                clipShadows
+              />
+            </mesh>
+          ),
+        )}
+      </group>
+
+      {/* Stage 7 & 8: Proportional Kitchen Counter & Bespoke Furniture Massing */}
+      <group ref={furnGroupRef}>
+        {keyRooms.kitchen && (() => {
+          const k = keyRooms.kitchen;
+          return (
+            <group position={[k.centerXZ[0], 0, k.centerXZ[1]]}>
+              <mesh castShadow receiveShadow position={[0, 0.44, -k.depthM * 0.25]}>
+                <boxGeometry args={[Math.max(1.2, k.widthM * 0.72), 0.86, 0.65]} />
+                <meshStandardMaterial color={cabinetColor} roughness={0.44} clippingPlanes={furnClips} />
+              </mesh>
+              <mesh castShadow position={[0, 0.89, -k.depthM * 0.25]}>
+                <boxGeometry args={[Math.max(1.24, k.widthM * 0.74), 0.05, 0.68]} />
+                <meshStandardMaterial color={counterColor} roughness={0.18} clippingPlanes={furnClips} />
+              </mesh>
+            </group>
+          );
+        })()}
+
+        {keyRooms.living && (() => {
+          const liv = keyRooms.living;
+          return (
+            <group position={[liv.centerXZ[0], 0, liv.centerXZ[1]]}>
+              <mesh receiveShadow position={[0, 0.04, 0]}>
+                <boxGeometry args={[Math.min(2.9, liv.widthM * 0.7), 0.025, Math.min(3.8, liv.depthM * 0.65)]} />
+                <meshStandardMaterial color="#b7afa2" roughness={0.92} clippingPlanes={furnClips} />
+              </mesh>
+              <mesh castShadow receiveShadow position={[-liv.widthM * 0.14, 0.26, -liv.depthM * 0.12]}>
+                <boxGeometry args={[Math.min(2.3, liv.widthM * 0.56), 0.44, 0.92]} />
+                <meshStandardMaterial color={upholsteryColor} roughness={0.68} clippingPlanes={furnClips} />
+              </mesh>
+              <mesh castShadow position={[0.1, 0.2, 0.45]}>
+                <boxGeometry args={[1.15, 0.34, 0.68]} />
+                <meshStandardMaterial color={counterColor} roughness={0.22} clippingPlanes={furnClips} />
+              </mesh>
+            </group>
+          );
+        })()}
+
+        {keyRooms.dining && (
+          <group position={[keyRooms.dining.centerXZ[0], 0, keyRooms.dining.centerXZ[1]]}>
+            <mesh castShadow position={[0, 0.39, 0]}>
+              <boxGeometry args={[1.9, 0.76, 0.96]} />
+              <meshStandardMaterial color={counterColor} roughness={0.24} clippingPlanes={furnClips} />
+            </mesh>
+          </group>
+        )}
+
+        {[keyRooms.master, keyRooms.bed2, keyRooms.bed3, keyRooms.bed4]
+          .filter((r): r is BlueprintRoom => Boolean(r))
+          .map((br) => (
+            <group key={`pbed-${br.id}`} position={[br.centerXZ[0], 0, br.centerXZ[1]]}>
+              <mesh castShadow receiveShadow position={[0, 0.24, 0]}>
+                <boxGeometry
+                  args={[
+                    br.id === 'master_bedroom' ? 1.95 : 1.65,
+                    0.42,
+                    br.id === 'master_bedroom' ? 2.15 : 2.0,
+                  ]}
+                />
+                <meshStandardMaterial color="#d9d1c5" roughness={0.82} clippingPlanes={furnClips} />
+              </mesh>
+              <mesh castShadow position={[0, 0.56, -0.96]}>
+                <boxGeometry
+                  args={[br.id === 'master_bedroom' ? 2.15 : 1.75, 0.96, 0.12]}
+                />
+                <meshStandardMaterial color={woodColor} roughness={0.5} clippingPlanes={furnClips} />
+              </mesh>
+            </group>
+          ))}
+      </group>
+    </group>
+  );
 }
 
 function setGroupOpacity(obj: THREE.Object3D | undefined, opacity: number, skipFade = false) {
@@ -49,8 +323,9 @@ interface ApartmentInteriorSceneProps {
 }
 
 export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSceneProps) {
-  const { camera, invalidate } = useThree();
+  const { camera, gl, invalidate } = useThree();
   const gltf = useGLTF(APARTMENT_GLB);
+  const hw = useMemo(() => getHardwareProfile(), []);
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const aptRootRef = useRef<THREE.Group>(null);
   const ghostPlateRef = useRef<THREE.Group>(null);
@@ -63,8 +338,14 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
   const emptySplitPlaneRef = useRef(new THREE.Plane(new THREE.Vector3(-1, 0, 0), 999));
 
   const warmLivLightRef = useRef<THREE.PointLight>(null);
+  const paramFloorGroupRef = useRef<THREE.Group>(null);
+  const paramWallGroupRef = useRef<THREE.Group>(null);
+  const paramFurnGroupRef = useRef<THREE.Group>(null);
   const orbitTimerRef = useRef<number | null>(null);
   const swDprAppliedRef = useRef(false);
+
+  const activeLayoutId = useApartmentStore((s) => s.activeLayoutId);
+  const blueprintData = useMemo(() => getBlueprintForLayout(activeLayoutId), [activeLayoutId]);
 
   const selectedRoomId = useApartmentStore((s) => s.selectedRoomId);
   const hoveredRoomId = useApartmentStore((s) => s.hoveredRoomId);
@@ -155,9 +436,26 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
     if (nodesByName.Apt3C_Ceiling) {
       nodesByName.Apt3C_Ceiling.visible = false;
     }
+    clonedScene.visible = activeLayoutId === '3C';
     applyFinishesToApartmentScene(clonedScene, finishes, invalidate);
     invalidate();
-  }, [clonedScene, nodesByName, finishes, invalidate]);
+  }, [clonedScene, nodesByName, finishes, activeLayoutId, invalidate]);
+
+  useEffect(() => {
+    const dom = gl.domElement;
+    dom.style.touchAction = 'pan-y';
+    const onWheelCapture = (ev: WheelEvent) => {
+      if (controlsRef.current) {
+        controlsRef.current.enableZoom = ev.ctrlKey || ev.metaKey;
+      }
+    };
+    dom.addEventListener('wheel', onWheelCapture, { capture: true, passive: true });
+    const detachScroll = attachFullScreenCanvasWheelScroll(dom);
+    return () => {
+      detachScroll();
+      dom.removeEventListener('wheel', onWheelCapture, { capture: true });
+    };
+  }, [gl]);
 
   useEffect(() => {
     return () => {
@@ -174,7 +472,7 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
     const positions: number[] = [];
     const y = 0.036;
 
-    for (const wall of BLUEPRINT_DATA.walls) {
+    for (const wall of blueprintData.walls) {
       const [x1, z1] = wall.p1;
       const [x2, z2] = wall.p2;
       const wlen = Math.hypot(x2 - x1, z2 - z1);
@@ -188,7 +486,7 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
       positions.push(x2 + nx, y, z2 + nz, x2 - nx, y, z2 - nz);
     }
 
-    for (const col of BLUEPRINT_DATA.columns) {
+    for (const col of blueprintData.columns) {
       const [cx, cz] = col.centerXZ;
       const hw = col.sizeM[0] * 0.5;
       const hd = col.sizeM[2] * 0.5;
@@ -218,7 +516,7 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
       cadLineCount: positions.length / 3,
       cadMat: mat,
     };
-  }, []);
+  }, [blueprintData]);
 
   useEffect(() => {
     return () => {
@@ -243,7 +541,7 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
     if (!isSplit) {
       splitPlane.set(new THREE.Vector3(-1, 0, 0), 999);
     } else {
-      const { minX, maxX } = BLUEPRINT_DATA.meta.boundsM;
+      const { minX, maxX } = blueprintData.meta.boundsM;
       const cutX = minX + (maxX - minX) * (compareSplitPct / 100);
       splitPlane.set(new THREE.Vector3(-1, 0, 0), cutX);
     }
@@ -263,6 +561,7 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
     }
     invalidate();
   }, [
+    blueprintData,
     sectionEnabled,
     sectionAxis,
     sectionCutValue,
@@ -273,20 +572,23 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
     invalidate,
   ]);
 
-  // GSAP Smooth Camera Framing when Preset or Room Selection changes
+  // GSAP Smooth Camera Framing when Preset, Layout, or Room Selection changes
   useEffect(() => {
     const controls = controlsRef.current;
     if (!controls) return;
     camTweenRef.current?.kill();
 
-    let nextCam = new THREE.Vector3(-11.5, 11.2, 12.6);
+    let nextCam =
+      activeLayoutId === '4'
+        ? new THREE.Vector3(-14.2, 13.4, 15.2)
+        : new THREE.Vector3(-11.5, 11.2, 12.6);
     let nextTarget = new THREE.Vector3(0.0, 0.8, 0.0);
 
     if (cameraPreset === 'top') {
-      nextCam = new THREE.Vector3(0.0, 21.8, 0.25);
+      nextCam = new THREE.Vector3(0.0, activeLayoutId === '4' ? 24.5 : 21.8, 0.25);
       nextTarget = new THREE.Vector3(0.0, 0.0, 0.0);
     } else if (cameraPreset === 'room' && selectedRoomId) {
-      const rm = BLUEPRINT_DATA.rooms.find((r) => r.id === selectedRoomId);
+      const rm = blueprintData.rooms.find((r) => r.id === selectedRoomId);
       if (rm) {
         const [rx, rz] = rm.centerXZ;
         const span = Math.max(rm.widthM, rm.depthM, 2.8);
@@ -329,7 +631,7 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
     return () => {
       camTweenRef.current?.kill();
     };
-  }, [camera, cameraPreset, selectedRoomId, revision, invalidate]);
+  }, [camera, cameraPreset, selectedRoomId, activeLayoutId, blueprintData, revision, invalidate]);
 
   useEffect(() => {
     invalidate();
@@ -388,7 +690,7 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
       }
     }
 
-    const curSig = `${p.toFixed(4)}|${storeState.wallMode}|${storeState.emptyMode ? 1 : 0}`;
+    const curSig = `${storeState.activeLayoutId}|${p.toFixed(4)}|${storeState.wallMode}|${storeState.emptyMode ? 1 : 0}`;
     const needSceneUpdate = curSig !== lastAnimSigRef.current;
     if (needSceneUpdate) {
       lastAnimSigRef.current = curSig;
@@ -497,6 +799,17 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
         fitNode.scale.setScalar(0.86 + 0.14 * fitProg);
       }
 
+      const wallVisibleParam = wallProg > 0.01 && storeState.wallMode !== 'hidden';
+      const targetWallParamH = storeState.wallMode === 'cutaway' ? 0.42 : storeState.wallMode === 'hidden' ? 0.001 : 1.0;
+      if (paramWallGroupRef.current) {
+        paramWallGroupRef.current.visible = wallVisibleParam;
+        paramWallGroupRef.current.scale.y = Math.max(0.001, wallProg * targetWallParamH);
+      }
+      if (paramFloorGroupRef.current) {
+        paramFloorGroupRef.current.visible = floorProg > 0.02;
+        paramFloorGroupRef.current.position.y = (1 - floorProg) * 0.06;
+      }
+
       // Stage 8 (0.76 -> 0.86): Bespoke Furniture drops into position (respects Empty Mode)
       const furnProg = easeOutCubic(rangeProgress(p, 0.76, 0.86));
       const furnNode = nodesByName.Apt3C_Furniture;
@@ -504,6 +817,11 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
         furnNode.visible = !emptyMode && furnProg > 0.02;
         furnNode.position.y = (1 - furnProg) * 0.95;
         furnNode.scale.setScalar(0.92 + 0.08 * furnProg);
+      }
+      if (paramFurnGroupRef.current) {
+        paramFurnGroupRef.current.visible = !emptyMode && furnProg > 0.02;
+        paramFurnGroupRef.current.position.y = (1 - furnProg) * 0.95;
+        paramFurnGroupRef.current.scale.setScalar(0.92 + 0.08 * furnProg);
       }
 
       // Stage 9 (0.86 -> 0.94): Decor, Drapes & Architectural Lighting
@@ -524,8 +842,8 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
   const isEvening =
     lightingPreset === 'evening' || activeLightSpec.lightPreset === 'evening';
   const splitCutX =
-    BLUEPRINT_DATA.meta.boundsM.minX +
-    (BLUEPRINT_DATA.meta.boundsM.maxX - BLUEPRINT_DATA.meta.boundsM.minX) * (compareSplitPct / 100);
+    blueprintData.meta.boundsM.minX +
+    (blueprintData.meta.boundsM.maxX - blueprintData.meta.boundsM.minX) * (compareSplitPct / 100);
 
   return (
     <>
@@ -533,16 +851,16 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
       <fog attach="fog" args={[isEvening ? '#070a10' : '#0b0e12', 30, 85]} />
 
       <hemisphereLight
-        intensity={activeLightSpec.ambientIntensity ?? (isEvening ? 0.42 : 0.95)}
+        intensity={activeLightSpec.ambientIntensity ?? (isEvening ? 0.52 : 1.05)}
         color={activeLightSpec.ambientColor ?? (isEvening ? '#9db6df' : '#fff5e4')}
-        groundColor={isEvening ? '#1a1510' : '#2c261f'}
+        groundColor={isEvening ? '#241c15' : '#3f362c'}
       />
       <directionalLight
         position={[14, 24, -12]}
-        intensity={activeLightSpec.keyIntensity ?? (isEvening ? 0.65 : 2.15)}
+        intensity={activeLightSpec.keyIntensity ?? (isEvening ? 0.72 : 2.15)}
         color={activeLightSpec.keyColor ?? (isEvening ? '#b4c9ef' : '#fff0d6')}
-        castShadow
-        shadow-mapSize={[512, 512]}
+        castShadow={hw.shadows}
+        shadow-mapSize={[hw.shadowMapSize, hw.shadowMapSize]}
         shadow-bias={-0.0008}
         shadow-normalBias={0.03}
         shadow-camera-left={-12}
@@ -552,11 +870,12 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
       />
       <directionalLight
         position={[-14, 16, 14]}
-        intensity={isEvening ? 0.35 : 0.72}
+        intensity={isEvening ? 0.42 : 0.85}
         color="#d4e2f4"
       />
 
-      {/* Warm interior Stage 9 luminaire */}
+      {/* Soft architectural indirect fill + Stage 9 luminaire */}
+      <pointLight position={[0.2, 2.8, 0.2]} color="#fff2df" intensity={isEvening ? 8 : 11} distance={22} decay={1.2} />
       <pointLight ref={warmLivLightRef} position={[-0.8, 2.55, -2.0]} color="#ffe2b0" distance={18} decay={1.4} />
 
       <OrbitControls
@@ -565,7 +884,7 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
         enableDamping
         dampingFactor={0.08}
         enableRotate
-        enableZoom
+        enableZoom={false}
         enablePan
         minDistance={3.8}
         maxDistance={34}
@@ -595,9 +914,22 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
         </mesh>
       </group>
 
-      {/* Main Type 3C Apartment GLB + Interactive Room Overlays + 3D CAD Lines */}
+      {/* Main Type 3C Apartment GLB + Parametric 3A/3B/4 Residences + Room Overlays */}
       <group ref={aptRootRef}>
         <primitive object={clonedScene} />
+        {activeLayoutId !== '3C' && (
+          <ParametricTypologyResidence
+            blueprint={blueprintData}
+            finishes={finishes}
+            sectionEnabled={sectionEnabled}
+            emptyCompareMode={emptyCompareMode}
+            clipPlane={clipPlaneRef.current}
+            emptySplitPlane={emptySplitPlaneRef.current}
+            floorGroupRef={paramFloorGroupRef}
+            wallGroupRef={paramWallGroupRef}
+            furnGroupRef={paramFurnGroupRef}
+          />
+        )}
 
         {/* Stage 2 3D Progressive Architectural Blueprint Linework */}
         <group ref={cadLineGroupRef}>
@@ -606,7 +938,7 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
 
         {/* Interactive Clickable Room Highlight Hit Pads */}
         <group position={[0, 0.032, 0]}>
-          {BLUEPRINT_DATA.rooms.map((rm: BlueprintRoom) => {
+          {blueprintData.rooms.map((rm: BlueprintRoom) => {
             const isSel = selectedRoomId === rm.id;
             const isHov = hoveredRoomId === rm.id;
             const [cx, cz] = rm.centerXZ;
@@ -691,7 +1023,7 @@ export function ApartmentInteriorScene({ pinContainerRef }: ApartmentInteriorSce
         {/* Empty-Home Split Curtain Line Indicator */}
         {emptyCompareMode === 'split' && (
           <mesh position={[splitCutX, 0.9, 0]}>
-            <boxGeometry args={[0.035, 1.8, BLUEPRINT_DATA.meta.boundsM.depthM + 0.6]} />
+            <boxGeometry args={[0.035, 1.8, blueprintData.meta.boundsM.depthM + 0.6]} />
             <meshBasicMaterial color="#d8bd8a" transparent opacity={0.55} />
           </mesh>
         )}

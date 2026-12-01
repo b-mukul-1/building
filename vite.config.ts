@@ -11,17 +11,19 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules/three/')) return 'vendor-three';
+          const norm = id.replaceAll('\\', '/');
+          if (norm.includes('/node_modules/three/')) return 'vendor-three';
           if (
-            id.includes('node_modules/@react-three/') ||
-            id.includes('node_modules/three-stdlib')
+            norm.includes('/node_modules/@react-three/') ||
+            norm.includes('/node_modules/three-stdlib/')
           ) {
             return 'vendor-r3f';
           }
           if (
-            id.includes('node_modules/gsap') ||
-            id.includes('node_modules/zustand') ||
-            id.includes('node_modules/react')
+            norm.includes('/node_modules/gsap/') ||
+            norm.includes('/node_modules/zustand/') ||
+            norm.includes('/node_modules/react/') ||
+            norm.includes('/node_modules/react-dom/')
           ) {
             return 'vendor-core';
           }

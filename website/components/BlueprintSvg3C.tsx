@@ -210,7 +210,7 @@ export const BlueprintSvg3C: React.FC<BlueprintSvg3CProps> = ({
       className="blueprint-cad-svg"
       viewBox={`${vbX.toFixed(2)} ${vbY.toFixed(2)} ${vbW.toFixed(2)} ${vbH.toFixed(2)}`}
       role="img"
-      aria-label="Interactive Type 3C CAD blueprint floor plan with verified room dimensions"
+      aria-label={`Interactive Type ${data.meta.id} CAD blueprint floor plan with verified room dimensions`}
     >
       <defs>
         <pattern id="cad-grid-1m" width="1" height="1" patternUnits="userSpaceOnUse">

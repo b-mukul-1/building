@@ -16,9 +16,19 @@ interface PersistedPlatformSlice {
   activeProjectId: string;
   customPacks: DeveloperProjectPack[];
   whatsappByProject: Record<string, string | null>;
+  crmWebhookUrl: string | null;
   unitOverrides: Record<string, AdminUnitOverride>;
   favourites: string[];
   leads: LeadAppointment[];
+}
+
+function getDefaultEnvWebhookUrl(): string | null {
+  try {
+    const raw = (import.meta as ImportMeta & { env?: Record<string, string> }).env?.VITE_CRM_WEBHOOK_URL;
+    return raw && raw.trim() ? raw.trim() : null;
+  } catch {
+    return null;
+  }
 }
 
 function readPersistedPlatform(): Partial<PersistedPlatformSlice> {
@@ -37,6 +47,79 @@ function persistPlatform(slice: PersistedPlatformSlice) {
     window.localStorage.setItem(PLATFORM_STORAGE_KEY, JSON.stringify(slice));
   } catch {
     // Ignore storage quota errors
+  }
+}
+
+function csvCell(value: unknown): string {
+  const raw = String(value ?? '');
+  // Neutralize formula injection in spreadsheet tools
+  const safe = /^[=+\-@]/.test(raw) ? `'${raw}` : raw;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
+function formatEndpointLabel(endpoint: string): string {
+  if (endpoint.startsWith('/')) return endpoint;
+  try {
+    return new URL(endpoint).hostname;
+  } catch {
+    return endpoint;
+  }
+}
+
+async function dispatchLeadWebhook(
+  endpoint: string,
+  lead: LeadAppointment,
+): Promise<{ ok: boolean; label: string; note: string }> {
+  const trimmed = endpoint.trim();
+  const label = formatEndpointLabel(trimmed);
+  if (!/^(\/|https?:\/\/)/i.test(trimmed)) {
+    return {
+      ok: false,
+      label,
+      note: 'Webhook URL must begin with https://, http://, or /api/...',
+    };
+  }
+  try {
+    const res = await fetch(trimmed, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        source: 'elevate-spatial-platform',
+        sentAt: new Date().toISOString(),
+        lead,
+      }),
+    });
+    let payload: { ok?: boolean; delivered?: boolean; mode?: string } | null = null;
+    try {
+      payload = (await res.json()) as { ok?: boolean; delivered?: boolean; mode?: string };
+    } catch {
+      // Upstream webhooks (e.g., Zapier/Slack/custom) may return 200 text/empty
+    }
+    if (!res.ok) {
+      return {
+        ok: false,
+        label,
+        note: `Webhook returned HTTP ${res.status} (${label}). Lead stays queued locally.`,
+      };
+    }
+    if (payload && payload.delivered === false) {
+      return {
+        ok: false,
+        label,
+        note: `Endpoint reached (${label}), but upstream CRM_WEBHOOK_URL is unconfigured (${payload.mode ?? 'pending'}).`,
+      };
+    }
+    return {
+      ok: true,
+      label,
+      note: `Synced lead ${lead.id} to ${label}.`,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      label,
+      note: `Network error syncing ${lead.id} to ${label}: ${err instanceof Error ? err.message : String(err)}`,
+    };
   }
 }
 
@@ -64,6 +147,8 @@ interface PlatformStoreState {
   activeProjectId: string;
   customPacks: DeveloperProjectPack[];
   whatsappByProject: Record<string, string | null>;
+  crmWebhookUrl: string | null;
+  crmLastSyncNote: string | null;
   unitOverrides: Record<string, AdminUnitOverride>;
   favourites: string[];
   compareLayoutIds: LayoutId[];
@@ -83,6 +168,10 @@ interface PlatformStoreState {
   switchActiveProject: (projectId: string) => void;
   importProjectPackJson: (jsonText: string) => { ok: boolean; errors: string[] };
   setWhatsappE164: (projectId: string, phone: string | null) => void;
+  setCrmWebhookUrl: (url: string | null) => void;
+  syncLeadToCrm: (leadId: string) => Promise<boolean>;
+  retryPendingLeadSync: () => Promise<{ synced: number; failed: number }>;
+  exportLeadsCsv: () => string;
   upsertUnitOverride: (override: Omit<AdminUnitOverride, 'updatedAt'>) => void;
   clearUnitOverride: (unitKey: string) => void;
 
@@ -124,6 +213,7 @@ function syncSlice(s: PlatformStoreState) {
     activeProjectId: s.activeProjectId,
     customPacks: s.customPacks,
     whatsappByProject: s.whatsappByProject,
+    crmWebhookUrl: s.crmWebhookUrl,
     unitOverrides: s.unitOverrides,
     favourites: s.favourites,
     leads: s.leads,
@@ -151,6 +241,8 @@ export const usePlatformStore = create<PlatformStoreState>((set, get) => ({
   activeProjectId: initialPersisted.activeProjectId ?? 'proj_elevate_59',
   customPacks: initialPersisted.customPacks ?? [],
   whatsappByProject: initialPersisted.whatsappByProject ?? {},
+  crmWebhookUrl: initialPersisted.crmWebhookUrl ?? getDefaultEnvWebhookUrl(),
+  crmLastSyncNote: null,
   unitOverrides: initialPersisted.unitOverrides ?? {},
   favourites: initialPersisted.favourites ?? ['layout:3C'],
   compareLayoutIds: ['3A', '3B', '3C'],
@@ -213,6 +305,108 @@ export const usePlatformStore = create<PlatformStoreState>((set, get) => ({
       },
     }));
     syncSlice(get());
+  },
+
+  setCrmWebhookUrl: (url) => {
+    const cleaned = url ? url.trim() : '';
+    set({
+      crmWebhookUrl: cleaned || null,
+      crmLastSyncNote: cleaned
+        ? `CRM webhook configured (${formatEndpointLabel(cleaned)}).`
+        : 'CRM webhook cleared; new enquiries save to local advisory queue only.',
+    });
+    syncSlice(get());
+  },
+
+  syncLeadToCrm: async (leadId) => {
+    const { crmWebhookUrl, leads } = get();
+    const lead = leads.find((l) => l.id === leadId);
+    if (!lead) return false;
+    if (!crmWebhookUrl || !crmWebhookUrl.trim()) {
+      set({
+        crmLastSyncNote:
+          'Configure a CRM webhook URL (e.g. /api/enquiries on Vercel or HubSpot/Zapier webhook) to dispatch leads.',
+      });
+      return false;
+    }
+    const result = await dispatchLeadWebhook(crmWebhookUrl, lead);
+    const attemptAt = new Date().toISOString();
+    set((s) => ({
+      crmLastSyncNote: result.note,
+      leads: s.leads.map((item) =>
+        item.id === leadId
+          ? {
+              ...item,
+              syncStatus: result.ok ? 'webhook_synced' : 'webhook_failed',
+              lastSyncAttemptAt: attemptAt,
+              syncEndpointLabel: result.label,
+            }
+          : item,
+      ),
+    }));
+    syncSlice(get());
+    return result.ok;
+  },
+
+  retryPendingLeadSync: async () => {
+    const pending = get().leads.filter((l) => l.syncStatus !== 'webhook_synced');
+    if (pending.length === 0) {
+      set({ crmLastSyncNote: 'All captured leads are already synced to CRM.' });
+      return { synced: 0, failed: 0 };
+    }
+    let synced = 0;
+    let failed = 0;
+    for (const lead of pending) {
+      const ok = await get().syncLeadToCrm(lead.id);
+      if (ok) synced += 1;
+      else failed += 1;
+    }
+    set({
+      crmLastSyncNote: `CRM retry finished: ${synced} synced, ${failed} pending/failed.`,
+    });
+    return { synced, failed };
+  },
+
+  exportLeadsCsv: () => {
+    const headers = [
+      'ID',
+      'CreatedAt',
+      'ProjectId',
+      'VisitorName',
+      'VisitorPhone',
+      'VisitorEmail',
+      'PreferredDate',
+      'Tower',
+      'Floor',
+      'Layout',
+      'Channel',
+      'Status',
+      'SyncStatus',
+      'SavedConfig',
+      'AdvisorNote',
+    ];
+    const rows = get().leads.map((l) =>
+      [
+        l.id,
+        l.createdAt,
+        l.projectId,
+        l.visitorName,
+        l.visitorPhone,
+        l.visitorEmail,
+        l.preferredDate,
+        l.interestedTower,
+        l.interestedFloor,
+        l.interestedLayout ?? '3C',
+        l.channel,
+        l.status,
+        l.syncStatus ?? 'local_queue',
+        l.savedConfigSummary,
+        l.advisorNote,
+      ]
+        .map(csvCell)
+        .join(','),
+    );
+    return [headers.map(csvCell).join(','), ...rows].join('\n');
   },
 
   upsertUnitOverride: (override) => {
@@ -280,9 +474,13 @@ export const usePlatformStore = create<PlatformStoreState>((set, get) => ({
       status: 'pending_developer_contact', // Strictly never fabricate confirmed appointment
       advisorNote: 'Captured in advisory queue; awaiting project desk outreach.',
       createdAt: new Date().toISOString(),
+      syncStatus: 'local_queue',
     };
     set((s) => ({ leads: [lead, ...s.leads] }));
     syncSlice(get());
+    if (get().crmWebhookUrl?.trim()) {
+      void get().syncLeadToCrm(lead.id);
+    }
     return lead;
   },
 

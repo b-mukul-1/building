@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-26T16:24:35.476749+00:00",
+  "generatedAt": "2026-12-01T17:11:41.934989+00:00",
   "pipelineNotes": "Each scene maintains matched camera start/end anchors into real-time WebGL (#explore / #walkthrough). Google Flow raw clips in CINEMATIC_GENERATION/raw_clips/ undergo automated ffprobe + 16x9 RGB drift validation; rejected or pending scenes serve verified Cycles + FFmpeg architectural motion baselines without fabricated skylines.",
   "counts": {
     "totalScenes": 13,
@@ -39,7 +39,7 @@
       "sourceStatus": "blender_cycles_baseline",
       "mp4Url": "/assets/cinematic/sequences/01_gurugram_aerial_intro.mp4",
       "posterUrl": "/assets/cinematic/sequences/01_gurugram_aerial_intro_poster.webp",
-      "mp4Bytes": 1300308,
+      "mp4Bytes": 2245625,
       "durationSec": 4.42,
       "frameSequenceUrls": [
         "/assets/cinematic/sequences/01_gurugram_aerial_intro/frame_01.webp",
@@ -85,7 +85,7 @@
       "sourceStatus": "blender_cycles_baseline",
       "mp4Url": "/assets/cinematic/sequences/02_sector59_descent.mp4",
       "posterUrl": "/assets/cinematic/sequences/02_sector59_descent_poster.webp",
-      "mp4Bytes": 2387036,
+      "mp4Bytes": 3600963,
       "durationSec": 4.42,
       "frameSequenceUrls": [
         "/assets/cinematic/sequences/02_sector59_descent/frame_01.webp",
@@ -131,7 +131,7 @@
       "sourceStatus": "blender_cycles_baseline",
       "mp4Url": "/assets/cinematic/sequences/03_elevate_exterior_approach.mp4",
       "posterUrl": "/assets/cinematic/sequences/03_elevate_exterior_approach_poster.webp",
-      "mp4Bytes": 5403726,
+      "mp4Bytes": 5452930,
       "durationSec": 4.42,
       "frameSequenceUrls": [
         "/assets/cinematic/sequences/03_elevate_exterior_approach/frame_01.webp",
@@ -177,7 +177,7 @@
       "sourceStatus": "blender_cycles_baseline",
       "mp4Url": "/assets/cinematic/sequences/04_five_tower_reveal.mp4",
       "posterUrl": "/assets/cinematic/sequences/04_five_tower_reveal_poster.webp",
-      "mp4Bytes": 3251915,
+      "mp4Bytes": 4718026,
       "durationSec": 4.42,
       "frameSequenceUrls": [
         "/assets/cinematic/sequences/04_five_tower_reveal/frame_01.webp",
@@ -223,7 +223,7 @@
       "sourceStatus": "blender_cycles_baseline",
       "mp4Url": "/assets/cinematic/sequences/05_central_water_spine.mp4",
       "posterUrl": "/assets/cinematic/sequences/05_central_water_spine_poster.webp",
-      "mp4Bytes": 3223132,
+      "mp4Bytes": 3928799,
       "durationSec": 4.42,
       "frameSequenceUrls": [
         "/assets/cinematic/sequences/05_central_water_spine/frame_01.webp",
@@ -269,7 +269,7 @@
       "sourceStatus": "blender_cycles_baseline",
       "mp4Url": "/assets/cinematic/sequences/06_landscaped_amenities.mp4",
       "posterUrl": "/assets/cinematic/sequences/06_landscaped_amenities_poster.webp",
-      "mp4Bytes": 2460750,
+      "mp4Bytes": 3590243,
       "durationSec": 4.42,
       "frameSequenceUrls": [
         "/assets/cinematic/sequences/06_landscaped_amenities/frame_01.webp",
@@ -315,7 +315,7 @@
       "sourceStatus": "blender_cycles_baseline",
       "mp4Url": "/assets/cinematic/sequences/07_apartment_entrance.mp4",
       "posterUrl": "/assets/cinematic/sequences/07_apartment_entrance_poster.webp",
-      "mp4Bytes": 2514417,
+      "mp4Bytes": 3270781,
       "durationSec": 4.42,
       "frameSequenceUrls": [
         "/assets/cinematic/sequences/07_apartment_entrance/frame_01.webp",
@@ -361,7 +361,7 @@
       "sourceStatus": "blender_cycles_baseline",
       "mp4Url": "/assets/cinematic/sequences/08_living_room_walkthrough.mp4",
       "posterUrl": "/assets/cinematic/sequences/08_living_room_walkthrough_poster.webp",
-      "mp4Bytes": 3333467,
+      "mp4Bytes": 4435806,
       "durationSec": 4.42,
       "frameSequenceUrls": [
         "/assets/cinematic/sequences/08_living_room_walkthrough/frame_01.webp",
@@ -407,7 +407,7 @@
       "sourceStatus": "blender_cycles_baseline",
       "mp4Url": "/assets/cinematic/sequences/09_kitchen_reveal.mp4",
       "posterUrl": "/assets/cinematic/sequences/09_kitchen_reveal_poster.webp",
-      "mp4Bytes": 1921759,
+      "mp4Bytes": 3287753,
       "durationSec": 4.42,
       "frameSequenceUrls": [
         "/assets/cinematic/sequences/09_kitchen_reveal/frame_01.webp",
@@ -453,7 +453,7 @@
       "sourceStatus": "blender_cycles_baseline",
       "mp4Url": "/assets/cinematic/sequences/10_master_bedroom.mp4",
       "posterUrl": "/assets/cinematic/sequences/10_master_bedroom_poster.webp",
-      "mp4Bytes": 4151131,
+      "mp4Bytes": 3374903,
       "durationSec": 4.42,
       "frameSequenceUrls": [
         "/assets/cinematic/sequences/10_master_bedroom/frame_01.webp",
@@ -499,7 +499,7 @@
       "sourceStatus": "blender_cycles_baseline",
       "mp4Url": "/assets/cinematic/sequences/11_lounge.mp4",
       "posterUrl": "/assets/cinematic/sequences/11_lounge_poster.webp",
-      "mp4Bytes": 3799589,
+      "mp4Bytes": 4704937,
       "durationSec": 4.42,
       "frameSequenceUrls": [
         "/assets/cinematic/sequences/11_lounge/frame_01.webp",
@@ -545,7 +545,7 @@
       "sourceStatus": "blender_cycles_baseline",
       "mp4Url": "/assets/cinematic/sequences/12_balcony_reveal.mp4",
       "posterUrl": "/assets/cinematic/sequences/12_balcony_reveal_poster.webp",
-      "mp4Bytes": 530509,
+      "mp4Bytes": 408953,
       "durationSec": 4.29,
       "frameSequenceUrls": [
         "/assets/cinematic/sequences/12_balcony_reveal/frame_01.webp",
@@ -591,7 +591,7 @@
       "sourceStatus": "blender_cycles_baseline",
       "mp4Url": "/assets/cinematic/sequences/13_evening_exterior.mp4",
       "posterUrl": "/assets/cinematic/sequences/13_evening_exterior_poster.webp",
-      "mp4Bytes": 3569559,
+      "mp4Bytes": 4013515,
       "durationSec": 4.42,
       "frameSequenceUrls": [
         "/assets/cinematic/sequences/13_evening_exterior/frame_01.webp",
